@@ -69,12 +69,12 @@
 }
 
 .item[data-variant='destructive']:focus {
-  background-color: color-mix(in oklch, var(--destructive) 10%, transparent);
+  background-color: var(--background-danger-subtle);
   color: var(--destructive);
 }
 
 :global(.dark) .item[data-variant='destructive']:focus {
-  background-color: color-mix(in oklch, var(--destructive) 20%, transparent);
+  background-color: var(--background-danger-subtle);
 }
 
 .item[data-variant='destructive'] svg {

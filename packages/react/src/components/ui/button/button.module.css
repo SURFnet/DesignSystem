@@ -122,13 +122,13 @@
 }
 
 .variantDestructive {
-  background-color: var(--destructive);
-  color: var(--destructive-foreground);
+  background-color: var(--background-danger);
+  color: var(--foreground-on-danger);
 }
 
 .variantDestructive:hover {
   border-color: transparent;
-  background-color: color-mix(in oklch, var(--destructive) 90%, transparent);
+  background-color: var(--background-danger-hover);
 }
 
 .variantDestructive:focus-visible {

@@ -80,12 +80,12 @@
 }
 
 .curve-dropdown-menu-item[data-variant='destructive']:focus {
-  background-color: color-mix(in oklab, var(--destructive) 10%, transparent);
+  background-color: var(--background-danger-subtle);
   color: var(--destructive);
 }
 
 .dark .curve-dropdown-menu-item[data-variant='destructive']:focus {
-  background-color: color-mix(in oklab, var(--destructive) 20%, transparent);
+  background-color: var(--background-danger-subtle);
 }
 
 .curve-dropdown-menu-item[data-variant='destructive'] > ng-icon {

@@ -125,13 +125,13 @@
 }
 
 .curve-button--variant-destructive {
-  background-color: var(--destructive);
-  color: var(--destructive-foreground);
+  background-color: var(--background-danger);
+  color: var(--foreground-on-danger);
 }
 
 .curve-button--variant-destructive:hover {
   border-color: transparent;
-  background-color: color-mix(in oklch, var(--destructive) 90%, transparent);
+  background-color: var(--background-danger-hover);
 }
 
 .curve-button--variant-destructive:focus-visible {
