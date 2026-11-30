@@ -124,8 +124,8 @@
 }
 
 .curve-dropdown-menu-choice:is([data-state='checked'], [data-checked]:not([data-checked='false'])) {
-  background-color: var(--background-secondary);
-  color: var(--foreground-on-secondary);
+  background-color: var(--background-selected);
+  color: var(--foreground-on-selected);
 }
 
 .curve-dropdown-menu-choice[data-disabled] {

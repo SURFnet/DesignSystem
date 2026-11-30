@@ -60,8 +60,8 @@
 
 .trigger[data-open],
 .trigger[data-popup-open] {
-  background-color: var(--background-secondary);
-  color: var(--foreground-on-secondary);
+  background-color: var(--background-selected);
+  color: var(--foreground-on-selected);
 }
 
 .triggerCaret {
@@ -149,13 +149,13 @@
 }
 
 .link[data-active='true'] {
-  background-color: var(--background-secondary);
-  color: var(--foreground-on-secondary);
+  background-color: var(--background-selected);
+  color: var(--foreground-on-selected);
 }
 
 .link[data-active='true']:hover,
 .link[data-active='true']:focus {
-  background-color: var(--background-secondary);
+  background-color: var(--background-selected);
 }
 
 .link svg {

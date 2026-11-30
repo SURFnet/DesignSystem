@@ -55,8 +55,8 @@
 .curve-navigation-menu-trigger[data-state='open'],
 .curve-navigation-menu-trigger[data-state='open']:hover,
 .curve-navigation-menu-trigger[data-state='open']:focus {
-  background-color: var(--background-secondary);
-  color: var(--foreground-on-secondary);
+  background-color: var(--background-selected);
+  color: var(--foreground-on-selected);
 }
 
 .curve-navigation-menu-trigger:focus-visible {
@@ -114,8 +114,8 @@
 .curve-navigation-menu-link[data-active='true'],
 .curve-navigation-menu-link[data-active='true']:hover,
 .curve-navigation-menu-link[data-active='true']:focus {
-  background-color: var(--background-secondary);
-  color: var(--foreground-on-secondary);
+  background-color: var(--background-selected);
+  color: var(--foreground-on-selected);
 }
 
 .curve-navigation-menu-link:focus-visible {

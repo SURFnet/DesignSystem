@@ -44,8 +44,8 @@
 }
 
 .curve-table-row[data-state='selected'] {
-  background-color: var(--background-secondary);
-  color: var(--foreground-on-secondary);
+  background-color: var(--background-selected);
+  color: var(--foreground-on-selected);
 }
 
 .curve-table-head {

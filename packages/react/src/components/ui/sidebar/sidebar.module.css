@@ -421,9 +421,9 @@
 
 .menuButton[data-active='true'],
 .menuButtonActive {
-  background-color: var(--sidebar-accent);
+  background-color: var(--background-selected);
   font-weight: 500;
-  color: var(--sidebar-accent-foreground);
+  color: var(--foreground-on-selected);
 }
 
 .menuButton svg {
@@ -610,8 +610,8 @@
 
 .menuSubButton[data-active='true'],
 .menuSubButtonActive {
-  background-color: var(--sidebar-accent);
-  color: var(--sidebar-accent-foreground);
+  background-color: var(--background-selected);
+  color: var(--foreground-on-selected);
 }
 
 .menuSubButtonSizeMd {

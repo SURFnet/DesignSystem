@@ -111,8 +111,8 @@
 
 .subTrigger[data-open],
 .subTrigger[data-popup-open] {
-  background-color: var(--background-secondary);
-  color: var(--foreground-on-secondary);
+  background-color: var(--background-selected);
+  color: var(--foreground-on-selected);
 }
 
 .subTrigger svg {
@@ -146,8 +146,8 @@
 }
 
 .checkItem[data-checked] {
-  background-color: var(--background-secondary);
-  color: var(--foreground-on-secondary);
+  background-color: var(--background-selected);
+  color: var(--foreground-on-selected);
 }
 
 .checkItem[data-inset] {

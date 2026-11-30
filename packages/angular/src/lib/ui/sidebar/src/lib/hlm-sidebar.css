@@ -453,7 +453,7 @@
 /* showOnHover: hidden on desktop until the item is hovered/focused. */
 [data-sidebar='menu-button']:is([data-state='active'], [data-active]:not([data-active='false']))
   ~ .curve-sidebar-menu-action--show-on-hover {
-  color: var(--sidebar-accent-foreground);
+  color: var(--foreground-on-selected);
 }
 
 @media (min-width: 48rem) {
@@ -541,9 +541,9 @@
 }
 
 .curve-sidebar-menu-button:is([data-state='active'], [data-active]:not([data-active='false'])) {
-  background-color: var(--sidebar-accent);
+  background-color: var(--background-selected);
   font-weight: 500;
-  color: var(--sidebar-accent-foreground);
+  color: var(--foreground-on-selected);
 }
 
 .curve-sidebar-menu-button:focus-visible {
@@ -714,10 +714,14 @@
 }
 
 .curve-sidebar-menu-sub-button:hover,
-.curve-sidebar-menu-sub-button:active,
-.curve-sidebar-menu-sub-button:is([data-state='active'], [data-active]:not([data-active='false'])) {
+.curve-sidebar-menu-sub-button:active {
   background-color: var(--sidebar-accent);
   color: var(--sidebar-accent-foreground);
+}
+
+.curve-sidebar-menu-sub-button:is([data-state='active'], [data-active]:not([data-active='false'])) {
+  background-color: var(--background-selected);
+  color: var(--foreground-on-selected);
 }
 
 .curve-sidebar-menu-sub-button:focus-visible {
