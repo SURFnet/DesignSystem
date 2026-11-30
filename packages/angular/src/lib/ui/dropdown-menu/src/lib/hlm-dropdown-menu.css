@@ -9,7 +9,7 @@
   transform-origin: top;
   border: 1px solid var(--border);
   border-radius: var(--radius-md, calc(var(--radius, 0.625rem) * 0.8));
-  background-color: var(--popover);
+  background-color: var(--background-raised);
   padding: calc(var(--spacing, 0.25rem) * 1);
   color: var(--popover-foreground);
 }

@@ -6,7 +6,7 @@
   flex-direction: column;
   overflow: hidden;
   border-radius: var(--radius-xl, calc(var(--radius, 0.625rem) * 1.4));
-  background-color: var(--popover);
+  background-color: var(--background-raised);
   padding: calc(var(--spacing, 0.25rem) * 1);
   color: var(--popover-foreground);
 }

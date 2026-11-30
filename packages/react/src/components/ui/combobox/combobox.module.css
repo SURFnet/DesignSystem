@@ -31,7 +31,7 @@
   min-width: calc(var(--anchor-width, 12rem) + calc(var(--spacing, 0.25rem) * 7));
   overflow: hidden;
   border-radius: var(--radius-md, calc(var(--radius, 0.625rem) * 0.8));
-  background-color: var(--popover);
+  background-color: var(--background-raised);
   color: var(--popover-foreground);
   box-shadow: var(--shadow-md, 0 4px 6px -1px rgb(0 0 0 / 0.1));
   outline: 1px solid color-mix(in oklch, var(--foreground) 10%, transparent);

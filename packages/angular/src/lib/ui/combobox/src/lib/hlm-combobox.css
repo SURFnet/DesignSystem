@@ -161,7 +161,7 @@
   flex-direction: column;
   overflow: hidden;
   border-radius: var(--radius-md, calc(var(--radius, 0.625rem) * 0.8));
-  background-color: var(--popover);
+  background-color: var(--background-raised);
   padding: 0;
   color: var(--popover-foreground);
   box-shadow:

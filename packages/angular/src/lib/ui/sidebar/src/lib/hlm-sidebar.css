@@ -21,7 +21,7 @@
   height: 100svh;
   width: var(--sidebar-width);
   flex-direction: column;
-  background-color: var(--sidebar);
+  background-color: var(--background-panel);
   color: var(--sidebar-foreground);
 }
 
@@ -32,7 +32,7 @@
 }
 
 .curve-sheet-content.curve-sidebar-mobile {
-  background-color: var(--sidebar);
+  background-color: var(--background-panel);
   padding: 0;
   color: var(--sidebar-foreground);
 }
@@ -133,7 +133,7 @@
   width: 100%;
   height: 100%;
   flex-direction: column;
-  background-color: var(--sidebar);
+  background-color: var(--background-panel);
 }
 
 .curve-sidebar[data-variant='floating'] .curve-sidebar-inner {
@@ -152,7 +152,7 @@
 }
 
 .curve-sidebar-wrapper:has([data-variant='inset']) {
-  background-color: var(--sidebar);
+  background-color: var(--background-panel);
 }
 
 .curve-sidebar-inset {
@@ -237,7 +237,7 @@
 }
 
 .curve-sidebar[data-collapsible='offcanvas'] .curve-sidebar-rail:hover {
-  background-color: var(--sidebar);
+  background-color: var(--background-panel);
 }
 
 .curve-sidebar[data-collapsible='offcanvas'] .curve-sidebar-rail::after {

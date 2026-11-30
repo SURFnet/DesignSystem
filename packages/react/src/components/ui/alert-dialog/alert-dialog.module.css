@@ -22,7 +22,7 @@
   transform: translate(-50%, -50%);
   gap: calc(var(--spacing, 0.25rem) * 6);
   border-radius: var(--radius-xl, calc(var(--radius, 0.625rem) * 1.2));
-  background-color: var(--popover);
+  background-color: var(--background-raised);
   padding: calc(var(--spacing, 0.25rem) * 6);
   color: var(--popover-foreground);
   outline: none;

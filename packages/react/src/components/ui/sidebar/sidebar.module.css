@@ -5,7 +5,7 @@
 }
 
 .wrapper:has([data-variant='inset']) {
-  background-color: var(--sidebar);
+  background-color: var(--background-panel);
 }
 
 .sidebarStatic {
@@ -13,7 +13,7 @@
   height: 100%;
   width: var(--sidebar-width, 16rem);
   flex-direction: column;
-  background-color: var(--sidebar);
+  background-color: var(--background-panel);
   color: var(--sidebar-foreground);
 }
 
@@ -114,7 +114,7 @@
   width: 100%;
   height: 100%;
   flex-direction: column;
-  background-color: var(--sidebar);
+  background-color: var(--background-panel);
 }
 
 .peer[data-variant='floating'] .inner {
@@ -125,7 +125,7 @@
 
 .mobileSheet {
   width: var(--sidebar-width, 18rem);
-  background-color: var(--sidebar);
+  background-color: var(--background-panel);
   padding: 0;
   color: var(--sidebar-foreground);
 }
@@ -207,7 +207,7 @@
 }
 
 .peer[data-collapsible='offcanvas'] .rail:hover {
-  background-color: var(--sidebar);
+  background-color: var(--background-panel);
 }
 
 .peer[data-side='left'][data-collapsible='offcanvas'] .rail {

@@ -87,7 +87,7 @@
 
 .root[data-viewport='false'] .content {
   border-radius: var(--radius-md, calc(var(--radius, 0.625rem) * 0.8));
-  background-color: var(--popover);
+  background-color: var(--background-raised);
   color: var(--popover-foreground);
   box-shadow: var(--shadow-md, 0 4px 6px -1px rgb(0 0 0 / 0.1));
   outline: 1px solid color-mix(in oklch, var(--foreground) 10%, transparent);
@@ -111,7 +111,7 @@
   height: var(--popup-height, auto);
   width: var(--popup-width, auto);
   border-radius: var(--radius-lg, calc(var(--radius, 0.625rem) * 1));
-  background-color: var(--popover);
+  background-color: var(--background-raised);
   color: var(--popover-foreground);
   box-shadow: var(--shadow-md, 0 4px 6px -1px rgb(0 0 0 / 0.1));
   outline: 1px solid color-mix(in oklch, var(--foreground) 10%, transparent);

@@ -84,7 +84,7 @@
 .dropdown {
   position: absolute;
   inset: 0;
-  background-color: var(--popover);
+  background-color: var(--background-raised);
   opacity: 0;
 }
 
