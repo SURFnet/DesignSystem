@@ -16,7 +16,7 @@
 }
 
 .input::placeholder {
-  color: var(--placeholder);
+  color: var(--foreground-placeholder);
 }
 
 .input:hover:where(:not(:disabled)) {

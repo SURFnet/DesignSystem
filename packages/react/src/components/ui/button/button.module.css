@@ -66,24 +66,24 @@
 
 /* Variants */
 .variantDefault {
-  background-color: var(--primary);
-  color: var(--primary-foreground);
+  background-color: var(--background-primary);
+  color: var(--foreground-on-primary);
 }
 
 .variantDefault:hover {
   border-color: transparent;
-  background-color: color-mix(in oklch, var(--primary) 80%, transparent);
+  background-color: color-mix(in oklch, var(--background-primary) 80%, transparent);
 }
 
 .variantOutline {
   border-color: var(--border);
-  background-color: var(--background);
+  background-color: var(--background-panel);
   color: var(--foreground);
 }
 
 .variantOutline:hover,
 .variantOutline[aria-expanded='true'] {
-  background-color: var(--muted);
+  background-color: var(--background-base);
   color: var(--foreground);
 }
 
@@ -97,13 +97,13 @@
 }
 
 .variantSecondary {
-  background-color: var(--secondary);
-  color: var(--secondary-foreground);
+  background-color: var(--background-secondary);
+  color: var(--foreground-on-secondary);
 }
 
 .variantSecondary:hover,
 .variantSecondary[aria-expanded='true'] {
-  background-color: color-mix(in oklch, var(--secondary), var(--foreground) 5%);
+  background-color: color-mix(in oklch, var(--background-secondary), var(--foreground) 5%);
 }
 
 .variantGhost {
@@ -113,12 +113,12 @@
 
 .variantGhost:hover,
 .variantGhost[aria-expanded='true'] {
-  background-color: var(--muted);
+  background-color: var(--background-base);
   color: var(--foreground);
 }
 
 :global(.dark) .variantGhost:hover {
-  background-color: color-mix(in oklch, var(--muted) 50%, transparent);
+  background-color: color-mix(in oklch, var(--background-base) 50%, transparent);
 }
 
 .variantDestructive {
@@ -143,7 +143,7 @@
 .variantLink {
   border-color: transparent;
   background-color: transparent;
-  color: var(--primary-strong);
+  color: var(--foreground-primary);
   text-underline-offset: 4px;
 }
 

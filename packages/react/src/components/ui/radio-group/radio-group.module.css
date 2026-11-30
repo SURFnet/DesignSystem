@@ -48,19 +48,19 @@
 
 .item[data-checked],
 .item[aria-checked='true'] {
-  border-color: var(--primary);
-  background-color: var(--primary);
-  color: var(--primary-foreground);
+  border-color: var(--background-primary);
+  background-color: var(--background-primary);
+  color: var(--foreground-on-primary);
 }
 
 :global(.dark) .item[data-checked],
 :global(.dark) .item[aria-checked='true'] {
-  background-color: var(--primary);
+  background-color: var(--background-primary);
 }
 
 .item[aria-invalid='true'][data-checked],
 .item[aria-invalid='true'][aria-checked='true'] {
-  border-color: var(--primary);
+  border-color: var(--background-primary);
 }
 
 .indicator {
@@ -78,6 +78,6 @@
   width: calc(var(--spacing, 0.25rem) * 2);
   height: calc(var(--spacing, 0.25rem) * 2);
   border-radius: 9999px;
-  background-color: var(--background);
+  background-color: var(--background-panel);
   transform: translate(-50%, -50%);
 }

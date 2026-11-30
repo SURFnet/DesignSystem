@@ -62,7 +62,7 @@
   padding-block: calc(var(--spacing, 0.25rem) * 1.5);
   font-size: 0.875rem;
   font-weight: 500;
-  color: var(--muted-foreground);
+  color: var(--foreground-subtle);
   user-select: none;
 }
 
@@ -139,7 +139,7 @@
   align-items: center;
   gap: calc(var(--spacing, 0.25rem) * 2);
   font-size: 0.875rem;
-  color: var(--muted-foreground);
+  color: var(--foreground-subtle);
 }
 
 .text svg {

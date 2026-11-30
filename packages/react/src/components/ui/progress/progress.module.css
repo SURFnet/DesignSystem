@@ -12,12 +12,12 @@
   align-items: center;
   overflow-x: hidden;
   border-radius: 9999px;
-  background-color: var(--muted);
+  background-color: var(--background-base);
 }
 
 .indicator {
   height: 100%;
-  background-color: var(--primary);
+  background-color: var(--background-primary);
   transition: all 150ms ease;
 }
 
@@ -29,6 +29,6 @@
 .value {
   margin-left: auto;
   font-size: 0.875rem;
-  color: var(--muted-foreground);
+  color: var(--foreground-subtle);
   font-variant-numeric: tabular-nums;
 }

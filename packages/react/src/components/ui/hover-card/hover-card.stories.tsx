@@ -65,10 +65,10 @@ export const Default: Story = {
           </Avatar>
           <div className="flex flex-col gap-1">
             <p className="text-sm font-medium">@surfnet</p>
-            <p className="text-sm text-muted-foreground">
+            <p className="text-sm text-foreground-subtle">
               Dutch collaborative organisation for IT in education and research.
             </p>
-            <div className="flex items-center gap-1 pt-1 text-xs text-muted-foreground">
+            <div className="flex items-center gap-1 pt-1 text-xs text-foreground-subtle">
               <CalendarBlankIcon />
               <span>Joined December 2010</span>
             </div>

@@ -82,13 +82,13 @@
 .groupWithSpacing .slot {
   border: 1px solid var(--border);
   border-radius: var(--radius-md, calc(var(--radius, 0.625rem) * 0.8));
-  background-color: var(--background);
+  background-color: var(--background-panel);
   color: var(--foreground);
 }
 
 /* Background only, so the invalid/active border rules below still win. */
 :global(.dark) .groupWithSpacing .slot {
-  background-color: var(--background);
+  background-color: var(--background-panel);
 }
 
 .slot[aria-invalid='true'] {

@@ -10,7 +10,7 @@
 }
 
 .placeholder {
-  color: var(--placeholder);
+  color: var(--foreground-placeholder);
 }
 
 .popoverContent {

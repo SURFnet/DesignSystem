@@ -17,7 +17,7 @@
 }
 
 .textarea::placeholder {
-  color: var(--placeholder);
+  color: var(--foreground-placeholder);
 }
 
 .textarea:hover:where(:not(:disabled)) {

@@ -17,7 +17,7 @@
 }
 
 .toggle:hover {
-  background-color: var(--muted);
+  background-color: var(--background-base);
   color: var(--foreground);
 }
 
@@ -41,8 +41,8 @@
 }
 
 .toggle[aria-pressed='true'] {
-  background-color: var(--secondary);
-  color: var(--secondary-foreground);
+  background-color: var(--background-secondary);
+  color: var(--foreground-on-secondary);
 }
 
 .toggle svg {
@@ -71,7 +71,7 @@
 }
 
 .variantOutline:hover {
-  background-color: var(--muted);
+  background-color: var(--background-base);
 }
 
 .sizeDefault {

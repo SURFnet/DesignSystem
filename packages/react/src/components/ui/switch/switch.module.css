@@ -42,7 +42,7 @@
 }
 
 .switch[data-checked] {
-  background-color: var(--primary);
+  background-color: var(--background-primary);
 }
 
 .switch[data-unchecked] {
@@ -62,7 +62,7 @@
   pointer-events: none;
   display: block;
   border-radius: 9999px;
-  background-color: var(--background);
+  background-color: var(--background-panel);
   box-shadow: none;
   transition: transform 150ms ease;
 }
@@ -86,7 +86,7 @@
 }
 
 :global(.dark) .switch[data-checked] .thumb {
-  background-color: var(--primary-foreground);
+  background-color: var(--foreground-on-primary);
 }
 
 :global(.dark) .switch[data-unchecked] .thumb {

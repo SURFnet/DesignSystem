@@ -27,8 +27,8 @@
 }
 
 .item[data-state='on'] {
-  background-color: var(--secondary);
-  color: var(--secondary-foreground);
+  background-color: var(--background-secondary);
+  color: var(--foreground-on-secondary);
 }
 
 /* spacing=0 segmented control */

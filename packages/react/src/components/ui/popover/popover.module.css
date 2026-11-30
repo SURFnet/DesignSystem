@@ -31,7 +31,7 @@
 }
 
 .description {
-  color: var(--muted-foreground);
+  color: var(--foreground-subtle);
 }
 
 /*

@@ -30,7 +30,7 @@
   padding: calc(var(--spacing, 0.25rem) * 1.5) calc(var(--spacing, 0.25rem) * 2);
   font-size: 0.75rem;
   font-weight: 500;
-  color: var(--muted-foreground);
+  color: var(--foreground-subtle);
 }
 
 .label[data-inset] {
@@ -51,7 +51,7 @@
 }
 
 .item:focus {
-  background-color: var(--muted);
+  background-color: var(--background-base);
   color: var(--foreground);
 }
 
@@ -101,7 +101,7 @@
 }
 
 .subTrigger:focus {
-  background-color: var(--muted);
+  background-color: var(--background-base);
   color: var(--foreground);
 }
 
@@ -111,8 +111,8 @@
 
 .subTrigger[data-open],
 .subTrigger[data-popup-open] {
-  background-color: var(--secondary);
-  color: var(--secondary-foreground);
+  background-color: var(--background-secondary);
+  color: var(--foreground-on-secondary);
 }
 
 .subTrigger svg {
@@ -141,13 +141,13 @@
 }
 
 .checkItem:focus {
-  background-color: var(--muted);
+  background-color: var(--background-base);
   color: var(--foreground);
 }
 
 .checkItem[data-checked] {
-  background-color: var(--secondary);
-  color: var(--secondary-foreground);
+  background-color: var(--background-secondary);
+  color: var(--foreground-on-secondary);
 }
 
 .checkItem[data-inset] {
@@ -186,7 +186,7 @@
   margin-left: auto;
   font-size: 0.75rem;
   letter-spacing: 0.1em;
-  color: var(--muted-foreground);
+  color: var(--foreground-subtle);
 }
 
 .item:focus .shortcut {

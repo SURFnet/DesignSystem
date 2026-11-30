@@ -41,11 +41,11 @@
 }
 
 .trigger:hover {
-  background-color: var(--muted);
+  background-color: var(--background-base);
 }
 
 .trigger:focus {
-  background-color: var(--muted);
+  background-color: var(--background-base);
 }
 
 .trigger:focus-visible {
@@ -60,8 +60,8 @@
 
 .trigger[data-open],
 .trigger[data-popup-open] {
-  background-color: var(--secondary);
-  color: var(--secondary-foreground);
+  background-color: var(--background-secondary);
+  color: var(--foreground-on-secondary);
 }
 
 .triggerCaret {
@@ -136,11 +136,11 @@
 }
 
 .link:hover {
-  background-color: var(--muted);
+  background-color: var(--background-base);
 }
 
 .link:focus {
-  background-color: var(--muted);
+  background-color: var(--background-base);
 }
 
 .link:focus-visible {
@@ -149,13 +149,13 @@
 }
 
 .link[data-active='true'] {
-  background-color: var(--secondary);
-  color: var(--secondary-foreground);
+  background-color: var(--background-secondary);
+  color: var(--foreground-on-secondary);
 }
 
 .link[data-active='true']:hover,
 .link[data-active='true']:focus {
-  background-color: var(--secondary);
+  background-color: var(--background-secondary);
 }
 
 .link svg {

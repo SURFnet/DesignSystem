@@ -27,12 +27,12 @@
 }
 
 .select::selection {
-  background-color: var(--primary);
-  color: var(--primary-foreground);
+  background-color: var(--background-primary);
+  color: var(--foreground-on-primary);
 }
 
 .select::placeholder {
-  color: var(--placeholder);
+  color: var(--foreground-placeholder);
 }
 
 .select:focus-visible {
@@ -74,7 +74,7 @@
   right: calc(var(--spacing, 0.25rem) * 2.5);
   width: calc(var(--spacing, 0.25rem) * 4);
   height: calc(var(--spacing, 0.25rem) * 4);
-  color: var(--muted-foreground);
+  color: var(--foreground-subtle);
   transform: translateY(-50%);
   user-select: none;
 }

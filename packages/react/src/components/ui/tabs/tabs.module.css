@@ -15,7 +15,7 @@
   justify-content: center;
   border-radius: var(--radius-lg, var(--radius, 0.625rem));
   padding: 3px;
-  color: var(--muted-foreground);
+  color: var(--foreground-subtle);
 }
 
 .root[data-orientation='horizontal'] .list,
@@ -30,7 +30,7 @@
 }
 
 .listDefault {
-  background-color: var(--muted);
+  background-color: var(--background-base);
 }
 
 .listLine {
@@ -69,7 +69,7 @@
 }
 
 :global(.dark) .trigger {
-  color: var(--muted-foreground);
+  color: var(--foreground-subtle);
 }
 
 :global(.dark) .trigger:hover {
@@ -104,7 +104,7 @@
 }
 
 .trigger[data-active] {
-  background-color: var(--background);
+  background-color: var(--background-panel);
   color: var(--foreground);
 }
 

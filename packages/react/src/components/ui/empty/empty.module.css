@@ -46,7 +46,7 @@
   align-items: center;
   justify-content: center;
   border-radius: var(--radius-lg, var(--radius, 0.625rem));
-  background-color: var(--muted);
+  background-color: var(--background-base);
   color: var(--foreground);
 }
 
@@ -65,7 +65,7 @@
 .description {
   font-size: 0.875rem;
   line-height: 1.625;
-  color: var(--muted-foreground);
+  color: var(--foreground-subtle);
 }
 
 .description a {
@@ -74,7 +74,7 @@
 }
 
 .description a:hover {
-  color: var(--primary);
+  color: var(--background-primary);
 }
 
 .content {

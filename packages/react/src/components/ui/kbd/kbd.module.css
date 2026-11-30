@@ -8,22 +8,22 @@
   justify-content: center;
   gap: calc(var(--spacing, 0.25rem) * 1);
   border-radius: var(--radius-sm, calc(var(--radius, 0.625rem) * 0.6));
-  background-color: var(--muted);
+  background-color: var(--background-base);
   padding-inline: calc(var(--spacing, 0.25rem) * 1);
   font-family: var(--font-sans, sans-serif);
   font-size: 0.75rem;
   font-weight: 500;
-  color: var(--muted-foreground);
+  color: var(--foreground-subtle);
   user-select: none;
 }
 
 :global([data-slot='tooltip-content']) .kbd {
-  background-color: color-mix(in oklch, var(--background) 20%, transparent);
-  color: var(--background);
+  background-color: color-mix(in oklch, var(--background-panel) 20%, transparent);
+  color: var(--background-panel);
 }
 
 :global(.dark) :global([data-slot='tooltip-content']) .kbd {
-  background-color: color-mix(in oklch, var(--background) 10%, transparent);
+  background-color: color-mix(in oklch, var(--background-panel) 10%, transparent);
 }
 
 .kbd svg {
