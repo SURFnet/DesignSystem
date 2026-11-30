@@ -139,6 +139,11 @@ standaardteksten daar ook uit. Dat werkt net als de design tokens: de build van
 `scripts/copy-microcopy.ts`) en bouwen de teksten zo mee in. Een tekst wijzigen doe je dus alleen in de
 JSON.
 
+Draait Storybook al terwijl je de JSON wijzigt? Start het dan opnieuw (`pnpm storybook`). Het kopiëren
+gebeurt alleen bij het opstarten, dus tot die tijd tonen de componenten nog de oude tekst. De tabel bij
+[Foundations › Microcopy](?path=/docs/foundations-microcopy--docs) leest de JSON wél direct en kan de
+nieuwe tekst dus al eerder tonen.
+
 Een nieuwe standaardtekst voeg je zo toe:
 
 1. Kies een key als `<component>.<onderdeel>`, bijvoorbeeld `dialog.close`.

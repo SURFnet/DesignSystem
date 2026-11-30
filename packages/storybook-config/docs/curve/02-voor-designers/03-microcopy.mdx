@@ -43,3 +43,43 @@ probleem én de oplossing nodig, in gewone taal, bij het veld waar het misging.
 
 Zeg wat er wél mag, niet alleen wat er fout is. Verwijs niet naar "het rode veld" of "hierboven":
 die aanwijzing verdwijnt voor wie geen kleur ziet of de pagina beluistert.
+
+## Teksten die al in de componenten zitten
+
+Veel componenten hebben kleine teksten ingebouwd. Sommige zie je, zoals "Vorige" en "Volgende" bij de
+paginering of "(optioneel)" achter een label. Andere zijn alleen voor screenreaders, zoals "Sluiten"
+op het kruisje van een dialoog of "Voortgang" bij een stappenbalk. Ook de standaard foutmeldingen bij
+formuliervelden horen erbij.
+
+Elke tekst heeft een Engelse en een Nederlandse versie. Engels is de standaard; een app kiest één keer
+voor Nederlands.
+
+### Waar je ze vindt
+
+- **Alle teksten op een rij:** [Foundations › Microcopy](?path=/docs/foundations-microcopy--docs). Per
+  component zie je elke tekst in het Engels en Nederlands, wanneer iemand hem ziet of hoort, en de
+  _key_: een vaste naam zoals `dialog.close`.
+- **In een component:** klik in de werkbalk boven een story op **English** om naar **Nederlands** te
+  wisselen. Zo zie je hoe het component er in beide talen uitziet.
+
+### Een tekst laten aanpassen
+
+Past een tekst niet bij jouw ontwerp? Er zijn drie manieren, van klein naar groot:
+
+| Wat je wilt                                           | Hoe                                                                                                                                        |
+| ----------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| Een andere tekst op **één plek**                      | Zet de nieuwe tekst in je ontwerp. De developer geeft hem mee aan dat ene component.                                                       |
+| Een andere tekst in **je hele app**                   | Geef de developer de key en de nieuwe tekst. Die vervangt hem dan overal in de app in één keer.                                            |
+| Een betere tekst voor **iedereen die Curve gebruikt** | Maak een issue aan in [GitHub](https://github.com/SURFnet/DesignSystem/issues) met de key en een voorstel in het Engels én het Nederlands. |
+
+Noem in je overdracht altijd de **key**. Dan weet de developer precies welke tekst je bedoelt, ook als
+hij alleen voorgelezen wordt en dus niet in je ontwerp te zien is.
+
+### Let op
+
+- **Vergeet de onzichtbare teksten niet.** Een kruisje zonder tekst is voor een screenreader een knop
+  zonder naam. Pas je een dialoog aan, kijk dan ook of "Sluiten" nog klopt.
+- **Houd ze kort.** Een screenreader leest de tekst bij elk bezoek voor. "Sluiten" is beter dan "Klik
+  hier om dit venster te sluiten".
+- **Denk aan beide talen.** Stel je een nieuwe standaardtekst voor, geef dan ook de vertaling. Nederlands
+  is vaak langer dan Engels; kijk of het nog past.
