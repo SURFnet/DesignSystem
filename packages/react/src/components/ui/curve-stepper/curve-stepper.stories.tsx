@@ -7,12 +7,19 @@ import { Button } from '@/components/ui/button';
 import { Field, FieldError, FieldLabel } from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
 
-import { CurveStep, CurveStepper, CurveStepperNext, CurveStepperPrevious } from './curve-stepper';
+import {
+  CurveStep,
+  CurveStepper,
+  CurveStepperActions,
+  CurveStepperNext,
+  CurveStepperPrevious,
+} from './curve-stepper';
 
 const meta = {
   title: 'Components/CurveStepper',
   component: CurveStepper,
   parameters: {
+    layout: 'padded',
     docs: {
       description: {
         component: curveStepperContract.docs.description,
@@ -69,111 +76,121 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 
-function Placeholder({ children }: { children: React.ReactNode }) {
-  return (
-    <div className="flex h-32 items-center justify-center rounded-lg border-2 border-dashed text-muted-foreground">
-      {children}
-    </div>
-  );
-}
+// The same three steps as the Angular stories' `steps` template. An array (not a
+// fragment), because CurveStepper reads its CurveStep children directly.
+const steps = [
+  <CurveStep key="account" label="Account" icon={<UserIcon />}>
+    <p>Content of step 1.</p>
+    <CurveStepperActions>
+      <CurveStepperNext>Next</CurveStepperNext>
+    </CurveStepperActions>
+  </CurveStep>,
+  <CurveStep key="payment" label="Payment" icon={<CreditCardIcon />}>
+    <p>Content of step 2.</p>
+    <CurveStepperActions>
+      <CurveStepperPrevious variant="outline">Back</CurveStepperPrevious>
+      <CurveStepperNext>Next</CurveStepperNext>
+    </CurveStepperActions>
+  </CurveStep>,
+  <CurveStep key="delivery" label="Delivery" icon={<PackageIcon />}>
+    <p>Content of step 3.</p>
+    <CurveStepperActions>
+      <CurveStepperPrevious variant="outline">Back</CurveStepperPrevious>
+      <Button>Finish</Button>
+    </CurveStepperActions>
+  </CurveStep>,
+];
 
-function StepBody({ index, last = false }: { index: number; last?: boolean }) {
-  return (
-    <div className="flex flex-col gap-4 py-2">
-      <Placeholder>Content {index}</Placeholder>
-      <div className={index === 1 ? 'flex justify-end' : 'flex justify-between gap-2'}>
-        {index > 1 && <CurveStepperPrevious variant="outline">Back</CurveStepperPrevious>}
-        {last ? <Button>Finish</Button> : <CurveStepperNext>Next</CurveStepperNext>}
-      </div>
-    </div>
-  );
-}
-
-const icons = [<UserIcon key="user" />, <CreditCardIcon key="card" />, <PackageIcon key="box" />];
-
-function ThreeSteps(props: React.ComponentProps<typeof CurveStepper>) {
-  return (
-    <CurveStepper {...props}>
-      <CurveStep label="Account" icon={icons[0]}>
-        <StepBody index={1} />
-      </CurveStep>
-      <CurveStep label="Payment" icon={icons[1]}>
-        <StepBody index={2} />
-      </CurveStep>
-      <CurveStep label="Delivery" icon={icons[2]}>
-        <StepBody index={3} last />
-      </CurveStep>
-    </CurveStepper>
-  );
-}
+// Every option story starts on step 2, so a reached step (check, filled connector) shows.
+const renderStepper = (args: Story['args']) => <CurveStepper {...args}>{steps}</CurveStepper>;
 
 /** Playground: every control above is live here. */
 export const Default: Story = {
-  render: (args) => (
-    <div className="w-full max-w-3xl">
-      <ThreeSteps {...args} />
-    </div>
-  ),
+  render: renderStepper,
 };
 
-/** Horizontal (default) and vertical. Use vertical when content is dense or space is narrow. */
-export const Orientations: Story = {
-  render: () => (
-    <div className="flex w-full max-w-3xl flex-col gap-10">
-      {curveStepperContract.props.orientations.map((value) => (
-        <ThreeSteps key={value} orientation={value} defaultValue={1} />
-      ))}
-    </div>
-  ),
+export const Horizontal: Story = {
+  tags: ['!autodocs'],
+  args: { orientation: 'horizontal', defaultValue: 1 },
+  parameters: {
+    docs: { description: { story: curveStepperContract.docs.orientations.horizontal } },
+  },
+  render: renderStepper,
 };
 
-/** Label beside (`end`) or below (`bottom`) the indicator. */
-export const LabelPositions: Story = {
-  render: () => (
-    <div className="flex w-full max-w-3xl flex-col gap-10">
-      {curveStepperContract.props.labelPositions.map((value) => (
-        <ThreeSteps key={value} labelPosition={value} defaultValue={1} />
-      ))}
-    </div>
-  ),
+export const Vertical: Story = {
+  tags: ['!autodocs'],
+  args: { orientation: 'vertical', defaultValue: 1 },
+  parameters: { docs: { description: { story: curveStepperContract.docs.orientations.vertical } } },
+  render: renderStepper,
 };
 
-/** Step headers above (`top`) or below (`bottom`) the content. */
-export const HeaderPositions: Story = {
-  render: () => (
-    <div className="flex w-full max-w-3xl flex-col gap-10">
-      {curveStepperContract.props.headerPositions.map((value) => (
-        <ThreeSteps key={value} headerPosition={value} defaultValue={1} />
-      ))}
-    </div>
-  ),
+export const LabelEnd: Story = {
+  tags: ['!autodocs'],
+  args: { labelPosition: 'end', defaultValue: 1 },
+  parameters: { docs: { description: { story: curveStepperContract.docs.labelPositions.end } } },
+  render: renderStepper,
 };
 
-/** `state`: a check once reached. `number`: always the number. `icon`: the step's own icon. */
-export const IndicatorModes: Story = {
-  render: () => (
-    <div className="flex w-full max-w-3xl flex-col gap-10">
-      {curveStepperContract.props.indicatorModes.map((value) => (
-        <ThreeSteps key={value} indicatorMode={value} defaultValue={1} />
-      ))}
-    </div>
-  ),
+export const LabelBottom: Story = {
+  tags: ['!autodocs'],
+  args: { labelPosition: 'bottom', defaultValue: 1 },
+  parameters: { docs: { description: { story: curveStepperContract.docs.labelPositions.bottom } } },
+  render: renderStepper,
 };
 
-function LinearExample() {
-  const [name, setName] = React.useState('');
-  const [touched, setTouched] = React.useState(false);
-  const invalid = name.trim() === '';
+export const HeaderTop: Story = {
+  tags: ['!autodocs'],
+  args: { headerPosition: 'top', defaultValue: 1 },
+  parameters: { docs: { description: { story: curveStepperContract.docs.headerPositions.top } } },
+  render: renderStepper,
+};
 
-  return (
-    <CurveStepper linear>
-      <CurveStep
-        label="Identity"
-        completed={!invalid}
-        hasError={touched && invalid}
-        errorMessage="Name is required"
-      >
-        <div className="flex flex-col gap-4 py-2">
+export const HeaderBottom: Story = {
+  tags: ['!autodocs'],
+  args: { headerPosition: 'bottom', defaultValue: 1 },
+  parameters: {
+    docs: { description: { story: curveStepperContract.docs.headerPositions.bottom } },
+  },
+  render: renderStepper,
+};
+
+export const IndicatorState: Story = {
+  tags: ['!autodocs'],
+  args: { indicatorMode: 'state', defaultValue: 1 },
+  parameters: { docs: { description: { story: curveStepperContract.docs.indicatorModes.state } } },
+  render: renderStepper,
+};
+
+export const IndicatorNumber: Story = {
+  tags: ['!autodocs'],
+  args: { indicatorMode: 'number', defaultValue: 1 },
+  parameters: { docs: { description: { story: curveStepperContract.docs.indicatorModes.number } } },
+  render: renderStepper,
+};
+
+export const IndicatorIcon: Story = {
+  tags: ['!autodocs'],
+  args: { indicatorMode: 'icon', defaultValue: 1 },
+  parameters: { docs: { description: { story: curveStepperContract.docs.indicatorModes.icon } } },
+  render: renderStepper,
+};
+
+/** With `linear`, a step that isn't complete blocks the steps after it. */
+export const Linear: Story = {
+  render: function Render() {
+    const [name, setName] = React.useState('');
+    const [touched, setTouched] = React.useState(false);
+    const invalid = name.trim() === '';
+
+    return (
+      <CurveStepper linear>
+        <CurveStep
+          label="Identity"
+          completed={!invalid}
+          hasError={touched && invalid}
+          errorMessage="Name is required"
+        >
           <Field data-invalid={touched && invalid}>
             <FieldLabel htmlFor="stepper-name">Name</FieldLabel>
             <Input
@@ -186,45 +203,46 @@ function LinearExample() {
             />
             {touched && invalid && <FieldError>This field is required.</FieldError>}
           </Field>
-          <div className="flex justify-end">
+          <CurveStepperActions>
             <CurveStepperNext onClick={() => setTouched(true)}>Next</CurveStepperNext>
-          </div>
-        </div>
-      </CurveStep>
-      <CurveStep label="Security" optional>
-        <StepBody index={2} />
-      </CurveStep>
-      <CurveStep label="Review">
-        <StepBody index={3} last />
-      </CurveStep>
-    </CurveStepper>
-  );
-}
-
-/** With `linear`, a step that isn't complete blocks the steps after it. */
-export const Linear: Story = {
-  render: () => (
-    <div className="w-full max-w-3xl">
-      <LinearExample />
-    </div>
-  ),
+          </CurveStepperActions>
+        </CurveStep>
+        <CurveStep label="Security" optional>
+          <p>Content of step 2.</p>
+          <CurveStepperActions>
+            <CurveStepperPrevious variant="outline">Back</CurveStepperPrevious>
+            <CurveStepperNext>Next</CurveStepperNext>
+          </CurveStepperActions>
+        </CurveStep>
+        <CurveStep label="Review">
+          <p>Content of step 3.</p>
+          <CurveStepperActions>
+            <CurveStepperPrevious variant="outline">Back</CurveStepperPrevious>
+            <Button>Finish</Button>
+          </CurveStepperActions>
+        </CurveStep>
+      </CurveStepper>
+    );
+  },
 };
 
 /** A step with `hasError` shows a warning icon and its `errorMessage`. */
 export const WithError: Story = {
   render: () => (
-    <div className="w-full max-w-3xl">
-      <CurveStepper defaultValue={2}>
-        <CurveStep label="Account">
-          <StepBody index={1} />
-        </CurveStep>
-        <CurveStep label="Payment" hasError errorMessage="Card was declined">
-          <StepBody index={2} />
-        </CurveStep>
-        <CurveStep label="Delivery">
-          <StepBody index={3} last />
-        </CurveStep>
-      </CurveStepper>
-    </div>
+    <CurveStepper defaultValue={2}>
+      <CurveStep label="Account">
+        <p>Content of step 1.</p>
+      </CurveStep>
+      <CurveStep label="Payment" hasError errorMessage="Card was declined">
+        <p>Content of step 2.</p>
+      </CurveStep>
+      <CurveStep label="Delivery">
+        <p>Content of step 3.</p>
+        <CurveStepperActions>
+          <CurveStepperPrevious variant="outline">Back</CurveStepperPrevious>
+          <Button>Finish</Button>
+        </CurveStepperActions>
+      </CurveStep>
+    </CurveStepper>
   ),
 };

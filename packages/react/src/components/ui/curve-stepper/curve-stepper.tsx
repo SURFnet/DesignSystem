@@ -32,7 +32,8 @@ type StepperModuleClasses = Record<
   | 'headerError'
   | 'verticalStep'
   | 'collapse'
-  | 'verticalContent',
+  | 'verticalContent'
+  | 'actions',
   string
 >;
 
@@ -429,5 +430,19 @@ function CurveStepperPrevious({ onClick, ...props }: StepperButtonProps) {
   );
 }
 
-export { CurveStepper, CurveStep, CurveStepperNext, CurveStepperPrevious, useStepper };
+/** Row for a step's buttons: Previous on the start side, everything else on the end side. */
+function CurveStepperActions({ className, ...props }: React.ComponentProps<'div'>) {
+  return (
+    <div data-slot="curve-stepper-actions" className={cn(styles.actions, className)} {...props} />
+  );
+}
+
+export {
+  CurveStepper,
+  CurveStep,
+  CurveStepperActions,
+  CurveStepperNext,
+  CurveStepperPrevious,
+  useStepper,
+};
 export type { CurveStepperProps, CurveStepProps };

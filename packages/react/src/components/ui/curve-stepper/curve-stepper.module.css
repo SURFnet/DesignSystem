@@ -147,6 +147,19 @@
   color: var(--muted-foreground);
 }
 
+/* Actions: a step's button row. Previous on the start side, the rest on the end side. */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: calc(var(--spacing, 0.25rem) * 2);
+  margin-block-start: calc(var(--spacing, 0.25rem) * 4);
+}
+
+.actions > [data-slot='curve-stepper-previous'] {
+  margin-inline-end: auto;
+}
+
 /* Vertical: each step stacks its header, collapsible content and a connector. */
 .verticalStep {
   display: flex;

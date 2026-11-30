@@ -15,8 +15,19 @@ export class CurveStepperNext extends CdkStepperNext {}
 @Directive({
   selector: 'button[curveStepperPrevious]',
   host: {
+    class: 'curve-stepper-previous',
     'data-slot': 'curve-stepper-previous',
     '[type]': 'type',
   },
 })
 export class CurveStepperPrevious extends CdkStepperPrevious {}
+
+/** Row for a step's buttons: Previous on the start side, everything else on the end side. */
+@Directive({
+  selector: '[curveStepperActions]',
+  host: {
+    class: 'curve-stepper-actions',
+    'data-slot': 'curve-stepper-actions',
+  },
+})
+export class CurveStepperActions {}

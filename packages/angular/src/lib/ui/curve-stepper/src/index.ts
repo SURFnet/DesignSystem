@@ -1,7 +1,11 @@
 import { CurveStepComponent, CurveStepContent, CurveStepLabel } from './lib/curve-step';
 import { CurveStepHeaderComponent } from './lib/curve-step-header';
 import { CurveStepperComponent } from './lib/curve-stepper';
-import { CurveStepperNext, CurveStepperPrevious } from './lib/curve-stepper-buttons';
+import {
+  CurveStepperActions,
+  CurveStepperNext,
+  CurveStepperPrevious,
+} from './lib/curve-stepper-buttons';
 
 export * from './lib/curve-step';
 export * from './lib/curve-step-header';
@@ -17,4 +21,5 @@ export const CurveStepperImports = [
   CurveStepContent,
   CurveStepperNext,
   CurveStepperPrevious,
+  CurveStepperActions,
 ] as const;
