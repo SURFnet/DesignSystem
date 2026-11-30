@@ -139,7 +139,7 @@ The app also runs its **own Tailwind v4** build (`@tailwindcss/postcss` +
 [`app/globals.css`](apps/react-app/app/globals.css)) so you can write Tailwind utilities in
 the app. To avoid a second preflight on top of the package's compiled CSS, `globals.css`
 imports Tailwind granularly (no `preflight.css`) and re-declares the token → color mapping,
-so app utilities like `bg-primary` resolve to the same `@surfnet/curve-tokens` variables.
+so app utilities like `bg-background-primary` resolve to the same `@surfnet/curve-tokens` variables.
 
 ## Adding a component
 
