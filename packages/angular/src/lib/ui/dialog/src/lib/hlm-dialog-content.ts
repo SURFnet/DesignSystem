@@ -40,9 +40,9 @@ type HlmDialogContentContext = {
     }
 
     @if (showCloseButton()) {
-      <button hlmBtn variant="ghost" size="icon-sm" class="curve-dialog-close" hlmDialogClose>
+      <button hlmBtn variant="ghost" size="icon" class="curve-dialog-close" hlmDialogClose>
         <span class="sr-only">close</span>
-        <ng-icon hlm size="sm" name="phosphorX" />
+        <ng-icon hlm size="base" name="phosphorX" />
       </button>
     }
   `,

@@ -31,11 +31,9 @@ export default meta;
 
 type Story = StoryObj<HlmDialog>;
 
-/** A composed dialog with a trigger, a form, and a footer action. */
-export const Default: Story = {
-  render: () => ({
-    template: `
-      <hlm-dialog>
+/** The "Edit profile" dialog used by `Default` and `Open`. */
+const editProfileTemplate = (state: 'open' | null = null) => `
+      <hlm-dialog${state ? ` state="${state}"` : ''}>
         <button hlmDialogTrigger hlmBtn variant="outline">Edit profile</button>
         <hlm-dialog-content *hlmDialogPortal="let ctx">
           <hlm-dialog-header>
@@ -60,8 +58,21 @@ export const Default: Story = {
           </hlm-dialog-footer>
         </hlm-dialog-content>
       </hlm-dialog>
-    `,
-  }),
+`;
+
+/** A composed dialog with a trigger, a form, and a footer action. */
+export const Default: Story = {
+  render: () => ({ template: editProfileTemplate() }),
+};
+
+/**
+ * The same dialog, open on load (`state="open"`). Shows the open dialog's padding, title
+ * and close button, and gives the visual tests a screenshot of it. Left off the Docs page
+ * (`!autodocs`) so it does not cover it.
+ */
+export const Open: Story = {
+  tags: ['visual-fullpage', '!autodocs'],
+  render: () => ({ template: editProfileTemplate('open') }),
 };
 
 /**

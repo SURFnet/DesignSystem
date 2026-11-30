@@ -36,10 +36,10 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 
-/** A composed dialog with a trigger, a form, and a footer action. */
-export const Default: Story = {
-  render: () => (
-    <Dialog>
+/** The "Edit profile" dialog used by `Default` and `Open`. */
+function EditProfileDialog({ defaultOpen = false }: { defaultOpen?: boolean }) {
+  return (
+    <Dialog defaultOpen={defaultOpen}>
       <DialogTrigger render={<Button variant="outline">Edit profile</Button>} />
       <DialogContent>
         <DialogHeader>
@@ -64,7 +64,22 @@ export const Default: Story = {
         </DialogFooter>
       </DialogContent>
     </Dialog>
-  ),
+  );
+}
+
+/** A composed dialog with a trigger, a form, and a footer action. */
+export const Default: Story = {
+  render: () => <EditProfileDialog />,
+};
+
+/**
+ * The same dialog, open on load (`defaultOpen`). Shows the open dialog's padding, title
+ * and close button, and gives the visual tests a screenshot of it. Left off the Docs page
+ * (`!autodocs`) so it does not cover it.
+ */
+export const Open: Story = {
+  tags: ['visual-fullpage', '!autodocs'],
+  render: () => <EditProfileDialog defaultOpen />,
 };
 
 /**
