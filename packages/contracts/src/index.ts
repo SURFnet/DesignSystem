@@ -18,6 +18,13 @@ export {
   curvePageHeaderContract,
   type CurvePageHeaderMediaVariantName,
 } from './curve-page-header.js';
+export {
+  curveStepperContract,
+  type CurveStepperOrientationName,
+  type CurveStepperLabelPositionName,
+  type CurveStepperHeaderPositionName,
+  type CurveStepperIndicatorModeName,
+} from './curve-stepper.js';
 export { dataTableContract } from './data-table.js';
 export { curveDataTableContract } from './curve-data-table.js';
 export { datePickerContract } from './date-picker.js';
