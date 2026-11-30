@@ -13,10 +13,10 @@
   border: 1px solid var(--input);
   border-radius: var(--radius-md, calc(var(--radius, 0.625rem) * 0.8));
   background-color: transparent;
-  padding-block: calc(var(--spacing, 0.25rem) * 2);
+  padding-block: calc(var(--spacing, 0.25rem) * 1);
   padding-inline: calc(var(--spacing, 0.25rem) * 2.5) calc(var(--spacing, 0.25rem) * 2);
-  font-size: 0.875rem;
-  line-height: 1.25rem;
+  font-size: 1rem;
+  line-height: 1.5rem;
   white-space: nowrap;
   box-shadow: var(--shadow-xs, 0 1px 2px 0 rgb(0 0 0 / 0.05));
   outline: none;
@@ -26,11 +26,12 @@
 }
 
 .curve-select-trigger[data-size='default'] {
-  height: calc(var(--spacing, 0.25rem) * 9);
+  height: calc(var(--spacing, 0.25rem) * 10);
 }
 
 .curve-select-trigger[data-size='sm'] {
   height: calc(var(--spacing, 0.25rem) * 8);
+  padding-block: 0;
 }
 
 .curve-select-trigger[data-placeholder] {

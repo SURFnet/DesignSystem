@@ -5,7 +5,7 @@ import type { SelectTriggerSizeName } from '@surfnet/curve-contracts';
 import * as React from 'react';
 
 import { cn } from '@/lib/utils';
-import { CaretDownIcon, CaretUpDownIcon, CaretUpIcon, CheckIcon } from '@phosphor-icons/react';
+import { CaretDownIcon, CaretUpIcon, CheckIcon } from '@phosphor-icons/react';
 import { useAriaRequired } from '@/components/ui/field/field-context';
 
 import styles from './select.module.css';
@@ -51,7 +51,7 @@ function SelectTrigger({
       {...props}
     >
       {children}
-      <SelectPrimitive.Icon render={<CaretUpDownIcon className={styles.triggerIcon} />} />
+      <SelectPrimitive.Icon render={<CaretDownIcon className={styles.triggerIcon} />} />
     </SelectPrimitive.Trigger>
   );
 }

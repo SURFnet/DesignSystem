@@ -10,7 +10,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { NgIcon, provideIcons } from '@ng-icons/core';
-import { phosphorCaretUpDown } from '@ng-icons/phosphor-icons/regular';
+import { phosphorCaretDown } from '@ng-icons/phosphor-icons/regular';
 import { BrnFieldControl, BrnFieldControlDescribedBy } from '@spartan-ng/brain/field';
 import { BrnSelectTrigger, injectBrnSelectBase } from '@spartan-ng/brain/select';
 import { ariaInvalid, ariaInvalidOverride, hlm } from '../../../utils/src';
@@ -24,7 +24,7 @@ import {
 @Component({
   selector: 'hlm-select-trigger',
   imports: [NgIcon, BrnSelectTrigger, BrnFieldControlDescribedBy],
-  providers: [provideIcons({ phosphorCaretUpDown })],
+  providers: [provideIcons({ phosphorCaretDown })],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { '[attr.aria-required]': 'null', '[attr.aria-invalid]': 'null' },
   template: `
@@ -42,7 +42,7 @@ import {
       (blur)="_markTouched()"
     >
       <ng-content />
-      <ng-icon name="phosphorCaretUpDown" class="curve-select-trigger-icon" />
+      <ng-icon name="phosphorCaretDown" class="curve-select-trigger-icon" />
     </button>
   `,
 })
