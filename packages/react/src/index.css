@@ -38,6 +38,23 @@
 }
 
 @theme inline {
+  --color-background-field: var(--background-field);
+  --color-background-inverse: var(--background-inverse);
+  --color-background-primary-subtle: var(--background-primary-subtle);
+  --color-background-primary-hover: var(--background-primary-hover);
+  --color-background-primary-pressed: var(--background-primary-pressed);
+  --color-background-secondary-hover: var(--background-secondary-hover);
+  --color-background-secondary-pressed: var(--background-secondary-pressed);
+  --color-background-danger-pressed: var(--background-danger-pressed);
+  --color-border-strong: var(--border-strong);
+  --color-foreground-placeholder: var(--foreground-placeholder);
+  --color-foreground-disabled: var(--foreground-disabled);
+  --color-foreground-on-inverse: var(--foreground-on-inverse);
+  --color-foreground-info: var(--foreground-info);
+  --color-foreground-success: var(--foreground-success);
+  --color-foreground-warning: var(--foreground-warning);
+  --color-foreground-danger: var(--foreground-danger);
+  --color-ring-offset: var(--ring-offset);
   --font-heading: var(--font-sans);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
