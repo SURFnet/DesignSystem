@@ -19,6 +19,8 @@
 }
 
 .curve-dialog-content {
+  /* Inner spacing: 24px on small screens, 32px from 640px up. */
+  --curve-dialog-padding: calc(var(--spacing, 0.25rem) * 6);
   position: relative;
   display: grid;
   width: 100%;
@@ -27,7 +29,7 @@
   gap: calc(var(--spacing, 0.25rem) * 6);
   border-radius: var(--radius-xl, calc(var(--radius, 0.625rem) * 1.4));
   background-color: var(--popover);
-  padding: calc(var(--spacing, 0.25rem) * 6);
+  padding: var(--curve-dialog-padding);
   font-size: 0.875rem;
   line-height: 1.25rem;
   color: var(--popover-foreground);
@@ -37,15 +39,17 @@
 
 @media (min-width: 640px) {
   .curve-dialog-content {
+    --curve-dialog-padding: calc(var(--spacing, 0.25rem) * 8);
     max-width: 28rem;
     margin-inline: 0;
   }
 }
 
+/* Sits just inside the padding, lined up with the title. */
 .curve-dialog-close {
   position: absolute;
-  top: calc(var(--spacing, 0.25rem) * 4);
-  inset-inline-end: calc(var(--spacing, 0.25rem) * 4);
+  top: calc(var(--curve-dialog-padding) - var(--spacing, 0.25rem));
+  inset-inline-end: calc(var(--curve-dialog-padding) - var(--spacing, 0.25rem));
 }
 
 .curve-dialog-header {
@@ -69,8 +73,9 @@
 
 .curve-dialog-title {
   font-family: var(--font-heading, inherit);
+  font-size: var(--text-xl-font-size, 1.5rem);
   font-weight: 500;
-  line-height: 1;
+  line-height: var(--text-xl-line-height, 2rem);
 }
 
 .curve-dialog-description {
