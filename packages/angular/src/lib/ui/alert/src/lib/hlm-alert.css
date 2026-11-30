@@ -32,28 +32,28 @@
 }
 
 .curve-alert--variant-default {
-  background-color: var(--card);
+  background-color: var(--background-raised);
   color: var(--card-foreground);
 }
 
 .curve-alert--variant-info {
-  background-color: var(--info-subtle);
-  color: var(--info-subtle-foreground);
+  background-color: var(--background-info-subtle);
+  color: var(--foreground-on-info-subtle);
 }
 
 .curve-alert--variant-success {
-  background-color: var(--success-subtle);
-  color: var(--success-subtle-foreground);
+  background-color: var(--background-success-subtle);
+  color: var(--foreground-on-success-subtle);
 }
 
 .curve-alert--variant-warning {
-  background-color: var(--warning-subtle);
-  color: var(--warning-subtle-foreground);
+  background-color: var(--background-warning-subtle);
+  color: var(--foreground-on-warning-subtle);
 }
 
 .curve-alert--variant-danger {
-  background-color: var(--danger-subtle);
-  color: var(--danger-subtle-foreground);
+  background-color: var(--background-danger-subtle);
+  color: var(--foreground-on-danger-subtle);
 }
 
 .curve-alert--variant-info > .curve-alert-title,
@@ -75,7 +75,7 @@
   font-size: 0.875rem;
   line-height: 1.25rem;
   text-wrap: balance;
-  color: var(--muted-foreground);
+  color: var(--foreground-subtle);
 }
 
 @media (min-width: 48rem) {

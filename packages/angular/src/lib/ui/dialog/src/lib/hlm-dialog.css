@@ -81,7 +81,7 @@
 .curve-dialog-description {
   font-size: 0.875rem;
   line-height: 1.25rem;
-  color: var(--muted-foreground);
+  color: var(--foreground-subtle);
 }
 
 .curve-dialog-description > a {

@@ -6,7 +6,7 @@
   gap: var(--card-spacing);
   overflow: hidden;
   border-radius: var(--radius-xl, calc(var(--radius, 0.625rem) * 1.4));
-  background-color: var(--card);
+  background-color: var(--background-raised);
   padding-block: var(--card-spacing);
   font-size: 0.875rem;
   line-height: 1.25rem;
@@ -71,7 +71,7 @@
 .curve-card-description {
   font-size: 0.875rem;
   line-height: 1.25rem;
-  color: var(--muted-foreground);
+  color: var(--foreground-subtle);
 }
 
 .curve-card-action {

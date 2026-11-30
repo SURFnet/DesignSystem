@@ -48,10 +48,10 @@
   align-items: center;
   justify-content: center;
   border-radius: calc(infinity * 1px);
-  background-color: var(--muted);
+  background-color: var(--background-base);
   font-size: 0.875rem;
   line-height: 1.25rem;
-  color: var(--muted-foreground);
+  color: var(--foreground-subtle);
 }
 
 .curve-avatar[data-size='sm'] .curve-avatar-fallback {
@@ -68,10 +68,10 @@
   align-items: center;
   justify-content: center;
   border-radius: calc(infinity * 1px);
-  background-color: var(--primary);
+  background-color: var(--background-primary);
   background-blend-mode: color;
-  color: var(--primary-foreground);
-  box-shadow: 0 0 0 2px var(--background);
+  color: var(--foreground-on-primary);
+  box-shadow: 0 0 0 2px var(--background-panel);
   user-select: none;
 }
 
@@ -109,7 +109,7 @@
 }
 
 .curve-avatar-group > [data-slot='avatar'] {
-  box-shadow: 0 0 0 2px var(--background);
+  box-shadow: 0 0 0 2px var(--background-panel);
 }
 
 /* "+N" bubble; follows the size of the avatars in the group. */
@@ -122,11 +122,11 @@
   align-items: center;
   justify-content: center;
   border-radius: calc(infinity * 1px);
-  background-color: var(--muted);
+  background-color: var(--background-base);
   font-size: 0.875rem;
   line-height: 1.25rem;
-  color: var(--muted-foreground);
-  box-shadow: 0 0 0 2px var(--background);
+  color: var(--foreground-subtle);
+  box-shadow: 0 0 0 2px var(--background-panel);
 }
 
 /* line-height !important: beats ng-icon's own unlayered `:host { line-height: initial }`. */

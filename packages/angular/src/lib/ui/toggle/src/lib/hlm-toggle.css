@@ -35,13 +35,13 @@
 }
 
 .curve-toggle:hover {
-  background-color: var(--muted);
+  background-color: var(--background-base);
   color: var(--foreground);
 }
 
 .curve-toggle[aria-pressed='true'] {
-  background-color: var(--secondary);
-  color: var(--secondary-foreground);
+  background-color: var(--background-secondary);
+  color: var(--foreground-on-secondary);
 }
 
 .curve-toggle:focus-visible {

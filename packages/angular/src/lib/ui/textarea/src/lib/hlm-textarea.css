@@ -18,7 +18,7 @@
 }
 
 .curve-textarea::placeholder {
-  color: var(--placeholder);
+  color: var(--foreground-placeholder);
 }
 
 .curve-textarea:hover:where(:not(:disabled)) {

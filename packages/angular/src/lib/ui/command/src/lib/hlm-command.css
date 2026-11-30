@@ -71,7 +71,7 @@
   text-align: center;
   font-size: 0.875rem;
   line-height: 1.25rem;
-  color: var(--muted-foreground);
+  color: var(--foreground-subtle);
 }
 
 .curve-command-group {
@@ -87,7 +87,7 @@
   font-size: 0.75rem;
   line-height: 1rem;
   font-weight: 500;
-  color: var(--muted-foreground);
+  color: var(--foreground-subtle);
 }
 
 .curve-command-item {
@@ -121,11 +121,11 @@
 .curve-command-item > ng-icon:not([class*='text-']) {
   font-size: 1rem;
   line-height: 1.5rem !important;
-  color: var(--muted-foreground);
+  color: var(--foreground-subtle);
 }
 
 .curve-command-item[data-selected] {
-  background-color: var(--muted);
+  background-color: var(--background-base);
 }
 
 .curve-command-item[data-selected='true'] {
@@ -156,5 +156,5 @@
   font-size: 0.75rem;
   line-height: 1rem;
   letter-spacing: 0.1em;
-  color: var(--muted-foreground);
+  color: var(--foreground-subtle);
 }

@@ -21,7 +21,7 @@
 }
 
 .curve-input::placeholder {
-  color: var(--placeholder);
+  color: var(--foreground-placeholder);
 }
 
 .curve-input:hover:where(:not(:disabled)) {

@@ -161,7 +161,7 @@
   width: 100%;
   flex: 1 1 0%;
   flex-direction: column;
-  background-color: var(--background);
+  background-color: var(--background-panel);
 }
 
 @media (min-width: 48rem) {
@@ -289,7 +289,7 @@
 .curve-input.curve-sidebar-input {
   height: calc(var(--spacing, 0.25rem) * 8);
   width: 100%;
-  background-color: var(--background);
+  background-color: var(--background-panel);
   box-shadow: none;
 }
 
@@ -525,7 +525,7 @@
 }
 
 .curve-sidebar-menu-button--variant-outline {
-  background-color: var(--background);
+  background-color: var(--background-panel);
   box-shadow: 0 0 0 1px var(--sidebar-border);
 }
 

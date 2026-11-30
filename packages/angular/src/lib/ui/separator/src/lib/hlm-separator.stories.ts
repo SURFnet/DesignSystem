@@ -72,7 +72,7 @@ export const Horizontal: Story = {
 			<div class="w-72">
 				<p class="text-sm">Curve</p>
 				<hlm-separator ${argsToTemplate(args)} class="my-3" />
-				<p class="text-sm text-muted-foreground">Components for React and Angular.</p>
+				<p class="text-sm text-foreground-subtle">Components for React and Angular.</p>
 			</div>
 		`,
   }),

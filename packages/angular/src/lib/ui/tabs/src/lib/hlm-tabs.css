@@ -15,7 +15,7 @@
   justify-content: center;
   border-radius: var(--radius-lg, var(--radius, 0.625rem));
   padding: 3px;
-  color: var(--muted-foreground);
+  color: var(--foreground-subtle);
 }
 
 [data-slot='tabs'][data-orientation='horizontal'] .curve-tabs-list {
@@ -32,7 +32,7 @@
 }
 
 .curve-tabs-list--variant-default {
-  background-color: var(--muted);
+  background-color: var(--background-base);
 }
 
 .curve-tabs-list--variant-line {
@@ -75,7 +75,7 @@
 }
 
 .dark .curve-tabs-trigger {
-  color: var(--muted-foreground);
+  color: var(--foreground-subtle);
 }
 
 [data-slot='tabs'][data-orientation='vertical'] .curve-tabs-trigger {
@@ -96,7 +96,7 @@
 
 /* Active tab */
 .curve-tabs-trigger:is([data-state='active'], [data-active]:not([data-active='false'])) {
-  background-color: var(--background);
+  background-color: var(--background-panel);
   color: var(--foreground);
 }
 

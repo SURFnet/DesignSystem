@@ -45,7 +45,7 @@
   width: calc(var(--spacing, 0.25rem) * 10);
   height: calc(var(--spacing, 0.25rem) * 10);
   border-radius: var(--radius-lg, var(--radius, 0.625rem));
-  background-color: var(--muted);
+  background-color: var(--background-base);
   color: var(--foreground);
 }
 
@@ -63,7 +63,7 @@
 .curve-empty-description {
   font-size: 0.875rem;
   line-height: 1.625;
-  color: var(--muted-foreground);
+  color: var(--foreground-subtle);
 }
 
 .curve-empty-description > a {
@@ -72,7 +72,7 @@
 }
 
 .curve-empty-description > a:hover {
-  color: var(--primary-strong);
+  color: var(--foreground-primary);
 }
 
 .curve-empty-content {

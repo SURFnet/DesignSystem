@@ -22,7 +22,7 @@
 
 .curve-table-footer {
   border-top-width: 1px;
-  background-color: color-mix(in oklab, var(--muted) 50%, transparent);
+  background-color: color-mix(in oklab, var(--background-base) 50%, transparent);
   font-weight: 500;
 }
 
@@ -40,12 +40,12 @@
 
 .curve-table-row:hover,
 .curve-table-row:has([aria-expanded='true']) {
-  background-color: color-mix(in oklab, var(--muted) 50%, transparent);
+  background-color: color-mix(in oklab, var(--background-base) 50%, transparent);
 }
 
 .curve-table-row[data-state='selected'] {
-  background-color: var(--secondary);
-  color: var(--secondary-foreground);
+  background-color: var(--background-secondary);
+  color: var(--foreground-on-secondary);
 }
 
 .curve-table-head {
@@ -73,5 +73,5 @@
   margin-top: calc(var(--spacing, 0.25rem) * 4);
   font-size: 0.875rem;
   line-height: 1.25rem;
-  color: var(--muted-foreground);
+  color: var(--foreground-subtle);
 }

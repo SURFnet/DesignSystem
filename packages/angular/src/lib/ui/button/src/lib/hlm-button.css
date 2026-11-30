@@ -74,23 +74,23 @@
 
 /* Variants */
 .curve-button--variant-default {
-  background-color: var(--primary);
-  color: var(--primary-foreground);
+  background-color: var(--background-primary);
+  color: var(--foreground-on-primary);
 }
 
 .curve-button--variant-default:hover {
   border-color: transparent;
-  background-color: color-mix(in oklch, var(--primary) 80%, transparent);
+  background-color: color-mix(in oklch, var(--background-primary) 80%, transparent);
 }
 
 .curve-button--variant-outline {
   border-color: var(--border);
-  background-color: var(--background);
+  background-color: var(--background-panel);
 }
 
 .curve-button--variant-outline:hover,
 .curve-button--variant-outline[aria-expanded='true'] {
-  background-color: var(--muted);
+  background-color: var(--background-base);
   color: var(--foreground);
 }
 
@@ -104,24 +104,24 @@
 }
 
 .curve-button--variant-secondary {
-  background-color: var(--secondary);
-  color: var(--secondary-foreground);
+  background-color: var(--background-secondary);
+  color: var(--foreground-on-secondary);
 }
 
 .curve-button--variant-secondary:hover,
 .curve-button--variant-secondary[aria-expanded='true'] {
-  background-color: color-mix(in oklch, var(--secondary), var(--foreground) 5%);
-  color: var(--secondary-foreground);
+  background-color: color-mix(in oklch, var(--background-secondary), var(--foreground) 5%);
+  color: var(--foreground-on-secondary);
 }
 
 .curve-button--variant-ghost:hover,
 .curve-button--variant-ghost[aria-expanded='true'] {
-  background-color: var(--muted);
+  background-color: var(--background-base);
   color: var(--foreground);
 }
 
 .dark .curve-button--variant-ghost:hover {
-  background-color: color-mix(in oklch, var(--muted) 50%, transparent);
+  background-color: color-mix(in oklch, var(--background-base) 50%, transparent);
 }
 
 .curve-button--variant-destructive {
@@ -144,7 +144,7 @@
 }
 
 .curve-button--variant-link {
-  color: var(--primary-strong);
+  color: var(--foreground-primary);
   text-underline-offset: 4px;
 }
 

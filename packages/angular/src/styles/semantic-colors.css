@@ -5,14 +5,14 @@
  */
 
 /* -- text-* -- */
-.text-background {
-  color: var(--background);
+.text-background-panel {
+  color: var(--background-panel);
 }
 .text-foreground {
   color: var(--foreground);
 }
-.text-card {
-  color: var(--card);
+.text-background-raised {
+  color: var(--background-raised);
 }
 .text-card-foreground {
   color: var(--card-foreground);
@@ -23,32 +23,32 @@
 .text-popover-foreground {
   color: var(--popover-foreground);
 }
-.text-primary {
-  color: var(--primary);
+.text-background-primary {
+  color: var(--background-primary);
 }
-.text-primary-foreground {
-  color: var(--primary-foreground);
+.text-foreground-on-primary {
+  color: var(--foreground-on-primary);
 }
-.text-primary-strong {
-  color: var(--primary-strong);
+.text-foreground-primary {
+  color: var(--foreground-primary);
 }
-.text-secondary {
-  color: var(--secondary);
+.text-background-secondary {
+  color: var(--background-secondary);
 }
-.text-secondary-foreground {
-  color: var(--secondary-foreground);
+.text-foreground-on-secondary {
+  color: var(--foreground-on-secondary);
 }
-.text-muted {
-  color: var(--muted);
+.text-background-base {
+  color: var(--background-base);
 }
-.text-muted-foreground {
-  color: var(--muted-foreground);
+.text-foreground-subtle {
+  color: var(--foreground-subtle);
 }
-.text-accent {
-  color: var(--accent);
+.text-background-selected {
+  color: var(--background-selected);
 }
-.text-accent-foreground {
-  color: var(--accent-foreground);
+.text-foreground-on-selected {
+  color: var(--foreground-on-selected);
 }
 .text-destructive {
   color: var(--destructive);
@@ -106,14 +106,14 @@
 }
 
 /* -- bg-* -- */
-.bg-background {
-  background-color: var(--background);
+.bg-background-panel {
+  background-color: var(--background-panel);
 }
 .bg-foreground {
   background-color: var(--foreground);
 }
-.bg-card {
-  background-color: var(--card);
+.bg-background-raised {
+  background-color: var(--background-raised);
 }
 .bg-card-foreground {
   background-color: var(--card-foreground);
@@ -124,32 +124,32 @@
 .bg-popover-foreground {
   background-color: var(--popover-foreground);
 }
-.bg-primary {
-  background-color: var(--primary);
+.bg-background-primary {
+  background-color: var(--background-primary);
 }
-.bg-primary-foreground {
-  background-color: var(--primary-foreground);
+.bg-foreground-on-primary {
+  background-color: var(--foreground-on-primary);
 }
-.bg-primary-strong {
-  background-color: var(--primary-strong);
+.bg-foreground-primary {
+  background-color: var(--foreground-primary);
 }
-.bg-secondary {
-  background-color: var(--secondary);
+.bg-background-secondary {
+  background-color: var(--background-secondary);
 }
-.bg-secondary-foreground {
-  background-color: var(--secondary-foreground);
+.bg-foreground-on-secondary {
+  background-color: var(--foreground-on-secondary);
 }
-.bg-muted {
-  background-color: var(--muted);
+.bg-background-base {
+  background-color: var(--background-base);
 }
-.bg-muted-foreground {
-  background-color: var(--muted-foreground);
+.bg-foreground-subtle {
+  background-color: var(--foreground-subtle);
 }
-.bg-accent {
-  background-color: var(--accent);
+.bg-background-selected {
+  background-color: var(--background-selected);
 }
-.bg-accent-foreground {
-  background-color: var(--accent-foreground);
+.bg-foreground-on-selected {
+  background-color: var(--foreground-on-selected);
 }
 .bg-destructive {
   background-color: var(--destructive);
@@ -216,8 +216,8 @@
 .border-ring {
   border-color: var(--ring);
 }
-.border-primary {
-  border-color: var(--primary);
+.border-background-primary {
+  border-color: var(--background-primary);
 }
 .border-destructive {
   border-color: var(--destructive);

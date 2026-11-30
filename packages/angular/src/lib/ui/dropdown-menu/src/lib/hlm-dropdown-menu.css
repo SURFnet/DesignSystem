@@ -54,7 +54,7 @@
 /* Muted icons, unless they carry their own text-* colour (or are ours). */
 .curve-dropdown-menu-item
   ng-icon:not([class*='text-']):not(.curve-dropdown-menu-sub-indicator-icon) {
-  color: var(--muted-foreground);
+  color: var(--foreground-subtle);
 }
 
 .curve-dropdown-menu-item svg:not([class*='text-']) {
@@ -64,7 +64,7 @@
 
 .curve-dropdown-menu-item:hover,
 .curve-dropdown-menu-item:focus-visible {
-  background-color: var(--muted);
+  background-color: var(--background-base);
 }
 
 .curve-dropdown-menu-item:focus {
@@ -119,13 +119,13 @@
 
 .curve-dropdown-menu-choice:hover,
 .curve-dropdown-menu-choice:focus-visible {
-  background-color: var(--muted);
+  background-color: var(--background-base);
   color: var(--foreground);
 }
 
 .curve-dropdown-menu-choice:is([data-state='checked'], [data-checked]:not([data-checked='false'])) {
-  background-color: var(--secondary);
-  color: var(--secondary-foreground);
+  background-color: var(--background-secondary);
+  color: var(--foreground-on-secondary);
 }
 
 .curve-dropdown-menu-choice[data-disabled] {
@@ -216,7 +216,7 @@
   font-size: 0.75rem;
   line-height: 1rem;
   letter-spacing: 0.1em;
-  color: var(--muted-foreground);
+  color: var(--foreground-subtle);
 }
 
 /*

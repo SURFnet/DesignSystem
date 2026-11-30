@@ -29,8 +29,8 @@
   overflow: visible;
   clip-path: none;
   border-radius: var(--radius-md, calc(var(--radius, 0.625rem) * 0.8));
-  background-color: var(--primary);
-  color: var(--primary-foreground);
+  background-color: var(--background-primary);
+  color: var(--foreground-on-primary);
   font-size: 0.875rem;
   font-weight: 500;
   line-height: 1.25rem;
@@ -38,5 +38,5 @@
   text-underline-offset: 2px;
   outline: 2px solid var(--ring);
   outline-offset: 2px;
-  box-shadow: 0 0 0 4px var(--background);
+  box-shadow: 0 0 0 4px var(--background-panel);
 }

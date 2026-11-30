@@ -35,7 +35,7 @@
 }
 
 .curve-select-trigger[data-placeholder] {
-  color: var(--placeholder);
+  color: var(--foreground-placeholder);
 }
 
 .dark .curve-select-trigger {
@@ -93,7 +93,7 @@
 .curve-select-trigger-icon {
   margin-inline-start: auto;
   font-size: calc(var(--spacing, 0.25rem) * 4);
-  color: var(--muted-foreground);
+  color: var(--foreground-subtle);
 }
 
 .curve-select-value[data-hidden] {
@@ -164,7 +164,7 @@
   padding: calc(var(--spacing, 0.25rem) * 1.5) calc(var(--spacing, 0.25rem) * 2);
   font-size: 0.75rem;
   line-height: 1rem;
-  color: var(--muted-foreground);
+  color: var(--foreground-subtle);
 }
 
 .curve-select-separator {
@@ -238,7 +238,7 @@
 }
 
 .curve-select-item[data-highlighted] {
-  background-color: var(--muted);
+  background-color: var(--background-base);
   color: var(--foreground);
 }
 

@@ -33,9 +33,9 @@
 
 .curve-checkbox:is([data-state='checked'], [data-checked]:not([data-checked='false'])),
 .dark .curve-checkbox:is([data-state='checked'], [data-checked]:not([data-checked='false'])) {
-  border-color: var(--primary);
-  background-color: var(--primary);
-  color: var(--primary-foreground);
+  border-color: var(--background-primary);
+  background-color: var(--background-primary);
+  color: var(--foreground-on-primary);
 }
 
 .curve-checkbox[data-matches-spartan-invalid='true'] {
@@ -53,7 +53,7 @@
 }
 
 .curve-checkbox[data-matches-spartan-invalid='true'][aria-checked='true'] {
-  border-color: var(--primary);
+  border-color: var(--background-primary);
 }
 
 /* Invalid via the control state (forceInvalid or form validation). */

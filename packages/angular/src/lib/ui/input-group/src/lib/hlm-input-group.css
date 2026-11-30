@@ -112,7 +112,7 @@
   font-size: 0.875rem;
   line-height: 1.25rem;
   font-weight: 500;
-  color: var(--muted-foreground);
+  color: var(--foreground-subtle);
   user-select: none;
 }
 
@@ -185,7 +185,7 @@
   gap: calc(var(--spacing, 0.25rem) * 2);
   font-size: 0.875rem;
   line-height: 1.25rem;
-  color: var(--muted-foreground);
+  color: var(--foreground-subtle);
 }
 
 .curve-input-group-text ng-icon {

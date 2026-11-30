@@ -36,7 +36,7 @@
   flex-grow: 1;
   overflow: hidden;
   border-radius: calc(infinity * 1px);
-  background-color: var(--muted);
+  background-color: var(--background-base);
 }
 
 .curve-slider-track[data-orientation='horizontal'] {
@@ -51,7 +51,7 @@
 
 .curve-slider-range {
   position: absolute;
-  background-color: var(--primary);
+  background-color: var(--background-primary);
   user-select: none;
 }
 
@@ -73,7 +73,7 @@
   width: calc(var(--spacing, 0.25rem) * 4);
   height: calc(var(--spacing, 0.25rem) * 4);
   flex-shrink: 0;
-  border: 1px solid var(--primary);
+  border: 1px solid var(--background-primary);
   border-radius: calc(infinity * 1px);
   background-color: #fff;
   box-shadow:
@@ -123,7 +123,7 @@
   font-size: 0.75rem;
   line-height: 1rem;
   font-weight: 500;
-  color: var(--muted-foreground);
+  color: var(--foreground-subtle);
 }
 
 .curve-slider[data-orientation='horizontal'][data-inverted] .curve-slider-ticks {
@@ -161,7 +161,7 @@
 .curve-slider-tick-mark {
   height: calc(var(--spacing, 0.25rem) * 1);
   width: 1px;
-  background-color: color-mix(in oklab, var(--muted-foreground) 70%, transparent);
+  background-color: color-mix(in oklab, var(--foreground-subtle) 70%, transparent);
 }
 
 .curve-slider[data-orientation='vertical'] .curve-slider-tick-mark {

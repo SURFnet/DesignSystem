@@ -33,7 +33,7 @@
 }
 
 .curve-switch:is([data-state='checked'], [data-checked]:not([data-checked='false'])) {
-  background-color: var(--primary);
+  background-color: var(--background-primary);
 }
 
 .curve-switch:focus-visible {
@@ -66,7 +66,7 @@
   pointer-events: none;
   display: block;
   border-radius: calc(infinity * 1px);
-  background-color: var(--background);
+  background-color: var(--background-panel);
   transition-property: transform, translate, scale, rotate;
   transition-duration: 150ms;
   transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
@@ -102,5 +102,5 @@
 }
 
 .dark .curve-switch-thumb:is([data-state='checked'], [data-checked]:not([data-checked='false'])) {
-  background-color: var(--primary-foreground);
+  background-color: var(--foreground-on-primary);
 }

@@ -34,13 +34,13 @@
 }
 
 .curve-native-select::placeholder {
-  color: var(--placeholder);
+  color: var(--foreground-placeholder);
 }
 
 .curve-native-select::selection,
 .curve-native-select *::selection {
-  background-color: var(--primary);
-  color: var(--primary-foreground);
+  background-color: var(--background-primary);
+  color: var(--foreground-on-primary);
 }
 
 .dark .curve-native-select {
@@ -84,7 +84,7 @@
   inset-inline-end: calc(var(--spacing, 0.25rem) * 2.5);
   translate: 0 -50%;
   font-size: calc(var(--spacing, 0.25rem) * 4);
-  color: var(--muted-foreground);
+  color: var(--foreground-subtle);
   user-select: none;
 }
 

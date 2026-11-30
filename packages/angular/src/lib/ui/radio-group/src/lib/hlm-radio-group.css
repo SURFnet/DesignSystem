@@ -35,7 +35,7 @@
   justify-content: center;
   border: 1px solid var(--input);
   border-radius: calc(infinity * 1px);
-  color: var(--primary);
+  color: var(--background-primary);
   box-shadow: var(--shadow-xs, 0 1px 2px 0 rgb(0 0 0 / 0.05));
   outline: none;
   transition-property: color, box-shadow;
@@ -69,11 +69,11 @@
 }
 
 .brn-radio-checked .curve-radio-indicator {
-  border-color: var(--primary);
-  background-color: var(--primary);
-  color: var(--primary-foreground);
+  border-color: var(--background-primary);
+  background-color: var(--background-primary);
+  color: var(--foreground-on-primary);
 }
 
 .curve-radio[data-checked='true'] .curve-radio-indicator-dot {
-  background-color: var(--background);
+  background-color: var(--background-panel);
 }
