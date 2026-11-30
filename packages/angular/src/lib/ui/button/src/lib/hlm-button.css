@@ -80,7 +80,7 @@
 
 .curve-button--variant-default:hover {
   border-color: transparent;
-  background-color: color-mix(in oklch, var(--background-primary) 80%, transparent);
+  background-color: var(--background-primary-hover);
 }
 
 .curve-button--variant-outline {

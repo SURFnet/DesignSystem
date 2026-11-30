@@ -111,13 +111,13 @@
 
 .curve-field-label:has(:is([data-state='checked'], [data-checked]:not([data-checked='false']))) {
   border-color: color-mix(in oklab, var(--background-primary) 30%, transparent);
-  background-color: color-mix(in oklab, var(--background-primary) 5%, transparent);
+  background-color: var(--background-primary-subtle);
 }
 
 .dark
   .curve-field-label:has(:is([data-state='checked'], [data-checked]:not([data-checked='false']))) {
   border-color: color-mix(in oklab, var(--background-primary) 20%, transparent);
-  background-color: color-mix(in oklab, var(--background-primary) 10%, transparent);
+  background-color: var(--background-primary-subtle);
 }
 
 /* A label wrapping a whole field becomes a selectable card. */

@@ -55,7 +55,7 @@
 }
 
 a.curve-badge--variant-default:hover {
-  background-color: color-mix(in oklch, var(--background-primary) 80%, transparent);
+  background-color: var(--background-primary-hover);
 }
 
 .curve-badge--variant-secondary {
@@ -64,7 +64,7 @@ a.curve-badge--variant-default:hover {
 }
 
 a.curve-badge--variant-secondary:hover {
-  background-color: color-mix(in oklch, var(--background-secondary) 80%, transparent);
+  background-color: var(--background-secondary-hover);
 }
 
 .curve-badge--variant-info {

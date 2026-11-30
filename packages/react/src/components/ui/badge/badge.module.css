@@ -51,7 +51,7 @@
 }
 
 a.variantDefault:hover {
-  background-color: color-mix(in oklch, var(--background-primary) 80%, transparent);
+  background-color: var(--background-primary-hover);
 }
 
 .variantSecondary {
@@ -60,7 +60,7 @@ a.variantDefault:hover {
 }
 
 a.variantSecondary:hover {
-  background-color: color-mix(in oklch, var(--background-secondary) 80%, transparent);
+  background-color: var(--background-secondary-hover);
 }
 
 .variantInfo {
