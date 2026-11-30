@@ -14,6 +14,7 @@ import type {
   CurveStepperIndicatorModeName,
   CurveStepperLabelPositionName,
 } from '@surfnet/curve-contracts';
+import { injectMicrocopy } from '../../../../microcopy';
 import { CurveStepLabel } from './curve-step';
 
 /** Internal: the clickable header of one step. Rendered by `curve-stepper`. */
@@ -48,7 +49,7 @@ import { CurveStepLabel } from './curve-step';
       </span>
 
       @if (_showOptional()) {
-        <span class="curve-step-header-hint">Optional</span>
+        <span class="curve-step-header-hint">{{ optionalText() }}</span>
       }
 
       @if (_showError()) {
@@ -65,6 +66,7 @@ export class CurveStepHeaderComponent extends CdkStepHeader {
   public readonly selected = input(false, { transform: booleanAttribute });
   public readonly reached = input(false, { transform: booleanAttribute });
   public readonly optional = input(false, { transform: booleanAttribute });
+  public readonly optionalText = input<string>(injectMicrocopy()['curve-stepper.optional']);
   public readonly disabled = input(false, { transform: booleanAttribute });
   public readonly icon = input<string | null>(null);
   public readonly indicatorMode = input<CurveStepperIndicatorModeName>('state');

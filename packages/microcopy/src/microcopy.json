@@ -455,6 +455,22 @@
       "angular": { "where": "curvePageHeaderTabs", "change": "input `aria-label`" },
       "react": { "where": "CurvePageHeaderTabs", "change": "prop `aria-label`" }
     },
+    "curve-stepper.label": {
+      "component": "CurveStepper",
+      "kind": "screenreader",
+      "description": "Naam van de rij of kolom met stappen, zodat een screenreader zegt waar de lijst voor is.",
+      "text": { "en": "Progress", "nl": "Voortgang" },
+      "angular": { "where": "curve-stepper", "change": "input `aria-label`" },
+      "react": { "where": "CurveStepper", "change": "prop `aria-label`" }
+    },
+    "curve-stepper.optional": {
+      "component": "CurveStepper",
+      "kind": "zichtbaar",
+      "description": "Onder het label van een stap die je mag overslaan (`optional` op de stap).",
+      "text": { "en": "Optional", "nl": "Optioneel" },
+      "angular": { "where": "curve-stepper", "change": "input `optionalText`" },
+      "react": { "where": "CurveStepper", "change": "prop `optionalText`" }
+    },
     "date-picker.placeholder": {
       "component": "DatePicker",
       "kind": "zichtbaar",

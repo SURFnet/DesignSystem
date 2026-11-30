@@ -19,6 +19,7 @@ import type {
   CurveStepperIndicatorModeName,
   CurveStepperLabelPositionName,
 } from '@surfnet/curve-contracts';
+import { injectMicrocopy } from '../../../../microcopy';
 import { CurveStepComponent } from './curve-step';
 import { CurveStepHeaderComponent } from './curve-step-header';
 import { injectCurveStepperConfig } from './curve-stepper.token';
@@ -116,6 +117,7 @@ import { injectCurveStepperConfig } from './curve-stepper.token';
         [selected]="step.isSelected()"
         [reached]="step.index() < selectedIndex"
         [optional]="step.optional"
+        [optionalText]="optionalText()"
         [errorMessage]="step.errorMessage"
         [disabled]="linear && !step.isNavigable()"
         [labelPosition]="orientation === 'horizontal' ? labelPosition() : 'end'"
@@ -174,7 +176,11 @@ export class CurveStepperComponent extends CdkStepper {
   /** What the round step indicator shows. */
   public readonly indicatorMode = input<CurveStepperIndicatorModeName>(this._config.indicatorMode);
   /** Accessible name of the list of steps (horizontal). */
-  public readonly ariaLabel = input<string | null>('Progress', { alias: 'aria-label' });
+  public readonly ariaLabel = input<string | null>(injectMicrocopy()['curve-stepper.label'], {
+    alias: 'aria-label',
+  });
+  /** The hint under an optional step. */
+  public readonly optionalText = input<string>(injectMicrocopy()['curve-stepper.optional']);
   public readonly ariaLabelledby = input<string | null>(null, { alias: 'aria-labelledby' });
   /** Animate step changes. Motion is always off when the user prefers reduced motion. */
   public readonly animationsEnabled = input(this._config.animationsEnabled, {
