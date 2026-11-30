@@ -1,5 +1,5 @@
-/* Components, design tokens, reset and semantic colour utilities (text-muted-foreground,
-   bg-primary, …), plain CSS from @surfnet/curve-angular. It also declares the cascade layer
+/* Components, design tokens, reset and semantic colour utilities (text-foreground-subtle,
+   bg-background-primary, …), plain CSS from @surfnet/curve-angular. It also declares the cascade layer
    order. */
 @import '@surfnet/curve-angular/styles.css';
 

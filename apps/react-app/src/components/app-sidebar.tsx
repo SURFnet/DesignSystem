@@ -72,7 +72,7 @@ export function AppSidebar({ user }: { user: SessionUser }) {
               </div>
               <div className="flex flex-col gap-0.5 leading-none">
                 <span className="font-semibold">SURF Access</span>
-                <span className="text-xs text-muted-foreground">v1.0.1</span>
+                <span className="text-xs text-foreground-subtle">v1.0.1</span>
               </div>
               <CaretUpDownIcon className="ml-auto" />
             </SidebarMenuButton>
@@ -113,7 +113,7 @@ export function AppSidebar({ user }: { user: SessionUser }) {
                     </Avatar>
                     <div className="flex flex-col gap-0.5 leading-none">
                       <span className="font-semibold">{user.name}</span>
-                      <span className="text-xs text-muted-foreground">{user.organisation}</span>
+                      <span className="text-xs text-foreground-subtle">{user.organisation}</span>
                     </div>
                     <CaretUpDownIcon className="ml-auto" />
                   </SidebarMenuButton>
@@ -124,7 +124,7 @@ export function AppSidebar({ user }: { user: SessionUser }) {
                   <DropdownMenuLabel>
                     <div className="flex flex-col">
                       <span className="font-medium">{user.name}</span>
-                      <span className="text-xs font-normal text-muted-foreground">
+                      <span className="text-xs font-normal text-foreground-subtle">
                         {user.email}
                       </span>
                     </div>

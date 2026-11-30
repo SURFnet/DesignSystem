@@ -64,7 +64,7 @@ const columns: DataTableColumnDef<AppRecord>[] = [
   {
     accessorKey: 'vendor',
     header: 'Vendor',
-    cell: ({ row }) => <span className="text-muted-foreground">{row.original.vendor}</span>,
+    cell: ({ row }) => <span className="text-foreground-subtle">{row.original.vendor}</span>,
   },
   {
     accessorKey: 'revenue',
@@ -131,7 +131,7 @@ export function BrowseAppsView({
 
       <div className="mb-8 space-y-1">
         <h1 className="text-3xl font-semibold tracking-tight">Browse apps</h1>
-        <p className="text-muted-foreground">
+        <p className="text-foreground-subtle">
           Manage access to the apps that the Dummy IdP is connected to.
         </p>
       </div>
@@ -153,9 +153,9 @@ export function BrowseAppsView({
         {hasMore ? (
           <LoadMore href={nextHref} />
         ) : (
-          <span className="text-sm text-muted-foreground">No more apps.</span>
+          <span className="text-sm text-foreground-subtle">No more apps.</span>
         )}
-        <span className="text-sm text-muted-foreground">
+        <span className="text-sm text-foreground-subtle">
           Showing {items.length} of {total}
         </span>
       </div>

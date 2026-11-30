@@ -2,8 +2,8 @@
  * App-level Tailwind v4 entry.
  *
  * The compiled @surfnet/curve-react/styles.css (imported first in layout.tsx) ships
- * design tokens, minimal base styles, semantic color utilities (`text-primary`,
- * `bg-muted`, …), and hashed CSS Module rules for components — not full Tailwind.
+ * design tokens, minimal base styles, semantic color utilities (`text-background-primary`,
+ * `bg-background-base`, …), and hashed CSS Module rules for components — not full Tailwind.
  * Here we pull in Tailwind WITHOUT preflight (granular imports) for app layout
  * utilities (`flex`, `gap-*`, …) and re-declare the token → `--color-*` mapping so
  * those utilities resolve to the same theme variables.
@@ -16,21 +16,21 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  --color-background: var(--background);
+  --color-background-panel: var(--background-panel);
   --color-foreground: var(--foreground);
-  --color-card: var(--card);
+  --color-background-raised: var(--background-raised);
   --color-card-foreground: var(--card-foreground);
   --color-popover: var(--popover);
   --color-popover-foreground: var(--popover-foreground);
-  --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-primary-strong: var(--primary-strong);
-  --color-secondary: var(--secondary);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
+  --color-background-primary: var(--background-primary);
+  --color-foreground-on-primary: var(--foreground-on-primary);
+  --color-foreground-primary: var(--foreground-primary);
+  --color-background-secondary: var(--background-secondary);
+  --color-foreground-on-secondary: var(--foreground-on-secondary);
+  --color-background-base: var(--background-base);
+  --color-foreground-subtle: var(--foreground-subtle);
+  --color-background-selected: var(--background-selected);
+  --color-foreground-on-selected: var(--foreground-on-selected);
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
   --color-border: var(--border);
