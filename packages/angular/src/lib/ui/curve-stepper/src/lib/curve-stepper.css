@@ -1,0 +1,250 @@
+/* CurveStepper — multi-step flow. Mirrors the React `curve-stepper.module.css`.
+   Ported from Spartan's stepper block (Tailwind → plain CSS). */
+.curve-stepper {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing, 0.25rem) * 6);
+  width: 100%;
+}
+
+.curve-stepper[data-orientation='vertical'] {
+  gap: calc(var(--spacing, 0.25rem) * 2);
+}
+
+/* Horizontal: row of step headers with connectors in between. */
+.curve-stepper-headers {
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.curve-stepper[data-label-position='bottom'] .curve-stepper-headers {
+  align-items: flex-start;
+}
+
+.curve-stepper-headers > .curve-stepper-connector {
+  position: relative;
+  flex: 1 1 0;
+  min-width: calc(var(--spacing, 0.25rem) * 8);
+  height: 1px;
+  margin-inline: calc(var(--spacing, 0.25rem) * 3);
+  background-color: var(--border);
+}
+
+/* With labels below, line the connector up with the middle of the indicator. */
+.curve-stepper[data-label-position='bottom'] .curve-stepper-headers > .curve-stepper-connector {
+  margin-top: calc(var(--spacing, 0.25rem) * 4);
+}
+
+.curve-stepper-connector[data-reached='true'] {
+  background-color: var(--primary);
+}
+
+.curve-stepper-panels {
+  position: relative;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* Step header */
+.curve-step-header {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: calc(var(--spacing, 0.25rem) * 2);
+  min-width: 0;
+  border-radius: var(--radius-md, calc(var(--radius, 0.625rem) * 0.8));
+  outline: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.curve-step-header:focus-visible {
+  box-shadow: 0 0 0 3px color-mix(in oklch, var(--ring) 50%, transparent);
+}
+
+.curve-step-header[data-label-position='bottom'] {
+  flex-direction: column;
+  text-align: center;
+}
+
+.curve-step-header[data-disabled='true'] {
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+.curve-step-indicator {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: calc(var(--spacing, 0.25rem) * 8);
+  height: calc(var(--spacing, 0.25rem) * 8);
+  border: 1px solid var(--border);
+  border-radius: 9999px;
+  background-color: var(--background);
+  color: var(--foreground);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease;
+}
+
+.curve-step-indicator ng-icon {
+  font-size: calc(var(--spacing, 0.25rem) * 4);
+}
+
+.curve-step-header:hover .curve-step-indicator {
+  background-color: var(--muted);
+}
+
+.curve-step-header[data-state='current'] .curve-step-indicator,
+.curve-step-header[data-state='reached'] .curve-step-indicator {
+  border-color: var(--primary);
+  background-color: var(--primary);
+  color: var(--primary-foreground);
+}
+
+.curve-step-header[data-state='error'] .curve-step-indicator {
+  border-color: var(--destructive);
+  background-color: var(--destructive);
+  color: var(--destructive-foreground);
+}
+
+.curve-step-header-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.25rem;
+}
+
+.curve-step-header-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.curve-step-header[data-state='error'] .curve-step-header-label,
+.curve-step-header-error {
+  color: var(--destructive);
+}
+
+.curve-step-header-hint,
+.curve-step-header-error {
+  font-size: 0.75rem;
+  font-weight: 400;
+  line-height: 1rem;
+}
+
+.curve-step-header-hint {
+  color: var(--muted-foreground);
+}
+
+/* Vertical: each step stacks its header, collapsible content and a connector. */
+.curve-stepper-vertical-step {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing, 0.25rem) * 2);
+}
+
+.curve-stepper-collapse {
+  display: grid;
+  grid-template-rows: 0fr;
+}
+
+.curve-stepper-collapse[data-expanded='true'] {
+  grid-template-rows: 1fr;
+}
+
+.curve-stepper-vertical-content {
+  min-height: 0;
+  margin-inline-start: calc(var(--spacing, 0.25rem) * 4);
+  padding-inline-start: calc(var(--spacing, 0.25rem) * 6);
+  overflow: hidden;
+}
+
+.curve-stepper-vertical-content[data-connector='true'] {
+  border-inline-start: 1px solid var(--border);
+}
+
+.curve-stepper-vertical-step > .curve-stepper-connector {
+  display: block;
+  width: 1px;
+  height: calc(var(--spacing, 0.25rem) * 6);
+  margin-inline-start: calc(var(--spacing, 0.25rem) * 4);
+  background-color: var(--border);
+}
+
+.curve-stepper-vertical-step > .curve-stepper-connector[data-reached='true'] {
+  background-color: var(--primary);
+}
+
+/* Motion — only when the user hasn't asked for reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .curve-stepper-connector {
+    transition: background-color 200ms ease;
+  }
+
+  .curve-stepper-collapse {
+    transition: grid-template-rows var(--curve-stepper-duration, 300ms) ease;
+  }
+
+  .curve-stepper[data-animations='off'] .curve-stepper-collapse {
+    transition: none;
+  }
+
+  .curve-stepper-panel--enter-forward,
+  .curve-stepper-panel--enter-backward {
+    --curve-enter-opacity: 0;
+    animation: curve-enter var(--curve-stepper-duration, 300ms) ease both;
+  }
+
+  /* The outgoing step is taken out of the flow so the two overlap (a cross-slide)
+     and the container takes the new step's height. */
+  .curve-stepper-panel--leave-forward,
+  .curve-stepper-panel--leave-backward {
+    --curve-exit-opacity: 0;
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline: 0;
+    animation: curve-exit var(--curve-stepper-duration, 300ms) ease both;
+  }
+
+  .curve-stepper-panel--enter-forward,
+  .curve-stepper-panel--leave-backward {
+    --curve-enter-translate-x: calc(var(--spacing, 0.25rem) * 8);
+    --curve-exit-translate-x: calc(var(--spacing, 0.25rem) * 8);
+  }
+
+  .curve-stepper-panel--enter-backward,
+  .curve-stepper-panel--leave-forward {
+    --curve-enter-translate-x: calc(var(--spacing, 0.25rem) * -8);
+    --curve-exit-translate-x: calc(var(--spacing, 0.25rem) * -8);
+  }
+
+  [dir='rtl'] .curve-stepper-panel--enter-forward,
+  [dir='rtl'] .curve-stepper-panel--leave-backward {
+    --curve-enter-translate-x: calc(var(--spacing, 0.25rem) * -8);
+    --curve-exit-translate-x: calc(var(--spacing, 0.25rem) * -8);
+  }
+
+  [dir='rtl'] .curve-stepper-panel--enter-backward,
+  [dir='rtl'] .curve-stepper-panel--leave-forward {
+    --curve-enter-translate-x: calc(var(--spacing, 0.25rem) * 8);
+    --curve-exit-translate-x: calc(var(--spacing, 0.25rem) * 8);
+  }
+
+  /* Spartan's vertical "drop in": a fixed 400ms with a slight overshoot. */
+  .curve-stepper-vertical-content[data-animated='true'] {
+    --curve-enter-opacity: 0;
+    --curve-enter-translate-y: calc(var(--spacing, 0.25rem) * 2);
+    animation: curve-enter 400ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  }
+}
