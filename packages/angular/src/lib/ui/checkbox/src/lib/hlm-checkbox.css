@@ -21,7 +21,7 @@
 }
 
 .dark .curve-checkbox {
-  background-color: color-mix(in oklab, var(--input) 30%, transparent);
+  background-color: var(--background-field);
 }
 
 .curve-checkbox:focus-visible {

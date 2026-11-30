@@ -9,7 +9,7 @@
   min-width: 0;
   border: 1px solid var(--input);
   border-radius: var(--radius-md, calc(var(--radius, 0.625rem) * 0.8));
-  background-color: transparent;
+  background-color: var(--background-field);
   padding: 0.25rem calc(var(--spacing, 0.25rem) * 2.5);
   font-size: 1rem;
   line-height: 1.5rem;
@@ -45,7 +45,7 @@
 }
 
 .dark .curve-input {
-  background-color: color-mix(in oklch, var(--input) 30%, transparent);
+  background-color: var(--background-field);
 }
 
 .dark .curve-input[data-matches-spartan-invalid='true'] {

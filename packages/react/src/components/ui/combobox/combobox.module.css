@@ -148,7 +148,7 @@
   gap: calc(var(--spacing, 0.25rem) * 1.5);
   border: 1px solid var(--input);
   border-radius: var(--radius-md, calc(var(--radius, 0.625rem) * 0.8));
-  background-color: transparent;
+  background-color: var(--background-field);
   background-clip: padding-box;
   padding: calc(var(--spacing, 0.25rem) * 1.5) calc(var(--spacing, 0.25rem) * 2.5);
   font-size: 0.875rem;
@@ -173,7 +173,7 @@
 }
 
 :global(.dark) .chips {
-  background-color: color-mix(in oklch, var(--input) 30%, transparent);
+  background-color: var(--background-field);
 }
 
 .chips:has([data-slot='combobox-chip']) {

@@ -15,7 +15,7 @@
 }
 
 :global(.dark) .group {
-  background-color: color-mix(in oklch, var(--input) 30%, transparent);
+  background-color: var(--background-field);
 }
 
 .group:hover:where(:not(:has(:disabled))) {

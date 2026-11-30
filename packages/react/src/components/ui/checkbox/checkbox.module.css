@@ -39,7 +39,7 @@
 }
 
 :global(.dark) .checkbox {
-  background-color: color-mix(in oklch, var(--input) 30%, transparent);
+  background-color: var(--background-field);
 }
 
 :global(.dark) .checkbox[aria-invalid='true'] {

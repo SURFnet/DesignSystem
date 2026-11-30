@@ -44,7 +44,7 @@
 }
 
 .dark .curve-radio-indicator {
-  background-color: color-mix(in oklab, var(--input) 30%, transparent);
+  background-color: var(--background-field);
 }
 
 .curve-radio:has(:focus) .curve-radio-indicator {
@@ -75,5 +75,5 @@
 }
 
 .curve-radio[data-checked='true'] .curve-radio-indicator-dot {
-  background-color: var(--background-panel);
+  background-color: var(--background-field);
 }

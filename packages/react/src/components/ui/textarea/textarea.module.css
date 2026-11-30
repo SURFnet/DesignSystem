@@ -5,7 +5,7 @@
   width: 100%;
   border: 1px solid var(--input);
   border-radius: var(--radius-md, calc(var(--radius, 0.625rem) * 0.8));
-  background-color: transparent;
+  background-color: var(--background-field);
   padding: calc(var(--spacing, 0.25rem) * 2) calc(var(--spacing, 0.25rem) * 2.5);
   font-size: 1rem;
   line-height: 1.5rem;
@@ -40,7 +40,7 @@
 }
 
 :global(.dark) .textarea {
-  background-color: color-mix(in oklch, var(--input) 30%, transparent);
+  background-color: var(--background-field);
 }
 
 :global(.dark) .textarea[aria-invalid='true'] {

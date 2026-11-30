@@ -38,7 +38,7 @@
 }
 
 :global(.dark) .item {
-  background-color: color-mix(in oklch, var(--input) 30%, transparent);
+  background-color: var(--background-field);
 }
 
 :global(.dark) .item[aria-invalid='true'] {
@@ -78,6 +78,6 @@
   width: calc(var(--spacing, 0.25rem) * 2);
   height: calc(var(--spacing, 0.25rem) * 2);
   border-radius: 9999px;
-  background-color: var(--background-panel);
+  background-color: var(--background-field);
   transform: translate(-50%, -50%);
 }

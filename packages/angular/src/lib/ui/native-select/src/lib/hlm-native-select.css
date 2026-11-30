@@ -15,7 +15,7 @@
   appearance: none;
   border: 1px solid var(--input);
   border-radius: var(--radius-md, calc(var(--radius, 0.625rem) * 0.8));
-  background-color: transparent;
+  background-color: var(--background-field);
   padding-block: calc(var(--spacing, 0.25rem) * 1);
   padding-inline-start: calc(var(--spacing, 0.25rem) * 2.5);
   padding-inline-end: calc(var(--spacing, 0.25rem) * 8);
@@ -44,7 +44,7 @@
 }
 
 .dark .curve-native-select {
-  background-color: color-mix(in oklab, var(--input) 30%, transparent);
+  background-color: var(--background-field);
 }
 
 .dark .curve-native-select:hover {

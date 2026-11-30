@@ -58,7 +58,7 @@
 }
 
 .dark .curve-input-otp-slot {
-  background-color: color-mix(in oklab, var(--input) 30%, transparent);
+  background-color: var(--background-field);
 }
 
 /* `with-spacing` variant (issue #262): separate rounded slots with a gap. */
@@ -75,13 +75,13 @@
   border-width: 1px;
   border-color: var(--border);
   border-radius: var(--radius-md, calc(var(--radius, 0.625rem) * 0.8));
-  background-color: var(--background-panel);
+  background-color: var(--background-field);
   color: var(--foreground);
 }
 
 /* Background only, so the invalid/active border rules below still win. */
 .dark .curve-input-otp-group--variant-with-spacing .curve-input-otp-slot {
-  background-color: var(--background-panel);
+  background-color: var(--background-field);
 }
 
 .curve-input-otp-slot[data-matches-spartan-invalid='true'] {
