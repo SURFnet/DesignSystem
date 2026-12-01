@@ -1,6 +1,7 @@
 'use client';
 
 import * as React from 'react';
+import { useRender } from '@base-ui/react/use-render';
 import { CaretLeftIcon, CaretRightIcon, DotsThreeIcon } from '@phosphor-icons/react';
 
 import { cn } from '@/lib/utils';
@@ -30,26 +31,39 @@ function PaginationItem({ ...props }: React.ComponentProps<'li'>) {
   return <li data-slot="pagination-item" {...props} />;
 }
 
-type PaginationLinkProps = {
+type PaginationLinkProps = useRender.ComponentProps<'a'> & {
   isActive?: boolean;
-} & Pick<React.ComponentProps<typeof Button>, 'size'> &
-  React.ComponentProps<'a'>;
+} & Pick<React.ComponentProps<typeof Button>, 'size'>;
 
-function PaginationLink({ className, isActive, size = 'icon', ...props }: PaginationLinkProps) {
+/**
+ * A link to a page. Renders an `<a>` element.
+ * Pass `render={<Link href="…" />}` to use your router's link.
+ */
+function PaginationLink({
+  className,
+  isActive,
+  size = 'icon',
+  render,
+  ...props
+}: PaginationLinkProps) {
+  const link = useRender({
+    defaultTagName: 'a',
+    render,
+    props: {
+      'aria-current': isActive ? 'page' : undefined,
+      'data-slot': 'pagination-link',
+      'data-active': isActive,
+      ...props,
+    },
+  });
+
   return (
     <Button
       variant={isActive ? 'outline' : 'ghost'}
       size={size}
-      className={cn(className)}
+      className={className}
       nativeButton={false}
-      render={
-        <a
-          aria-current={isActive ? 'page' : undefined}
-          data-slot="pagination-link"
-          data-active={isActive}
-          {...props}
-        />
-      }
+      render={link}
     />
   );
 }
