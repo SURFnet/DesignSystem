@@ -9,6 +9,7 @@ import type {
   CurveStepperOrientationName,
 } from '@surfnet/curve-contracts';
 
+import { useMicrocopy } from '@/lib/microcopy';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 
@@ -106,6 +107,8 @@ type CurveStepperProps = Omit<React.ComponentProps<'div'>, 'onChange' | 'default
   orientation?: CurveStepperOrientationName;
   /** Where a step's label sits next to its indicator (horizontal only). */
   labelPosition?: CurveStepperLabelPositionName;
+  /** The hint under an optional step. Default: the `curve-stepper.optional` microcopy, "Optional". */
+  optionalText?: string;
   /** Whether the step headers sit above or below the content (horizontal only). */
   headerPosition?: CurveStepperHeaderPositionName;
   /** What the round step indicator shows. */
@@ -132,13 +135,17 @@ function CurveStepper({
   indicatorMode = 'state',
   animationsEnabled = true,
   animationDuration = 300,
-  'aria-label': ariaLabel = 'Progress',
+  'aria-label': ariaLabelProp,
+  optionalText: optionalTextProp,
   'aria-labelledby': ariaLabelledby,
   className,
   style,
   children,
   ...props
 }: CurveStepperProps) {
+  const texts = useMicrocopy();
+  const ariaLabel = ariaLabelProp ?? texts['curve-stepper.label'];
+  const optionalText = optionalTextProp ?? texts['curve-stepper.optional'];
   const id = React.useId();
   const steps = React.Children.toArray(children).filter(
     (child): child is React.ReactElement<CurveStepProps> =>
@@ -265,7 +272,7 @@ function CurveStepper({
         <span className={styles.headerText}>
           <span className={styles.headerLabel}>{step.props.label}</span>
           {step.props.optional && state !== 'error' && (
-            <span className={styles.headerHint}>Optional</span>
+            <span className={styles.headerHint}>{optionalText}</span>
           )}
           {showError && <span className={styles.headerError}>{step.props.errorMessage}</span>}
         </span>
