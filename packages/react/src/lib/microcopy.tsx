@@ -10,6 +10,7 @@ import {
 } from './microcopy.generated';
 
 const MicrocopyContext = React.createContext<Microcopy>(microcopy.en);
+const MicrocopyLocaleContext = React.createContext<MicrocopyLocale>('en');
 
 type CurveMicrocopyProviderProps = {
   /** The language of every built-in text inside. Leave it out to keep the surrounding language. */
@@ -25,11 +26,16 @@ type CurveMicrocopyProviderProps = {
  */
 function CurveMicrocopyProvider({ locale, messages, children }: CurveMicrocopyProviderProps) {
   const parent = React.useContext(MicrocopyContext);
+  const parentLocale = React.useContext(MicrocopyLocaleContext);
   const value = React.useMemo(
     () => ({ ...(locale ? microcopy[locale] : parent), ...messages }),
     [locale, messages, parent],
   );
-  return <MicrocopyContext.Provider value={value}>{children}</MicrocopyContext.Provider>;
+  return (
+    <MicrocopyLocaleContext.Provider value={locale ?? parentLocale}>
+      <MicrocopyContext.Provider value={value}>{children}</MicrocopyContext.Provider>
+    </MicrocopyLocaleContext.Provider>
+  );
 }
 
 /** The built-in texts for the current language, keyed like `dialog.close`. */
@@ -37,5 +43,10 @@ function useMicrocopy(): Microcopy {
   return React.useContext(MicrocopyContext);
 }
 
-export { CurveMicrocopyProvider, microcopy, useMicrocopy };
+/** The current microcopy language, e.g. `'nl'`. English by default. */
+function useMicrocopyLocale(): MicrocopyLocale {
+  return React.useContext(MicrocopyLocaleContext);
+}
+
+export { CurveMicrocopyProvider, microcopy, useMicrocopy, useMicrocopyLocale };
 export type { CurveMicrocopyProviderProps, Microcopy, MicrocopyKey, MicrocopyLocale };

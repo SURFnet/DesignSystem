@@ -2,12 +2,17 @@
 
 import * as React from 'react';
 import { DayPicker, getDefaultClassNames, type DayButton, type Locale } from 'react-day-picker';
+import { enUS, nl } from 'react-day-picker/locale';
 
 import { cn } from '@/lib/utils';
+import { useMicrocopy, useMicrocopyLocale, type MicrocopyLocale } from '@/lib/microcopy';
 import { Button, buttonVariants } from '@/components/ui/button';
 import { CaretLeftIcon, CaretRightIcon, CaretDownIcon } from '@phosphor-icons/react';
 
 import styles from './calendar.module.css';
+
+/** react-day-picker's translations (month names, screen-reader labels, dates) per microcopy language. */
+const dayPickerLocales: Record<MicrocopyLocale, Locale> = { en: enUS, nl };
 
 function Calendar({
   className,
@@ -15,14 +20,23 @@ function Calendar({
   showOutsideDays = true,
   captionLayout = 'label',
   buttonVariant = 'ghost',
-  locale,
+  locale: appLocale,
   formatters,
+  labels,
   components,
+  weekStartsOn,
   ...props
 }: React.ComponentProps<typeof DayPicker> & {
   buttonVariant?: React.ComponentProps<typeof Button>['variant'];
 }) {
   const defaultClassNames = getDefaultClassNames();
+  const texts = useMicrocopy();
+  const microcopyLocale = useMicrocopyLocale();
+  // Without a `locale` prop, the calendar follows the microcopy language, and the day names come
+  // from the microcopy itself (Sunday first). An app's own `locale` prop wins.
+  const locale = appLocale ?? dayPickerLocales[microcopyLocale];
+  const weekdayNames = appLocale ? undefined : texts['calendar.weekdays'].split(',');
+  const weekdayLabels = appLocale ? undefined : texts['calendar.weekdays.label'].split(',');
 
   return (
     <DayPicker
@@ -30,9 +44,16 @@ function Calendar({
       className={cn(styles.calendar, className)}
       captionLayout={captionLayout}
       locale={locale}
+      // The Dutch translation starts weeks on Monday; keep Sunday (as before) unless the app sets it.
+      weekStartsOn={weekStartsOn ?? (appLocale ? undefined : 0)}
       formatters={{
         formatMonthDropdown: (date) => date.toLocaleString(locale?.code, { month: 'short' }),
+        ...(weekdayNames && { formatWeekdayName: (date) => weekdayNames[date.getDay()] ?? '' }),
         ...formatters,
+      }}
+      labels={{
+        ...(weekdayLabels && { labelWeekday: (date) => weekdayLabels[date.getDay()] ?? '' }),
+        ...labels,
       }}
       classNames={{
         root: cn(styles.root, defaultClassNames.root),
@@ -93,7 +114,7 @@ function Calendar({
 
           return <CaretDownIcon className={cn(styles.chevron, className)} {...props} />;
         },
-        DayButton: ({ ...props }) => <CalendarDayButton locale={locale} {...props} />,
+        DayButton: ({ ...props }) => <CalendarDayButton locale={appLocale} {...props} />,
         WeekNumber: ({ children, ...props }) => {
           return (
             <td {...props}>
