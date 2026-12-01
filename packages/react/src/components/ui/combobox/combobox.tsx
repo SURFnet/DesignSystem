@@ -18,7 +18,8 @@ import { useMicrocopy } from '@/lib/microcopy';
 
 const ComboboxListboxIdContext = React.createContext<string | undefined>(undefined);
 
-function Combobox(props: React.ComponentProps<typeof ComboboxPrimitive.Root>) {
+// Typed as Base UI's Root so it keeps its generic signature
+const Combobox: typeof ComboboxPrimitive.Root = function Combobox(props) {
   const listboxId = React.useId();
 
   return (
@@ -26,7 +27,7 @@ function Combobox(props: React.ComponentProps<typeof ComboboxPrimitive.Root>) {
       <ComboboxPrimitive.Root {...props} />
     </ComboboxListboxIdContext.Provider>
   );
-}
+};
 
 function ComboboxValue({ ...props }: ComboboxPrimitive.Value.Props) {
   return <ComboboxPrimitive.Value data-slot="combobox-value" {...props} />;
