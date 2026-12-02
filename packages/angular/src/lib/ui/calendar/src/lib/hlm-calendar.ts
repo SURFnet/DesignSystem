@@ -23,12 +23,14 @@ import { buttonVariants } from '../../../button/src';
 import { HlmIcon } from '../../../icon/src';
 import { HlmSelectImports } from '../../../select/src';
 import { hlm } from '../../../utils/src';
+import { provideCurveCalendarI18n } from './calendar-i18n';
 import type { ClassValue } from 'clsx';
 import { injectMicrocopy } from '../../../../microcopy';
 
 @Component({
   selector: 'hlm-calendar',
   imports: [BrnCalendarImports, NgIcon, HlmIcon, HlmSelectImports, NgTemplateOutlet],
+  providers: [provideCurveCalendarI18n()],
   viewProviders: [provideIcons({ phosphorCaretLeft, phosphorCaretRight })],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `

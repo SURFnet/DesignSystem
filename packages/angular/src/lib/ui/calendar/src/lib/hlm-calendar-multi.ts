@@ -23,11 +23,13 @@ import { buttonVariants } from '../../../button/src';
 import { HlmIcon } from '../../../icon/src';
 import { HlmSelectImports } from '../../../select/src';
 import { hlm } from '../../../utils/src';
+import { provideCurveCalendarI18n } from './calendar-i18n';
 import type { ClassValue } from 'clsx';
 
 @Component({
   selector: 'hlm-calendar-multi',
   imports: [BrnCalendarImports, NgIcon, HlmIcon, NgTemplateOutlet, HlmSelectImports],
+  providers: [provideCurveCalendarI18n()],
   viewProviders: [provideIcons({ phosphorCaretLeft, phosphorCaretRight })],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
