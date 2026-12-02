@@ -1,5 +1,46 @@
 # @surfnet/curve-react
 
+## 4.0.0
+
+### Major Changes
+
+- d97c44f: Built-in texts now come in English and Dutch, from `@surfnet/curve-microcopy`, and English is the default everywhere.
+
+  - **Breaking:** texts that were Dutch are now English by default: the "(optioneel)" label suffix (React and Angular) and Angular's automatic field error messages. For Dutch, add `<CurveMicrocopyProvider locale="nl">` around your React app or `provideCurveMicrocopy('nl')` to your Angular app config.
+  - New: `CurveMicrocopyProvider` and `useMicrocopy()` (React), `provideCurveMicrocopy()`, `injectMicrocopy()` and `CURVE_MICROCOPY` (Angular). Pass `messages` to replace single texts by key; a prop or input on a component still wins.
+  - React components that read texts are now client components (`'use client'`).
+  - React's `DatePickerInput` calendar button reads "Open calendar" (was "Select date"), the same as Angular.
+  - CurveStepper's "Progress" label and "Optional" hint come from microcopy too ("Voortgang" / "Optioneel" in Dutch). Change the hint per stepper with the new `optionalText` prop (React) or input (Angular).
+  - The text between the two dates of a date range now comes from the `date-picker.range` microcopy (`"{from} - {to}"`), so you can change it per language. Angular's `provideHlmDateRangePickerConfig` now returns a `FactoryProvider`.
+  - Angular: `HLM_FIELD_ERROR_MESSAGES` now only holds your own messages from `provideHlmFieldErrorMessages`; Curve's own messages follow the chosen language.
+
+  See Storybook: Foundations › Microcopy.
+
+### Minor Changes
+
+- c7d1327: Add `CurveStepper`: guides people through a multi-step process. Horizontal or vertical, linear (validated) mode, label and header positions, `state` / `number` / `icon` indicators, and a `CurveStepperActions` row for a step's Back/Next buttons. Angular is built on the Angular CDK stepper (ported from Spartan's stepper block); React matches its markup and behaviour.
+- 74e3e08: Dialog: more white space and a larger title and close button. Padding is now 24px on small screens and 32px from 640px up, the title is 24px with a 32px line height, and the close icon is 24px.
+- d97c44f: Translate built-in texts that were fixed before (#311). New props/inputs, all with the old English text as default:
+
+  - React: `closeLabel` (`DialogContent`, `SheetContent`), `closeText` (`DialogFooter`), `srOnlyText` (`BreadcrumbEllipsis`, `SidebarTrigger`, `CarouselPrevious`, `CarouselNext`), `mobileTitle` and `mobileDescription` (`Sidebar`), `itemsPerPageLabel` (`NumberedPagination`), `openLabel` and `clearLabel` (`ComboboxInput`), `formatDate` (`DatePicker`), `formatDate` and `formatRange` (`DateRangePicker`).
+  - Angular: `closeLabel` (`hlm-dialog-content`, `hlm-sheet-content`), `srOnlyText` (`hlmCarouselPrevious`, `hlmCarouselNext`), `aria-roledescription` (`hlmCarousel`, `hlmCarouselItem`), `itemsPerPageLabel` (`hlm-numbered-pagination`), `openLabel` and `clearLabel` (`hlm-combobox-input`), `openLabel` (`hlm-combobox-trigger`), `monthSelectLabel` and `yearSelectLabel` (`hlm-calendar`).
+
+  Fixes: screen readers now read the breadcrumb ellipsis text (React and Angular; Angular's `srOnlyText` was not shown at all), and Angular's dialog close button now says "Close" instead of "close".
+
+- f747bbf: Calendar and date pickers now follow the microcopy language: day names, month names, the month-and-year header and the screen-reader labels (`zo, ma, di…` and "december 2026" in Dutch).
+
+  - React: without a `locale` prop, the calendar uses react-day-picker's translation for the microcopy language. Weeks still start on Sunday unless you set `weekStartsOn`. New hook `useMicrocopyLocale()`.
+  - Angular: texts come from the new microcopy keys `calendar.weekdays`, `calendar.weekdays.label`, `calendar.months`, `calendar.months.short`, `calendar.previous` and `calendar.next`. Settings from your own `provideBrnCalendarI18n()` still win.
+
+  Note: the month-and-year header used to follow the browser's language. It now follows the microcopy language (English unless you set `CurveMicrocopyProvider` / `provideCurveMicrocopy()`).
+
+### Patch Changes
+
+- de18e5f: Breadcrumb: the current page (`BreadcrumbPage` / `hlmBreadcrumbPage`) no longer has `role="link"` and `aria-disabled`, so screen readers no longer announce it as a disabled link.
+- 801243b: Use Base UI `Combobox.Root`'s generic types, so `value`, `defaultValue` and `onValueChange` don't become unknown.
+- 24fdc6c: Pagination: `PaginationLink`, `PaginationPrevious` and `PaginationNext` take a `render` prop, so you can render your router's link (such as Next.js `Link`) instead of a plain `<a>`.
+- 905934a: Select: match Figma. The trigger text is now 16px for both sizes, the default trigger is 40px tall (was 36px), and the icon is a chevron instead of an up/down caret.
+
 ## 3.0.0
 
 ### Major Changes
