@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import type * as React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { paginationContract } from '@surfnet/curve-contracts';
 
@@ -32,6 +33,11 @@ const meta = {
 export default meta;
 
 type Story = StoryObj<typeof meta>;
+
+/** A custom link component that handles clicks itself instead of letting the browser navigate. */
+function CustomLink(props: React.ComponentProps<'a'>) {
+  return <a {...props} onClick={(event) => event.preventDefault()} />;
+}
 
 /** A typical page trail with previous/next controls and an active page. */
 export const Default: Story = {
@@ -151,6 +157,36 @@ export const Interactive: Story = {
       </Pagination>
     );
   },
+};
+
+/**
+ * Pass `render` to swap the `<a>` for your own link component, such as Next.js `Link`,
+ * so moving between pages doesn't reload the page.
+ */
+export const WithCustomLink: Story = {
+  render: (args) => (
+    <Pagination {...args}>
+      <PaginationContent>
+        <PaginationItem>
+          <PaginationPrevious render={<CustomLink href="?page=1" />} />
+        </PaginationItem>
+        <PaginationItem>
+          <PaginationLink render={<CustomLink href="?page=1" />}>1</PaginationLink>
+        </PaginationItem>
+        <PaginationItem>
+          <PaginationLink render={<CustomLink href="?page=2" />} isActive>
+            2
+          </PaginationLink>
+        </PaginationItem>
+        <PaginationItem>
+          <PaginationLink render={<CustomLink href="?page=3" />}>3</PaginationLink>
+        </PaginationItem>
+        <PaginationItem>
+          <PaginationNext render={<CustomLink href="?page=3" />} />
+        </PaginationItem>
+      </PaginationContent>
+    </Pagination>
+  ),
 };
 
 /**
