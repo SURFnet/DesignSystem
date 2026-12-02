@@ -121,7 +121,7 @@ export const Multiple: Story = {
   render: function MultipleCombobox(args) {
     const anchor = useComboboxAnchor();
     return (
-      <Combobox {...args} items={languages} multiple defaultValue={['TypeScript']}>
+      <Combobox disabled={args.disabled} items={languages} multiple defaultValue={['TypeScript']}>
         <div ref={anchor}>
           <ComboboxChips>
             <ComboboxValue>
