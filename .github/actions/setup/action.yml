@@ -1,0 +1,29 @@
+name: Setup
+description: Install pnpm, Node and workspace dependencies, and restore the Turborepo cache.
+
+runs:
+  using: composite
+  steps:
+    # Uses the pnpm version pinned in package.json -> packageManager.
+    - uses: pnpm/action-setup@v6
+
+    # Caches the pnpm store keyed on the lockfile, so installs are near-instant
+    # when dependencies haven't changed.
+    - uses: actions/setup-node@v7
+      with:
+        node-version-file: .nvmrc
+        cache: pnpm
+
+    # Caches Turborepo task outputs, so unchanged build/lint tasks are replayed
+    # from cache instead of re-running. Keyed per job so parallel jobs don't
+    # race to save the same cache entry.
+    - uses: actions/cache@v6
+      with:
+        path: .turbo
+        key: turbo-${{ runner.os }}-${{ github.job }}-${{ github.sha }}
+        restore-keys: |
+          turbo-${{ runner.os }}-${{ github.job }}-
+          turbo-${{ runner.os }}-
+
+    - run: pnpm install --frozen-lockfile
+      shell: bash

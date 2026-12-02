@@ -10,8 +10,47 @@ concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
 
+# Each check is its own job, so they run in parallel and a failed one can be
+# re-run on its own ("Re-run failed jobs") without repeating the others.
+# Shared setup (pnpm, Node, install, Turbo cache) lives in .github/actions/setup.
+permissions:
+  contents: read
+
 jobs:
-  checks:
+  format:
+    name: Format
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup
+      - run: pnpm format:check
+
+  conventions:
+    name: Conventions
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup
+      - run: pnpm check:conventions
+
+  lint:
+    name: Lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup
+      - run: pnpm lint
+
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup
+      - run: pnpm build
+
+  a11y:
+    name: Accessibility audit
     runs-on: ubuntu-latest
     # The a11y steps write a PR comment and push violation screenshots to the
     # a11y-screenshots branch.
@@ -20,37 +59,13 @@ jobs:
       pull-requests: write
     env:
       PR_NUMBER: ${{ github.event.pull_request.number }}
+      # PRs from a fork get a read-only GITHUB_TOKEN, whatever `permissions`
+      # says, so they can't push screenshots or comment. Those steps are
+      # skipped for forks; the findings go to the job summary instead.
+      SAME_REPO: ${{ github.event.pull_request.head.repo.full_name == github.repository }}
     steps:
       - uses: actions/checkout@v7
-
-      # Uses the pnpm version pinned in package.json -> packageManager.
-      - uses: pnpm/action-setup@v6
-
-      # Caches the pnpm store keyed on the lockfile, so installs are near-instant
-      # when dependencies haven't changed.
-      - uses: actions/setup-node@v7
-        with:
-          node-version-file: .nvmrc
-          cache: pnpm
-
-      # Caches Turborepo task outputs, so unchanged build/lint tasks are replayed
-      # from cache instead of re-running.
-      - uses: actions/cache@v6
-        with:
-          path: .turbo
-          key: turbo-${{ runner.os }}-${{ github.sha }}
-          restore-keys: |
-            turbo-${{ runner.os }}-
-
-      - run: pnpm install --frozen-lockfile
-
-      - run: pnpm format:check
-
-      - run: pnpm lint
-
-      - run: pnpm check:conventions
-
-      - run: pnpm build
+      - uses: ./.github/actions/setup
 
       # The audit runs @storybook/test-runner, which drives Playwright Chromium
       # headless (no display needed on CI). Install it once, scoped to
@@ -59,10 +74,10 @@ jobs:
       - name: Install Playwright Chromium
         run: pnpm --filter @surfnet/curve-storybook-config exec playwright install --with-deps chromium
 
-      # Headless axe sweep of every story across all themes/modes. Fast: the
-      # test phase is a few seconds per framework once Storybook is built (the
-      # build-storybook step dominates). Report-only for now; flip to blocking by
-      # removing `continue-on-error`.
+      # Headless axe sweep of every story across all themes/modes. Turbo builds
+      # the packages and Storybooks first (test:a11y:ci depends on
+      # build-storybook). Report-only for now; flip to blocking by removing
+      # `continue-on-error`.
       - name: Accessibility audit (WCAG 2.2 AA)
         id: a11y_audit
         continue-on-error: true
@@ -80,7 +95,7 @@ jobs:
       # so the PR comment below can embed them by raw.githubusercontent.com
       # URL. PR-only: there's no PR to attach screenshots to on a push build.
       - name: Publish a11y screenshots
-        if: always() && github.event_name == 'pull_request'
+        if: always() && github.event_name == 'pull_request' && env.SAME_REPO == 'true'
         run: ./scripts/publish-a11y-screenshots.sh
 
       # Summarise the JSON reports into .a11y-report/comment.md.
@@ -92,8 +107,16 @@ jobs:
 
       # One sticky comment, updated in place.
       - name: Comment a11y findings on PR
-        if: always() && github.event_name == 'pull_request'
+        if: always() && github.event_name == 'pull_request' && env.SAME_REPO == 'true'
         uses: marocchino/sticky-pull-request-comment@v3
         with:
           header: a11y-audit
           path: .a11y-report/comment.md
+
+      # Fork PRs can't comment, so show the same summary on the run page.
+      - name: Show a11y findings in job summary
+        if: always() && github.event_name == 'pull_request' && env.SAME_REPO != 'true'
+        run: |
+          if [ -f .a11y-report/comment.md ]; then
+            cat .a11y-report/comment.md >> "$GITHUB_STEP_SUMMARY"
+          fi
