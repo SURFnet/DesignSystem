@@ -1,7 +1,7 @@
 # @surfnet/curve-angular
 
 Angular components for Curve, SURF's design system. Built on [Spartan](https://spartan.ng)
-(`brain` primitives, `helm` styles), styled with Tailwind CSS v4.
+(`brain` primitives, `helm` styles).
 
 ## Installation
 
