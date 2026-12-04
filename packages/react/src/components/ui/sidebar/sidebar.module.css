@@ -14,12 +14,12 @@
   width: var(--sidebar-width, 16rem);
   flex-direction: column;
   background-color: var(--background-panel);
-  color: var(--sidebar-foreground);
+  color: var(--foreground);
 }
 
 .peer {
   display: none;
-  color: var(--sidebar-foreground);
+  color: var(--foreground);
 }
 
 @media (min-width: 768px) {
@@ -102,11 +102,11 @@
 }
 
 .peer[data-variant='sidebar'] .container[data-side='left'] {
-  border-right: 1px solid var(--sidebar-border);
+  border-right: 1px solid var(--border);
 }
 
 .peer[data-variant='sidebar'] .container[data-side='right'] {
-  border-left: 1px solid var(--sidebar-border);
+  border-left: 1px solid var(--border);
 }
 
 .inner {
@@ -120,14 +120,14 @@
 .peer[data-variant='floating'] .inner {
   border-radius: var(--radius-lg, calc(var(--radius, 0.625rem) * 1));
   box-shadow: var(--shadow-sm, 0 1px 2px 0 rgb(0 0 0 / 0.05));
-  outline: 1px solid var(--sidebar-border);
+  outline: 1px solid var(--border);
 }
 
 .mobileSheet {
   width: var(--sidebar-width, 18rem);
   background-color: var(--background-panel);
   padding: 0;
-  color: var(--sidebar-foreground);
+  color: var(--foreground);
 }
 
 .mobileSheet > button {
@@ -187,7 +187,7 @@
 }
 
 .rail:hover::after {
-  background-color: var(--sidebar-border);
+  background-color: var(--border);
 }
 
 .peer[data-side='left'][data-state='collapsed'] .rail {
@@ -258,7 +258,7 @@
 .separator {
   margin-inline: calc(var(--spacing, 0.25rem) * 2);
   width: auto;
-  background-color: var(--sidebar-border);
+  background-color: var(--border);
 }
 
 .content {
@@ -297,7 +297,7 @@
   padding-inline: calc(var(--spacing, 0.25rem) * 2);
   font-size: 0.75rem;
   font-weight: 500;
-  color: color-mix(in oklch, var(--sidebar-foreground) 70%, transparent);
+  color: color-mix(in oklch, var(--foreground) 70%, transparent);
   outline: none;
   transition:
     margin 200ms linear,
@@ -305,7 +305,7 @@
 }
 
 .groupLabel:focus-visible {
-  box-shadow: 0 0 0 2px var(--sidebar-ring);
+  box-shadow: 0 0 0 2px var(--border-focus);
 }
 
 .groupLabel svg {
@@ -330,18 +330,18 @@
   justify-content: center;
   border-radius: var(--radius-md, calc(var(--radius, 0.625rem) * 0.8));
   padding: 0;
-  color: var(--sidebar-foreground);
+  color: var(--foreground);
   outline: none;
   transition: transform 150ms ease;
 }
 
 .groupAction:hover {
-  background-color: var(--sidebar-accent);
-  color: var(--sidebar-accent-foreground);
+  background-color: var(--background-selected);
+  color: var(--foreground-on-selected);
 }
 
 .groupAction:focus-visible {
-  box-shadow: 0 0 0 2px var(--sidebar-ring);
+  box-shadow: 0 0 0 2px var(--border-focus);
 }
 
 .peer[data-collapsible='icon'] .groupAction {
@@ -400,17 +400,17 @@
 
 .menuButton:hover,
 .menuButton[data-open]:hover {
-  background-color: var(--sidebar-accent);
-  color: var(--sidebar-accent-foreground);
+  background-color: var(--background-selected);
+  color: var(--foreground-on-selected);
 }
 
 .menuButton:focus-visible {
-  box-shadow: 0 0 0 2px var(--sidebar-ring);
+  box-shadow: 0 0 0 2px var(--border-focus);
 }
 
 .menuButton:active {
-  background-color: var(--sidebar-accent);
-  color: var(--sidebar-accent-foreground);
+  background-color: var(--background-selected);
+  color: var(--foreground-on-selected);
 }
 
 .menuButton:disabled,
@@ -440,13 +440,13 @@
 
 .menuButtonVariantOutline {
   background-color: var(--background-panel);
-  box-shadow: 0 0 0 1px var(--sidebar-border);
+  box-shadow: 0 0 0 1px var(--border);
 }
 
 .menuButtonVariantOutline:hover {
-  background-color: var(--sidebar-accent);
-  color: var(--sidebar-accent-foreground);
-  box-shadow: 0 0 0 1px var(--sidebar-accent);
+  background-color: var(--background-selected);
+  color: var(--foreground-on-selected);
+  box-shadow: 0 0 0 1px var(--background-selected);
 }
 
 .menuButtonSizeDefault {
@@ -479,18 +479,18 @@
   justify-content: center;
   border-radius: var(--radius-md, calc(var(--radius, 0.625rem) * 0.8));
   padding: 0;
-  color: var(--sidebar-foreground);
+  color: var(--foreground);
   outline: none;
   transition: transform 150ms ease;
 }
 
 .menuAction:hover {
-  background-color: var(--sidebar-accent);
-  color: var(--sidebar-accent-foreground);
+  background-color: var(--background-selected);
+  color: var(--foreground-on-selected);
 }
 
 .menuAction:focus-visible {
-  box-shadow: 0 0 0 2px var(--sidebar-ring);
+  box-shadow: 0 0 0 2px var(--border-focus);
 }
 
 .peer[data-collapsible='icon'] .menuAction {
@@ -528,7 +528,7 @@
   padding-inline: 0.25rem;
   font-size: 0.75rem;
   font-weight: 500;
-  color: var(--sidebar-foreground);
+  color: var(--foreground);
   font-variant-numeric: tabular-nums;
   user-select: none;
 }
@@ -565,7 +565,7 @@
   transform: translateX(1px);
   flex-direction: column;
   gap: calc(var(--spacing, 0.25rem) * 1);
-  border-left: 1px solid var(--sidebar-border);
+  border-left: 1px solid var(--border);
   padding-inline: 0.625rem;
   padding-block: 0.125rem;
 }
@@ -588,18 +588,18 @@
   overflow: hidden;
   border-radius: var(--radius-md, calc(var(--radius, 0.625rem) * 0.8));
   padding-inline: calc(var(--spacing, 0.25rem) * 2);
-  color: var(--sidebar-foreground);
+  color: var(--foreground);
   outline: none;
 }
 
 .menuSubButton:hover,
 .menuSubButton:active {
-  background-color: var(--sidebar-accent);
-  color: var(--sidebar-accent-foreground);
+  background-color: var(--background-selected);
+  color: var(--foreground-on-selected);
 }
 
 .menuSubButton:focus-visible {
-  box-shadow: 0 0 0 2px var(--sidebar-ring);
+  box-shadow: 0 0 0 2px var(--border-focus);
 }
 
 .menuSubButton:disabled,
@@ -636,5 +636,5 @@
   width: 1rem;
   height: 1rem;
   flex-shrink: 0;
-  color: var(--sidebar-accent-foreground);
+  color: var(--foreground-on-selected);
 }

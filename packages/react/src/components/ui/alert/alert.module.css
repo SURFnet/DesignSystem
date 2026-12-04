@@ -30,7 +30,7 @@
 
 .variantDefault {
   background-color: var(--background-raised);
-  color: var(--card-foreground);
+  color: var(--foreground);
 }
 
 .variantInfo {

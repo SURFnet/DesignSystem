@@ -18,7 +18,7 @@
   background-color: var(--background-raised);
   padding: calc(var(--spacing, 0.25rem) * 1);
   font-size: 0.875rem;
-  color: var(--popover-foreground);
+  color: var(--foreground);
   box-shadow: var(--shadow-md, 0 4px 6px -1px rgb(0 0 0 / 0.1));
   outline: 1px solid color-mix(in oklch, var(--foreground) 10%, transparent);
 }
@@ -65,12 +65,12 @@
 }
 
 .item[data-variant='destructive'] {
-  color: var(--destructive);
+  color: var(--foreground-danger);
 }
 
 .item[data-variant='destructive']:focus {
   background-color: var(--background-danger-subtle);
-  color: var(--destructive);
+  color: var(--foreground-danger);
 }
 
 :global(.dark) .item[data-variant='destructive']:focus {
@@ -78,7 +78,7 @@
 }
 
 .item[data-variant='destructive'] svg {
-  color: var(--destructive);
+  color: var(--foreground-danger);
 }
 
 .item[data-disabled] {

@@ -32,8 +32,8 @@
 }
 
 .item:focus-visible {
-  border-color: var(--ring);
-  box-shadow: 0 0 0 3px color-mix(in oklch, var(--ring) 32%, transparent);
+  border-color: var(--border-focus);
+  box-shadow: 0 0 0 3px color-mix(in oklch, var(--border-focus) 32%, transparent);
 }
 
 .item a {
@@ -168,7 +168,7 @@
 }
 
 .description a:hover {
-  color: var(--background-primary);
+  color: var(--theme-background-primary);
 }
 
 .actions {

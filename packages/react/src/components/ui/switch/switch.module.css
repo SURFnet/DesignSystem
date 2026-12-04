@@ -27,30 +27,30 @@
 }
 
 .switch:focus-visible {
-  border-color: var(--ring);
-  box-shadow: 0 0 0 3px color-mix(in oklch, var(--ring) 32%, transparent);
+  border-color: var(--border-focus);
+  box-shadow: 0 0 0 3px color-mix(in oklch, var(--border-focus) 32%, transparent);
 }
 
 .switch[aria-invalid='true'] {
-  border-color: var(--destructive);
-  box-shadow: 0 0 0 3px color-mix(in oklch, var(--destructive) 20%, transparent);
+  border-color: var(--border-danger);
+  box-shadow: 0 0 0 3px color-mix(in oklch, var(--border-danger) 20%, transparent);
 }
 
 :global(.dark) .switch[aria-invalid='true'] {
-  border-color: color-mix(in oklch, var(--destructive) 50%, transparent);
-  box-shadow: 0 0 0 3px color-mix(in oklch, var(--destructive) 40%, transparent);
+  border-color: color-mix(in oklch, var(--border-danger) 50%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in oklch, var(--border-danger) 40%, transparent);
 }
 
 .switch[data-checked] {
-  background-color: var(--background-primary);
+  background-color: var(--theme-background-primary);
 }
 
 .switch[data-unchecked] {
-  background-color: var(--input);
+  background-color: var(--border-field);
 }
 
 :global(.dark) .switch[data-unchecked] {
-  background-color: color-mix(in oklch, var(--input) 80%, transparent);
+  background-color: color-mix(in oklch, var(--border-field) 80%, transparent);
 }
 
 .switch[data-disabled] {
@@ -86,7 +86,7 @@
 }
 
 :global(.dark) .switch[data-checked] .thumb {
-  background-color: var(--foreground-on-primary);
+  background-color: var(--theme-foreground-on-primary);
 }
 
 :global(.dark) .switch[data-unchecked] .thumb {

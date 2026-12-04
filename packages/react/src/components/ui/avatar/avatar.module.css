@@ -65,8 +65,8 @@
   align-items: center;
   justify-content: center;
   border-radius: 9999px;
-  background-color: var(--background-primary);
-  color: var(--foreground-on-primary);
+  background-color: var(--theme-background-primary);
+  color: var(--theme-foreground-on-primary);
   background-blend-mode: color;
   box-shadow: 0 0 0 2px var(--background-panel);
   user-select: none;

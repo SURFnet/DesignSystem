@@ -3,7 +3,7 @@
   field-sizing: content;
   min-height: calc(var(--spacing, 0.25rem) * 16);
   width: 100%;
-  border: 1px solid var(--input);
+  border: 1px solid var(--border-field);
   border-radius: var(--radius-md, calc(var(--radius, 0.625rem) * 0.8));
   background-color: var(--background-field);
   padding: calc(var(--spacing, 0.25rem) * 2) calc(var(--spacing, 0.25rem) * 2.5);
@@ -25,8 +25,8 @@
 }
 
 .textarea:focus-visible {
-  border-color: var(--ring);
-  box-shadow: 0 0 0 3px color-mix(in oklch, var(--ring) 32%, transparent);
+  border-color: var(--border-focus);
+  box-shadow: 0 0 0 3px color-mix(in oklch, var(--border-focus) 32%, transparent);
 }
 
 .textarea:disabled {
@@ -35,8 +35,8 @@
 }
 
 .textarea[aria-invalid='true'] {
-  border-color: var(--destructive);
-  box-shadow: 0 0 0 3px color-mix(in oklch, var(--destructive) 20%, transparent);
+  border-color: var(--border-danger);
+  box-shadow: 0 0 0 3px color-mix(in oklch, var(--border-danger) 20%, transparent);
 }
 
 :global(.dark) .textarea {
@@ -44,8 +44,8 @@
 }
 
 :global(.dark) .textarea[aria-invalid='true'] {
-  border-color: color-mix(in oklch, var(--destructive) 50%, transparent);
-  box-shadow: 0 0 0 3px color-mix(in oklch, var(--destructive) 40%, transparent);
+  border-color: color-mix(in oklch, var(--border-danger) 50%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in oklch, var(--border-danger) 40%, transparent);
 }
 
 @media (min-width: 768px) {

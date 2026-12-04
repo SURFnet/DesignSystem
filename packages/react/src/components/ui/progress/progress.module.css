@@ -17,7 +17,7 @@
 
 .indicator {
   height: 100%;
-  background-color: var(--background-primary);
+  background-color: var(--theme-background-primary);
   transition: all 150ms ease;
 }
 

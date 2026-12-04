@@ -49,7 +49,7 @@
 }
 
 .trigger:focus-visible {
-  box-shadow: 0 0 0 3px color-mix(in oklch, var(--ring) 32%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in oklch, var(--border-focus) 32%, transparent);
   outline: 1px solid transparent;
 }
 
@@ -88,7 +88,7 @@
 .root[data-viewport='false'] .content {
   border-radius: var(--radius-md, calc(var(--radius, 0.625rem) * 0.8));
   background-color: var(--background-raised);
-  color: var(--popover-foreground);
+  color: var(--foreground);
   box-shadow: var(--shadow-md, 0 4px 6px -1px rgb(0 0 0 / 0.1));
   outline: 1px solid color-mix(in oklch, var(--foreground) 10%, transparent);
 }
@@ -112,7 +112,7 @@
   width: var(--popup-width, auto);
   border-radius: var(--radius-lg, calc(var(--radius, 0.625rem) * 1));
   background-color: var(--background-raised);
-  color: var(--popover-foreground);
+  color: var(--foreground);
   box-shadow: var(--shadow-md, 0 4px 6px -1px rgb(0 0 0 / 0.1));
   outline: 1px solid color-mix(in oklch, var(--foreground) 10%, transparent);
 }
@@ -144,7 +144,7 @@
 }
 
 .link:focus-visible {
-  box-shadow: 0 0 0 3px color-mix(in oklch, var(--ring) 32%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in oklch, var(--border-focus) 32%, transparent);
   outline: 1px solid transparent;
 }
 

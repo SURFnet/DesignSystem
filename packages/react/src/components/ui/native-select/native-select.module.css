@@ -12,7 +12,7 @@
   width: 100%;
   min-width: 0;
   appearance: none;
-  border: 1px solid var(--input);
+  border: 1px solid var(--border-field);
   border-radius: var(--radius-md, calc(var(--radius, 0.625rem) * 0.8));
   background-color: var(--background-field);
   padding: 0.25rem calc(var(--spacing, 0.25rem) * 8) 0.25rem calc(var(--spacing, 0.25rem) * 2.5);
@@ -27,8 +27,8 @@
 }
 
 .select::selection {
-  background-color: var(--background-primary);
-  color: var(--foreground-on-primary);
+  background-color: var(--theme-background-primary);
+  color: var(--theme-foreground-on-primary);
 }
 
 .select::placeholder {
@@ -36,8 +36,8 @@
 }
 
 .select:focus-visible {
-  border-color: var(--ring);
-  box-shadow: 0 0 0 3px color-mix(in oklch, var(--ring) 32%, transparent);
+  border-color: var(--border-focus);
+  box-shadow: 0 0 0 3px color-mix(in oklch, var(--border-focus) 32%, transparent);
 }
 
 .select:disabled {
@@ -46,8 +46,8 @@
 }
 
 .select[aria-invalid='true'] {
-  border-color: var(--destructive);
-  box-shadow: 0 0 0 3px color-mix(in oklch, var(--destructive) 20%, transparent);
+  border-color: var(--border-danger);
+  box-shadow: 0 0 0 3px color-mix(in oklch, var(--border-danger) 20%, transparent);
 }
 
 .select[data-size='sm'] {
@@ -59,12 +59,12 @@
 }
 
 :global(.dark) .select:hover:not(:disabled) {
-  background-color: color-mix(in oklch, var(--input) 50%, transparent);
+  background-color: color-mix(in oklch, var(--border-field) 50%, transparent);
 }
 
 :global(.dark) .select[aria-invalid='true'] {
-  border-color: color-mix(in oklch, var(--destructive) 50%, transparent);
-  box-shadow: 0 0 0 3px color-mix(in oklch, var(--destructive) 40%, transparent);
+  border-color: color-mix(in oklch, var(--border-danger) 50%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in oklch, var(--border-danger) 40%, transparent);
 }
 
 .icon {

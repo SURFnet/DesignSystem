@@ -74,7 +74,7 @@
 }
 
 .description a:hover {
-  color: var(--background-primary);
+  color: var(--theme-background-primary);
 }
 
 .content {

@@ -273,16 +273,16 @@
 .day:global([data-focused='true']) .dayButton {
   position: relative;
   z-index: 10;
-  border-color: var(--ring);
-  box-shadow: 0 0 0 3px color-mix(in oklch, var(--ring) 32%, transparent);
+  border-color: var(--border-focus);
+  box-shadow: 0 0 0 3px color-mix(in oklch, var(--border-focus) 32%, transparent);
 }
 
 .dayButton[data-range-end='true'] {
   border-radius: var(--cell-radius);
   border-top-right-radius: var(--cell-radius);
   border-bottom-right-radius: var(--cell-radius);
-  background-color: var(--background-primary);
-  color: var(--foreground-on-primary);
+  background-color: var(--theme-background-primary);
+  color: var(--theme-foreground-on-primary);
 }
 
 .dayButton[data-range-middle='true'] {
@@ -295,13 +295,13 @@
   border-radius: var(--cell-radius);
   border-top-left-radius: var(--cell-radius);
   border-bottom-left-radius: var(--cell-radius);
-  background-color: var(--background-primary);
-  color: var(--foreground-on-primary);
+  background-color: var(--theme-background-primary);
+  color: var(--theme-foreground-on-primary);
 }
 
 .dayButton[data-selected-single='true'] {
-  background-color: var(--background-primary);
-  color: var(--foreground-on-primary);
+  background-color: var(--theme-background-primary);
+  color: var(--theme-foreground-on-primary);
 }
 
 :global(.dark) .dayButton:hover {

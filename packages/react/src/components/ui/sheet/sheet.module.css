@@ -21,7 +21,7 @@
   background-clip: padding-box;
   font-size: 0.875rem;
   line-height: 1.25rem;
-  color: var(--popover-foreground);
+  color: var(--foreground);
   box-shadow: var(--shadow-lg, 0 10px 15px -3px rgb(0 0 0 / 0.1));
 }
 

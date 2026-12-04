@@ -85,7 +85,7 @@
 .separator {
   position: relative;
   align-self: stretch;
-  background-color: var(--input);
+  background-color: var(--border-field);
 }
 
 .separator[data-orientation='horizontal'] {

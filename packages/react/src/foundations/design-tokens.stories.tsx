@@ -52,7 +52,7 @@ function RadiusSwatch({ name, cssVar }: TokenEntry) {
   return (
     <div className="flex flex-col items-center gap-2 text-center">
       <div
-        className="size-16 border-2 border-background-primary bg-background-base"
+        className="size-16 border-2 border-theme-background-primary bg-background-base"
         style={{ borderRadius: cssVar }}
       />
       <div className="font-mono text-xs">{name}</div>
