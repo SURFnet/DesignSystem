@@ -1,0 +1,6 @@
+1:"$Sreact.fragment"
+2:I[69408,["/DesignSystem/pr-preview/pr-326/react-app/_next/static/chunks/2c2122rtaapsn.js","/DesignSystem/pr-preview/pr-326/react-app/_next/static/chunks/2diivmldclml_.js","/DesignSystem/pr-preview/pr-326/react-app/_next/static/chunks/2ln7j6eae8zxn.js","/DesignSystem/pr-preview/pr-326/react-app/_next/static/chunks/389sa1wv_b6mq.js","/DesignSystem/pr-preview/pr-326/react-app/_next/static/chunks/3i38vuxmre83l.js"],"RootRedirect"]
+3:I[7662,["/DesignSystem/pr-preview/pr-326/react-app/_next/static/chunks/2c2122rtaapsn.js","/DesignSystem/pr-preview/pr-326/react-app/_next/static/chunks/2diivmldclml_.js","/DesignSystem/pr-preview/pr-326/react-app/_next/static/chunks/2ln7j6eae8zxn.js","/DesignSystem/pr-preview/pr-326/react-app/_next/static/chunks/389sa1wv_b6mq.js"],"OutletBoundary"]
+4:"$Sreact.suspense"
+0:{"rsc":["$","$1","c",{"children":[["$","$L2",null,{}],[["$","script","script-0",{"src":"/DesignSystem/pr-preview/pr-326/react-app/_next/static/chunks/3i38vuxmre83l.js","async":true}]],["$","$L3",null,{"children":["$","$4",null,{"name":"Next.MetadataOutlet","children":"$@5"}]}]]}],"isPartial":false,"staleTime":300,"varyParams":null,"buildId":"-Efhlw2aohfzaZFjXq1dU"}
+5:null
