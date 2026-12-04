@@ -1,15 +1,15 @@
 # @surfnet/curve-react
 
 React components for Curve, SURF's design system. Built on [shadcn/ui](https://ui.shadcn.com)
-with [Base UI](https://base-ui.com) primitives, styled with Tailwind CSS v4.
+with [Base UI](https://base-ui.com) primitives.
 
 ## Installation
 
 ```bash
-npm install @surfnet/curve-react
+npm install @surfnet/curve-react @base-ui/react
 ```
 
-Peer dependencies: `react` ^19, `react-dom` ^19, `@phosphor-icons/react` ^2.
+Peer dependencies: `react` ^19, `react-dom` ^19, `@base-ui/react` ^1.9, `@phosphor-icons/react` ^2 (optional, for icons).
 
 ## Usage
 
