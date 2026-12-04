@@ -417,11 +417,11 @@
 .border-border {
   border-color: var(--border);
 }
-.border-input {
-  border-color: var(--input);
+.border-border-field {
+  border-color: var(--border-field);
 }
-.border-background-primary {
-  border-color: var(--background-primary);
+.border-theme-background-primary {
+  border-color: var(--theme-background-primary);
 }
 .last\:border-b-0:last-child {
   border-bottom-width: 0;
@@ -538,7 +538,7 @@
   background-color: var(--background-base);
 }
 .bg-destructive\/90 {
-  background-color: color-mix(in oklch, var(--destructive) 90%, transparent);
+  background-color: color-mix(in oklch, var(--background-danger) 90%, transparent);
 }
 .bg-linear-to-b {
   background-image: linear-gradient(
@@ -616,5 +616,5 @@
   padding-left: calc(var(--spacing, 0.25rem) * 1) !important;
 }
 .bg-destructive\/90\! {
-  background-color: color-mix(in oklab, var(--destructive) 90%, transparent) !important;
+  background-color: color-mix(in oklab, var(--background-danger) 90%, transparent) !important;
 }

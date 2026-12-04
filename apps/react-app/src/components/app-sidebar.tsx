@@ -67,7 +67,7 @@ export function AppSidebar({ user }: { user: SessionUser }) {
         <SidebarMenu>
           <SidebarMenuItem>
             <SidebarMenuButton size="lg">
-              <div className="flex aspect-square size-8 items-center justify-center rounded-lg bg-sidebar-primary text-sidebar-primary-foreground">
+              <div className="flex aspect-square size-8 items-center justify-center rounded-lg bg-theme-background-primary text-theme-foreground-on-primary">
                 <TerminalWindowIcon className="size-4" />
               </div>
               <div className="flex flex-col gap-0.5 leading-none">

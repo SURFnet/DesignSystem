@@ -2,7 +2,7 @@
  * App-level Tailwind v4 entry.
  *
  * The compiled @surfnet/curve-react/styles.css (imported first in layout.tsx) ships
- * design tokens, minimal base styles, semantic color utilities (`text-background-primary`,
+ * design tokens, minimal base styles, semantic color utilities (`text-theme-background-primary`,
  * `bg-background-base`, …), and hashed CSS Module rules for components — not full Tailwind.
  * Here we pull in Tailwind WITHOUT preflight (granular imports) for app layout
  * utilities (`flex`, `gap-*`, …) and re-declare the token → `--color-*` mapping so
@@ -21,21 +21,21 @@
   --color-chart-3: var(--chart-3);
   --color-chart-4: var(--chart-4);
   --color-chart-5: var(--chart-5);
-  --color-sidebar: var(--sidebar);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-ring: var(--sidebar-ring);
+  --color-background-panel: var(--background-panel);
+  --color-foreground: var(--foreground);
+  --color-theme-background-primary: var(--theme-background-primary);
+  --color-theme-foreground-on-primary: var(--theme-foreground-on-primary);
+  --color-background-selected: var(--background-selected);
+  --color-foreground-on-selected: var(--foreground-on-selected);
+  --color-border: var(--border);
+  --color-border-focus: var(--border-focus);
   --color-background-field: var(--background-field);
   --color-background-inverse: var(--background-inverse);
-  --color-background-primary-subtle: var(--background-primary-subtle);
-  --color-background-primary-hover: var(--background-primary-hover);
-  --color-background-primary-pressed: var(--background-primary-pressed);
-  --color-background-secondary-hover: var(--background-secondary-hover);
-  --color-background-secondary-pressed: var(--background-secondary-pressed);
+  --color-theme-background-primary-subtle: var(--theme-background-primary-subtle);
+  --color-theme-background-primary-hover: var(--theme-background-primary-hover);
+  --color-theme-background-primary-pressed: var(--theme-background-primary-pressed);
+  --color-theme-background-secondary-hover: var(--theme-background-secondary-hover);
+  --color-theme-background-secondary-pressed: var(--theme-background-secondary-pressed);
   --color-background-info: var(--background-info);
   --color-background-info-hover: var(--background-info-hover);
   --color-background-info-subtle: var(--background-info-subtle);
@@ -70,26 +70,14 @@
   --color-foreground-on-danger: var(--foreground-on-danger);
   --color-foreground-on-danger-subtle: var(--foreground-on-danger-subtle);
   --color-ring-offset: var(--ring-offset);
-  --color-background-panel: var(--background-panel);
-  --color-foreground: var(--foreground);
   --color-background-raised: var(--background-raised);
-  --color-card-foreground: var(--card-foreground);
-  --color-popover: var(--popover);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-background-primary: var(--background-primary);
-  --color-foreground-on-primary: var(--foreground-on-primary);
-  --color-foreground-primary: var(--foreground-primary);
-  --color-background-secondary: var(--background-secondary);
-  --color-foreground-on-secondary: var(--foreground-on-secondary);
+  --color-theme-foreground-primary: var(--theme-foreground-primary);
+  --color-theme-background-secondary: var(--theme-background-secondary);
+  --color-theme-foreground-on-secondary: var(--theme-foreground-on-secondary);
   --color-background-base: var(--background-base);
   --color-foreground-subtle: var(--foreground-subtle);
-  --color-background-selected: var(--background-selected);
-  --color-foreground-on-selected: var(--foreground-on-selected);
-  --color-destructive: var(--destructive);
-  --color-destructive-foreground: var(--destructive-foreground);
-  --color-border: var(--border);
-  --color-input: var(--input);
-  --color-ring: var(--ring);
+  --color-destructive: var(--foreground-danger);
+  --color-border-field: var(--border-field);
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
