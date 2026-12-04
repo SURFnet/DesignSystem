@@ -80,6 +80,11 @@ to GitHub Pages on every push to `main`:
 - **React** — https://surfnet.github.io/DesignSystem/react/
 - **Angular** — https://surfnet.github.io/DesignSystem/angular/
 
+Each pull request also gets its own preview at
+`https://surfnet.github.io/DesignSystem/pr-preview/pr-<number>/`. The link is
+posted as a comment on the PR, and the preview is removed when the PR closes
+(not for PRs from forks).
+
 ## Visual regression
 
 Playwright screenshots each **Components** and **Foundations** story in the built

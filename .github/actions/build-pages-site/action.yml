@@ -1,0 +1,77 @@
+name: Build Pages site
+description: >-
+  Build both Storybooks and both demo apps, and put them side by side in
+  `site/`, ready for GitHub Pages:
+    /react/       React Storybook
+    /angular/     Angular Storybook
+    /react-app/   Next.js demo app (static export)
+    /angular-app/ Angular demo app (SPA)
+
+inputs:
+  base-path:
+    description: >-
+      URL path the site is served from, without a trailing slash: `/DesignSystem`
+      for main, `/DesignSystem/pr-preview/pr-<n>` for a PR preview. The demo apps
+      need it for their links; the Storybooks use relative paths.
+    default: /DesignSystem
+
+runs:
+  using: composite
+  steps:
+    # Build the libraries first so both the Storybooks and the demo apps
+    # consume the compiled output; turbo resolves the ^build token/contract
+    # deps automatically.
+    - run: pnpm turbo run build --filter='./packages/*'
+      shell: bash
+
+    # Both storybook-static outputs.
+    - run: pnpm build-storybook
+      shell: bash
+
+    # Demo apps, built for their sub-path under base-path (see each app's
+    # build:pages script). React is a static export; Angular is a SPA.
+    - run: pnpm --filter @surfnet/curve-react-app build:pages
+      shell: bash
+      env:
+        PAGES_BASE_PATH: ${{ inputs.base-path }}
+    - run: pnpm --filter @surfnet/curve-angular-app build:pages
+      shell: bash
+      env:
+        PAGES_BASE_PATH: ${{ inputs.base-path }}
+
+    - name: Assemble Pages site
+      shell: bash
+      run: |
+        mkdir -p site/react site/angular site/react-app site/angular-app
+        cp -r packages/react/storybook-static/. site/react/
+        cp -r packages/angular/storybook-static/. site/angular/
+        cp -r apps/react-app/out/. site/react-app/
+        cp -r apps/angular-app/dist/angular-app/browser/. site/angular-app/
+        # SPA fallback: Pages has no server rewrite, so deep-link refreshes on
+        # the Angular router must fall back to index.html. (Next's export
+        # already emits its own 404.html.)
+        cp site/angular-app/index.html site/angular-app/404.html
+        # Pages would otherwise run Jekyll, which drops files starting with `_`.
+        touch site/.nojekyll
+        cat > site/index.html <<'EOF'
+        <!doctype html>
+        <html lang="en">
+          <head>
+            <meta charset="utf-8" />
+            <title>Curve — Storybooks & demo apps</title>
+          </head>
+          <body>
+            <h1>Curve</h1>
+            <h2>Storybooks</h2>
+            <ul>
+              <li><a href="react/">React Storybook</a></li>
+              <li><a href="angular/">Angular Storybook</a></li>
+            </ul>
+            <h2>Demo apps</h2>
+            <ul>
+              <li><a href="react-app/">React demo app</a></li>
+              <li><a href="angular-app/">Angular demo app</a></li>
+            </ul>
+          </body>
+        </html>
+        EOF
