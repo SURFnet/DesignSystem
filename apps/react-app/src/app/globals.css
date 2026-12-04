@@ -16,6 +16,15 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
+  --color-background-section: var(--background-section);
+  --color-background-element: var(--background-element);
+  --color-background-hover: var(--background-hover);
+  --color-background-pressed: var(--background-pressed);
+  --color-background-selected-hover: var(--background-selected-hover);
+  --color-border-strong-hover: var(--border-strong-hover);
+  --color-border-field-hover: var(--border-field-hover);
+  --color-theme-border-primary: var(--theme-border-primary);
+  --color-border-danger: var(--border-danger);
   --color-chart-1: var(--chart-1);
   --color-chart-2: var(--chart-2);
   --color-chart-3: var(--chart-3);

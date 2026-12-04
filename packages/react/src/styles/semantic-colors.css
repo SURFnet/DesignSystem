@@ -193,6 +193,34 @@
   color: var(--ring-offset);
 }
 
+.text-background-section {
+  color: var(--background-section);
+}
+.text-background-element {
+  color: var(--background-element);
+}
+.text-background-hover {
+  color: var(--background-hover);
+}
+.text-background-pressed {
+  color: var(--background-pressed);
+}
+.text-background-selected-hover {
+  color: var(--background-selected-hover);
+}
+.text-border-strong-hover {
+  color: var(--border-strong-hover);
+}
+.text-border-field-hover {
+  color: var(--border-field-hover);
+}
+.text-theme-border-primary {
+  color: var(--theme-border-primary);
+}
+.text-border-danger {
+  color: var(--border-danger);
+}
+
 /* -- bg-* -- */
 .bg-background-panel {
   background-color: var(--background-panel);
@@ -380,6 +408,34 @@
 }
 .bg-ring-offset {
   background-color: var(--ring-offset);
+}
+
+.bg-background-section {
+  background-color: var(--background-section);
+}
+.bg-background-element {
+  background-color: var(--background-element);
+}
+.bg-background-hover {
+  background-color: var(--background-hover);
+}
+.bg-background-pressed {
+  background-color: var(--background-pressed);
+}
+.bg-background-selected-hover {
+  background-color: var(--background-selected-hover);
+}
+.bg-border-strong-hover {
+  background-color: var(--border-strong-hover);
+}
+.bg-border-field-hover {
+  background-color: var(--border-field-hover);
+}
+.bg-theme-border-primary {
+  background-color: var(--theme-border-primary);
+}
+.bg-border-danger {
+  background-color: var(--border-danger);
 }
 
 /* -- border-* (common semantic borders) -- */

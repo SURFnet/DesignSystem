@@ -38,6 +38,15 @@
 }
 
 @theme inline {
+  --color-background-section: var(--background-section);
+  --color-background-element: var(--background-element);
+  --color-background-hover: var(--background-hover);
+  --color-background-pressed: var(--background-pressed);
+  --color-background-selected-hover: var(--background-selected-hover);
+  --color-border-strong-hover: var(--border-strong-hover);
+  --color-border-field-hover: var(--border-field-hover);
+  --color-theme-border-primary: var(--theme-border-primary);
+  --color-border-danger: var(--border-danger);
   --color-background-field: var(--background-field);
   --color-background-inverse: var(--background-inverse);
   --color-theme-background-primary-subtle: var(--theme-background-primary-subtle);
