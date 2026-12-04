@@ -48,7 +48,7 @@
 
 .curve-navigation-menu-trigger:hover,
 .curve-navigation-menu-trigger:focus {
-  background-color: var(--background-base);
+  background-color: var(--background-hover);
   color: var(--foreground);
 }
 
@@ -107,7 +107,7 @@
 
 .curve-navigation-menu-link:hover,
 .curve-navigation-menu-link:focus {
-  background-color: var(--background-base);
+  background-color: var(--background-hover);
   color: var(--foreground);
 }
 

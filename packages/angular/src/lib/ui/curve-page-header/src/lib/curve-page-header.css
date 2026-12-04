@@ -41,7 +41,7 @@
 }
 
 .curve-page-header-media--variant-icon {
-  background-color: var(--background-base);
+  background-color: var(--background-element);
   color: var(--foreground);
 }
 

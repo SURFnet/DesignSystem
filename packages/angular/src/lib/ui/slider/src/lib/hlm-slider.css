@@ -36,7 +36,7 @@
   flex-grow: 1;
   overflow: hidden;
   border-radius: calc(infinity * 1px);
-  background-color: var(--background-base);
+  background-color: var(--background-element);
 }
 
 .curve-slider-track[data-orientation='horizontal'] {

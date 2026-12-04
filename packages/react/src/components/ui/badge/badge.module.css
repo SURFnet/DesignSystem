@@ -137,7 +137,7 @@ a.variantDanger:hover {
 }
 
 a.variantOutline:hover {
-  background-color: var(--background-base);
+  background-color: var(--background-hover);
   color: var(--foreground-subtle);
 }
 
@@ -147,12 +147,12 @@ a.variantOutline:hover {
 }
 
 .variantGhost:hover {
-  background-color: var(--background-base);
+  background-color: var(--background-hover);
   color: var(--foreground-subtle);
 }
 
 :global(.dark) .variantGhost:hover {
-  background-color: color-mix(in oklch, var(--background-base) 50%, transparent);
+  background-color: var(--background-hover);
 }
 
 .variantLink {

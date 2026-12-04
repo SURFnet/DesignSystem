@@ -22,7 +22,7 @@
 
 .curve-table-footer {
   border-top-width: 1px;
-  background-color: color-mix(in oklab, var(--background-base) 50%, transparent);
+  background-color: var(--background-section);
   font-weight: 500;
 }
 
@@ -40,7 +40,7 @@
 
 .curve-table-row:hover,
 .curve-table-row:has([aria-expanded='true']) {
-  background-color: color-mix(in oklab, var(--background-base) 50%, transparent);
+  background-color: var(--background-hover);
 }
 
 .curve-table-row[data-state='selected'] {

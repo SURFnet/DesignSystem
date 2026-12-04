@@ -35,7 +35,7 @@
 }
 
 .curve-toggle:hover {
-  background-color: var(--background-base);
+  background-color: var(--background-hover);
   color: var(--foreground);
 }
 

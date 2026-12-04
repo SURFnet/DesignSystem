@@ -123,7 +123,7 @@
 }
 
 .item[data-selected='true'] {
-  background-color: var(--background-base);
+  background-color: var(--background-hover);
   color: var(--foreground);
 }
 

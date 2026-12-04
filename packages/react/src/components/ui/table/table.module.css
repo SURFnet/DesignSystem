@@ -21,7 +21,7 @@
 
 .footer {
   border-top: 1px solid var(--border);
-  background-color: color-mix(in oklch, var(--background-base) 50%, transparent);
+  background-color: var(--background-section);
   font-weight: 500;
 }
 
@@ -37,11 +37,11 @@
 }
 
 .row:hover {
-  background-color: color-mix(in oklch, var(--background-base) 50%, transparent);
+  background-color: var(--background-hover);
 }
 
 .row:has([aria-expanded='true']) {
-  background-color: color-mix(in oklch, var(--background-base) 50%, transparent);
+  background-color: var(--background-hover);
 }
 
 .row[data-state='selected'] {

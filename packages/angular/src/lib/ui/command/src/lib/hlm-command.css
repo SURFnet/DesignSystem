@@ -125,7 +125,7 @@
 }
 
 .curve-command-item[data-selected] {
-  background-color: var(--background-base);
+  background-color: var(--background-hover);
 }
 
 .curve-command-item[data-selected='true'] {

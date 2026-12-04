@@ -141,17 +141,17 @@ a.curve-badge--variant-danger:hover {
 }
 
 a.curve-badge--variant-outline:hover {
-  background-color: var(--background-base);
+  background-color: var(--background-hover);
   color: var(--foreground-subtle);
 }
 
 .curve-badge--variant-ghost:hover {
-  background-color: var(--background-base);
+  background-color: var(--background-hover);
   color: var(--foreground-subtle);
 }
 
 .dark .curve-badge--variant-ghost:hover {
-  background-color: color-mix(in oklch, var(--background-base) 50%, transparent);
+  background-color: var(--background-hover);
 }
 
 .curve-badge--variant-link {

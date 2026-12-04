@@ -6,7 +6,7 @@
   width: 100%;
   overflow: hidden;
   border-radius: calc(infinity * 1px);
-  background-color: var(--background-base);
+  background-color: var(--background-element);
 }
 
 .curve-progress-indicator {

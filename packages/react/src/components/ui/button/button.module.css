@@ -83,7 +83,7 @@
 
 .variantOutline:hover,
 .variantOutline[aria-expanded='true'] {
-  background-color: var(--background-base);
+  background-color: var(--background-hover);
   color: var(--foreground);
 }
 
@@ -113,12 +113,12 @@
 
 .variantGhost:hover,
 .variantGhost[aria-expanded='true'] {
-  background-color: var(--background-base);
+  background-color: var(--background-hover);
   color: var(--foreground);
 }
 
 :global(.dark) .variantGhost:hover {
-  background-color: color-mix(in oklch, var(--background-base) 50%, transparent);
+  background-color: var(--background-hover);
 }
 
 .variantDestructive {

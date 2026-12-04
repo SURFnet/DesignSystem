@@ -173,7 +173,7 @@
   z-index: 0;
   border-top-left-radius: var(--cell-radius);
   border-bottom-left-radius: var(--cell-radius);
-  background-color: var(--background-base);
+  background-color: var(--background-element);
 }
 
 .rangeStart::after {
@@ -182,7 +182,7 @@
   inset-block: 0;
   right: 0;
   width: 1rem;
-  background-color: var(--background-base);
+  background-color: var(--background-element);
 }
 
 .rangeMiddle {
@@ -195,7 +195,7 @@
   z-index: 0;
   border-top-right-radius: var(--cell-radius);
   border-bottom-right-radius: var(--cell-radius);
-  background-color: var(--background-base);
+  background-color: var(--background-element);
 }
 
 .rangeEnd::after {
@@ -204,12 +204,12 @@
   inset-block: 0;
   left: 0;
   width: 1rem;
-  background-color: var(--background-base);
+  background-color: var(--background-element);
 }
 
 .today {
   border-radius: var(--cell-radius);
-  background-color: var(--background-base);
+  background-color: var(--background-element);
   color: var(--foreground);
 }
 
@@ -287,7 +287,7 @@
 
 .dayButton[data-range-middle='true'] {
   border-radius: 0;
-  background-color: var(--background-base);
+  background-color: var(--background-element);
   color: var(--foreground);
 }
 

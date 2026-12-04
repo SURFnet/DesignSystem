@@ -8,7 +8,7 @@
   justify-content: center;
   gap: calc(var(--spacing, 0.25rem) * 1);
   border-radius: var(--radius-sm, calc(var(--radius, 0.625rem) * 0.6));
-  background-color: var(--background-base);
+  background-color: var(--background-element);
   padding-inline: calc(var(--spacing, 0.25rem) * 1);
   font-family: var(--font-sans, sans-serif);
   font-size: 0.75rem;

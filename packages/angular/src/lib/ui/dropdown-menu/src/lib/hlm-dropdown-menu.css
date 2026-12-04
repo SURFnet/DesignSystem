@@ -64,7 +64,7 @@
 
 .curve-dropdown-menu-item:hover,
 .curve-dropdown-menu-item:focus-visible {
-  background-color: var(--background-base);
+  background-color: var(--background-hover);
 }
 
 .curve-dropdown-menu-item:focus {
@@ -119,7 +119,7 @@
 
 .curve-dropdown-menu-choice:hover,
 .curve-dropdown-menu-choice:focus-visible {
-  background-color: var(--background-base);
+  background-color: var(--background-hover);
   color: var(--foreground);
 }
 

@@ -41,11 +41,11 @@
 }
 
 .trigger:hover {
-  background-color: var(--background-base);
+  background-color: var(--background-hover);
 }
 
 .trigger:focus {
-  background-color: var(--background-base);
+  background-color: var(--background-hover);
 }
 
 .trigger:focus-visible {
@@ -136,11 +136,11 @@
 }
 
 .link:hover {
-  background-color: var(--background-base);
+  background-color: var(--background-hover);
 }
 
 .link:focus {
-  background-color: var(--background-base);
+  background-color: var(--background-hover);
 }
 
 .link:focus-visible {

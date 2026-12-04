@@ -32,7 +32,7 @@
 }
 
 .curve-tabs-list--variant-default {
-  background-color: var(--background-base);
+  background-color: var(--background-element);
 }
 
 .curve-tabs-list--variant-line {

@@ -90,7 +90,7 @@
 
 .curve-button--variant-outline:hover,
 .curve-button--variant-outline[aria-expanded='true'] {
-  background-color: var(--background-base);
+  background-color: var(--background-hover);
   color: var(--foreground);
 }
 
@@ -116,12 +116,12 @@
 
 .curve-button--variant-ghost:hover,
 .curve-button--variant-ghost[aria-expanded='true'] {
-  background-color: var(--background-base);
+  background-color: var(--background-hover);
   color: var(--foreground);
 }
 
 .dark .curve-button--variant-ghost:hover {
-  background-color: color-mix(in oklch, var(--background-base) 50%, transparent);
+  background-color: var(--background-hover);
 }
 
 .curve-button--variant-destructive {

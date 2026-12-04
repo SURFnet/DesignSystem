@@ -41,7 +41,7 @@
 }
 
 .item a:hover {
-  background-color: var(--background-base);
+  background-color: var(--background-hover);
 }
 
 .variantDefault {
@@ -54,7 +54,7 @@
 
 .variantMuted {
   border-color: transparent;
-  background-color: color-mix(in oklch, var(--background-base) 50%, transparent);
+  background-color: var(--background-section);
 }
 
 .sizeDefault {

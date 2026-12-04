@@ -45,7 +45,7 @@
   width: calc(var(--spacing, 0.25rem) * 10);
   height: calc(var(--spacing, 0.25rem) * 10);
   border-radius: var(--radius-lg, var(--radius, 0.625rem));
-  background-color: var(--background-base);
+  background-color: var(--background-element);
   color: var(--foreground);
 }
 

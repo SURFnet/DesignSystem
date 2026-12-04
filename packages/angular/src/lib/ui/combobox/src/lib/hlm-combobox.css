@@ -113,7 +113,7 @@
   justify-content: center;
   gap: calc(var(--spacing, 0.25rem) * 1);
   border-radius: var(--radius-sm, calc(var(--radius, 0.625rem) * 0.6));
-  background-color: var(--background-base);
+  background-color: var(--background-element);
   padding-inline: calc(var(--spacing, 0.25rem) * 1.5);
   font-size: 0.75rem;
   line-height: 1rem;
@@ -284,7 +284,7 @@
 }
 
 .curve-combobox-item[data-highlighted] {
-  background-color: var(--background-base);
+  background-color: var(--background-hover);
   color: var(--foreground);
 }
 

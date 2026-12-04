@@ -47,7 +47,7 @@
   align-items: center;
   justify-content: center;
   border-radius: 9999px;
-  background-color: var(--background-base);
+  background-color: var(--background-element);
   font-size: 0.875rem;
   color: var(--foreground-subtle);
 }
@@ -123,7 +123,7 @@
   align-items: center;
   justify-content: center;
   border-radius: 9999px;
-  background-color: var(--background-base);
+  background-color: var(--background-element);
   font-size: 0.875rem;
   color: var(--foreground-subtle);
   box-shadow: 0 0 0 2px var(--background-panel);

@@ -16,7 +16,7 @@
 }
 
 a.curve-item:hover {
-  background-color: var(--background-base);
+  background-color: var(--background-hover);
 }
 
 .curve-item:focus-visible {
@@ -34,7 +34,7 @@ a.curve-item:hover {
 
 .curve-item--variant-muted {
   border-color: transparent;
-  background-color: color-mix(in oklab, var(--background-base) 50%, transparent);
+  background-color: var(--background-section);
 }
 
 .curve-item--size-default {

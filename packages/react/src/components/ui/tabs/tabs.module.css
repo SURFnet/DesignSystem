@@ -30,7 +30,7 @@
 }
 
 .listDefault {
-  background-color: var(--background-base);
+  background-color: var(--background-element);
 }
 
 .listLine {

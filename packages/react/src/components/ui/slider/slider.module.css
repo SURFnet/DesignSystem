@@ -34,7 +34,7 @@
   flex-grow: 1;
   overflow: hidden;
   border-radius: 9999px;
-  background-color: var(--background-base);
+  background-color: var(--background-element);
   user-select: none;
 }
 
