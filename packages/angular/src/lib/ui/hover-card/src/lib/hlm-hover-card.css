@@ -3,11 +3,11 @@
   z-index: 50;
   width: calc(var(--spacing, 0.25rem) * 64);
   border-radius: var(--radius-lg, var(--radius, 0.625rem));
-  background-color: var(--popover);
+  background-color: var(--background-raised);
   padding: calc(var(--spacing, 0.25rem) * 4);
   font-size: 0.875rem;
   line-height: 1.25rem;
-  color: var(--popover-foreground);
+  color: var(--foreground);
   box-shadow:
     0 0 0 1px color-mix(in oklab, var(--foreground) 10%, transparent),
     0 4px 6px -1px rgb(0 0 0 / 0.1),

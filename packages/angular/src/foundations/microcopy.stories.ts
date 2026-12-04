@@ -21,7 +21,7 @@ import { HlmInputImports } from '../lib/ui/input/src';
           <h3 class="text-lg font-semibold text-foreground">{{ group.component }}</h3>
           <table class="w-full" style="border-collapse: collapse">
             <thead>
-              <tr class="border-b border-border text-xs text-muted-foreground">
+              <tr class="border-b border-border text-xs text-foreground-subtle">
                 <th [style]="cell" style="width: 22%">Key</th>
                 <th [style]="cell" style="width: 28%">Beschrijving</th>
                 <th [style]="cell" style="width: 16%">English (default)</th>
@@ -34,7 +34,7 @@ import { HlmInputImports } from '../lib/ui/input/src';
                 <tr class="border-b border-border">
                   <td [style]="cell">
                     <div class="font-mono text-sm">{{ row.key }}</div>
-                    <div class="text-xs text-muted-foreground">
+                    <div class="text-xs text-foreground-subtle">
                       {{ kinds[row.kind] }}{{ row.example ? ' · example of a format' : '' }}
                     </div>
                   </td>
@@ -52,7 +52,7 @@ import { HlmInputImports } from '../lib/ui/input/src';
                   <td [style]="cell" class="text-xs">
                     @if (row.angular) {
                       <code class="font-mono">{{ row.angular.where }}</code>
-                      <div class="text-muted-foreground">
+                      <div class="text-foreground-subtle">
                         @if (row.angular.change) {
                           @for (part of split(row.angular.change); track $index) {
                             @if (part.code) {
@@ -66,7 +66,7 @@ import { HlmInputImports } from '../lib/ui/input/src';
                         }
                       </div>
                     } @else {
-                      <span class="text-muted-foreground">Not in Angular</span>
+                      <span class="text-foreground-subtle">Not in Angular</span>
                     }
                   </td>
                 </tr>

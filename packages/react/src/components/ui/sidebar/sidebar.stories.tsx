@@ -133,7 +133,7 @@ export const Default: Story = {
           <SidebarTrigger />
           <span className="text-sm font-medium">App catalog</span>
         </header>
-        <div className="p-4 text-sm text-muted-foreground">Page content goes here.</div>
+        <div className="p-4 text-sm text-foreground-subtle">Page content goes here.</div>
       </SidebarInset>
     </SidebarProvider>
   ),

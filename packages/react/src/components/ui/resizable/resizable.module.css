@@ -29,7 +29,7 @@
 }
 
 .handle:focus-visible {
-  box-shadow: 0 0 0 1px var(--ring);
+  box-shadow: 0 0 0 1px var(--border-focus);
 }
 
 .handle[aria-orientation='horizontal'] {

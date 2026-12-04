@@ -4,13 +4,13 @@
       <li hlmSidebarMenuItem>
         <button hlmSidebarMenuButton size="lg">
           <div
-            class="flex aspect-square size-8 items-center justify-center rounded-lg bg-sidebar-primary text-sidebar-primary-foreground"
+            class="flex aspect-square size-8 items-center justify-center rounded-lg bg-theme-background-primary text-theme-foreground-on-primary"
           >
             <ng-icon name="phosphorTerminalWindow" size="16" />
           </div>
           <div class="flex flex-col gap-0.5 leading-none">
             <span class="font-semibold">SURF Access</span>
-            <span class="text-xs text-muted-foreground">v1.0.1</span>
+            <span class="text-xs text-foreground-subtle">v1.0.1</span>
           </div>
           <ng-icon name="phosphorCaretUpDown" class="ml-auto" />
         </button>
@@ -142,7 +142,7 @@
           </hlm-avatar>
           <div class="flex flex-col gap-0.5 leading-none">
             <span class="font-semibold">{{ user.name }}</span>
-            <span class="text-xs text-muted-foreground">{{ user.organisation }}</span>
+            <span class="text-xs text-foreground-subtle">{{ user.organisation }}</span>
           </div>
           <ng-icon name="phosphorCaretUpDown" class="ml-auto" />
         </button>
@@ -152,7 +152,7 @@
               <hlm-dropdown-menu-label>
                 <div class="flex flex-col">
                   <span class="font-medium">{{ user.name }}</span>
-                  <span class="text-xs font-normal text-muted-foreground">{{ user.email }}</span>
+                  <span class="text-xs font-normal text-foreground-subtle">{{ user.email }}</span>
                 </div>
               </hlm-dropdown-menu-label>
             </hlm-dropdown-menu-group>

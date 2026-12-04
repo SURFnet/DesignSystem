@@ -50,7 +50,7 @@ export const Default: Story = {
           <h3 hlmCardTitle>Card title</h3>
           <p hlmCardDescription>A short description of what this card is about.</p>
         </div>
-        <p hlmCardContent class="text-muted-foreground">Card body content goes here.</p>
+        <p hlmCardContent class="text-foreground-subtle">Card body content goes here.</p>
         <p hlmCardFooter class="justify-end gap-2">
           <button hlmBtn variant="outline">Cancel</button>
           <button hlmBtn>Confirm</button>
@@ -71,7 +71,7 @@ export const Small: Story = {
           <h3 hlmCardTitle>Small card</h3>
           <p hlmCardDescription>Compact spacing variant.</p>
         </div>
-        <p hlmCardContent class="text-muted-foreground">Less padding all round.</p>
+        <p hlmCardContent class="text-foreground-subtle">Less padding all round.</p>
       </section>
     `,
   }),
@@ -92,7 +92,7 @@ export const WithHeaderAction: Story = {
             <button hlmBtn variant="ghost" size="sm">Edit</button>
           </div>
         </div>
-        <p hlmCardContent class="text-muted-foreground">Content area.</p>
+        <p hlmCardContent class="text-foreground-subtle">Content area.</p>
       </section>
     `,
   }),
@@ -104,7 +104,7 @@ export const ContentOnly: Story = {
     props: args,
     template: `
       <section hlmCard class='w-80' ${argsToTemplate(args)}>
-        <p hlmCardContent class="text-muted-foreground">
+        <p hlmCardContent class="text-foreground-subtle">
           Just a card with content and no header or footer.
         </p>
       </section>

@@ -127,7 +127,7 @@ export const DefaultVariant: Story = {
         <TabsTrigger value="tab-2">Second tab</TabsTrigger>
         <TabsTrigger value="tab-3">Third tab</TabsTrigger>
       </TabsList>
-      <TabsContent value="tab-1" className="text-muted-foreground">
+      <TabsContent value="tab-1" className="text-foreground-subtle">
         {tabsContract.docs.variants.default}
       </TabsContent>
     </Tabs>
@@ -144,7 +144,7 @@ export const Line: Story = {
         <TabsTrigger value="tab-2">Second tab</TabsTrigger>
         <TabsTrigger value="tab-3">Third tab</TabsTrigger>
       </TabsList>
-      <TabsContent value="tab-1" className="text-muted-foreground">
+      <TabsContent value="tab-1" className="text-foreground-subtle">
         {tabsContract.docs.variants.line}
       </TabsContent>
     </Tabs>

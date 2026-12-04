@@ -18,17 +18,17 @@
 }
 
 .badge:focus-visible {
-  border-color: var(--ring);
-  box-shadow: 0 0 0 3px color-mix(in oklch, var(--ring) 32%, transparent);
+  border-color: var(--border-focus);
+  box-shadow: 0 0 0 3px color-mix(in oklch, var(--border-focus) 32%, transparent);
 }
 
 .badge[aria-invalid='true'] {
-  border-color: var(--destructive);
-  box-shadow: 0 0 0 3px color-mix(in oklch, var(--destructive) 20%, transparent);
+  border-color: var(--border-danger);
+  box-shadow: 0 0 0 3px color-mix(in oklch, var(--border-danger) 20%, transparent);
 }
 
 :global(.dark) .badge[aria-invalid='true'] {
-  box-shadow: 0 0 0 3px color-mix(in oklch, var(--destructive) 40%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in oklch, var(--border-danger) 40%, transparent);
 }
 
 .badge:has([data-icon='inline-end']) {
@@ -46,89 +46,89 @@
 }
 
 .variantDefault {
-  background-color: var(--primary);
-  color: var(--primary-foreground);
+  background-color: var(--theme-background-primary);
+  color: var(--theme-foreground-on-primary);
 }
 
 a.variantDefault:hover {
-  background-color: color-mix(in oklch, var(--primary) 80%, transparent);
+  background-color: var(--theme-background-primary-hover);
 }
 
 .variantSecondary {
-  background-color: var(--secondary);
-  color: var(--secondary-foreground);
+  background-color: var(--theme-background-secondary);
+  color: var(--theme-foreground-on-secondary);
 }
 
 a.variantSecondary:hover {
-  background-color: color-mix(in oklch, var(--secondary) 80%, transparent);
+  background-color: var(--theme-background-secondary-hover);
 }
 
 .variantInfo {
-  background-color: var(--info-subtle);
-  color: var(--info-subtle-foreground);
+  background-color: var(--background-info-subtle);
+  color: var(--foreground-on-info-subtle);
 }
 
 .variantInfo:focus-visible {
-  box-shadow: 0 0 0 3px color-mix(in oklch, var(--info) 20%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in oklch, var(--background-info) 20%, transparent);
 }
 
 :global(.dark) .variantInfo:focus-visible {
-  box-shadow: 0 0 0 3px color-mix(in oklch, var(--info) 40%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in oklch, var(--background-info) 40%, transparent);
 }
 
 a.variantInfo:hover {
-  background-color: var(--info-subtle-hover);
+  background-color: var(--background-info-subtle-hover);
 }
 
 .variantSuccess {
-  background-color: var(--success-subtle);
-  color: var(--success-subtle-foreground);
+  background-color: var(--background-success-subtle);
+  color: var(--foreground-on-success-subtle);
 }
 
 .variantSuccess:focus-visible {
-  box-shadow: 0 0 0 3px color-mix(in oklch, var(--success) 20%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in oklch, var(--background-success) 20%, transparent);
 }
 
 :global(.dark) .variantSuccess:focus-visible {
-  box-shadow: 0 0 0 3px color-mix(in oklch, var(--success) 40%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in oklch, var(--background-success) 40%, transparent);
 }
 
 a.variantSuccess:hover {
-  background-color: var(--success-subtle-hover);
+  background-color: var(--background-success-subtle-hover);
 }
 
 .variantWarning {
-  background-color: var(--warning-subtle);
-  color: var(--warning-subtle-foreground);
+  background-color: var(--background-warning-subtle);
+  color: var(--foreground-on-warning-subtle);
 }
 
 .variantWarning:focus-visible {
-  box-shadow: 0 0 0 3px color-mix(in oklch, var(--warning) 20%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in oklch, var(--background-warning) 20%, transparent);
 }
 
 :global(.dark) .variantWarning:focus-visible {
-  box-shadow: 0 0 0 3px color-mix(in oklch, var(--warning) 40%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in oklch, var(--background-warning) 40%, transparent);
 }
 
 a.variantWarning:hover {
-  background-color: var(--warning-subtle-hover);
+  background-color: var(--background-warning-subtle-hover);
 }
 
 .variantDanger {
-  background-color: var(--danger-subtle);
-  color: var(--danger-subtle-foreground);
+  background-color: var(--background-danger-subtle);
+  color: var(--foreground-on-danger-subtle);
 }
 
 .variantDanger:focus-visible {
-  box-shadow: 0 0 0 3px color-mix(in oklch, var(--danger) 20%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in oklch, var(--background-danger) 20%, transparent);
 }
 
 :global(.dark) .variantDanger:focus-visible {
-  box-shadow: 0 0 0 3px color-mix(in oklch, var(--danger) 40%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in oklch, var(--background-danger) 40%, transparent);
 }
 
 a.variantDanger:hover {
-  background-color: var(--danger-subtle-hover);
+  background-color: var(--background-danger-subtle-hover);
 }
 
 .variantOutline {
@@ -137,8 +137,8 @@ a.variantDanger:hover {
 }
 
 a.variantOutline:hover {
-  background-color: var(--muted);
-  color: var(--muted-foreground);
+  background-color: var(--background-hover);
+  color: var(--foreground-subtle);
 }
 
 .variantGhost {
@@ -147,17 +147,17 @@ a.variantOutline:hover {
 }
 
 .variantGhost:hover {
-  background-color: var(--muted);
-  color: var(--muted-foreground);
+  background-color: var(--background-hover);
+  color: var(--foreground-subtle);
 }
 
 :global(.dark) .variantGhost:hover {
-  background-color: color-mix(in oklch, var(--muted) 50%, transparent);
+  background-color: var(--background-hover);
 }
 
 .variantLink {
   background-color: transparent;
-  color: var(--primary-strong);
+  color: var(--theme-foreground-primary);
   text-underline-offset: 4px;
 }
 

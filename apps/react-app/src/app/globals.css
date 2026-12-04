@@ -2,8 +2,8 @@
  * App-level Tailwind v4 entry.
  *
  * The compiled @surfnet/curve-react/styles.css (imported first in layout.tsx) ships
- * design tokens, minimal base styles, semantic color utilities (`text-primary`,
- * `bg-muted`, …), and hashed CSS Module rules for components — not full Tailwind.
+ * design tokens, minimal base styles, semantic color utilities (`text-theme-background-primary`,
+ * `bg-background-base`, …), and hashed CSS Module rules for components — not full Tailwind.
  * Here we pull in Tailwind WITHOUT preflight (granular imports) for app layout
  * utilities (`flex`, `gap-*`, …) and re-declare the token → `--color-*` mapping so
  * those utilities resolve to the same theme variables.
@@ -16,26 +16,77 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  --color-background: var(--background);
+  --color-background-section: var(--background-section);
+  --color-background-element: var(--background-element);
+  --color-background-hover: var(--background-hover);
+  --color-background-pressed: var(--background-pressed);
+  --color-background-selected-hover: var(--background-selected-hover);
+  --color-border-strong-hover: var(--border-strong-hover);
+  --color-border-field-hover: var(--border-field-hover);
+  --color-theme-border-primary: var(--theme-border-primary);
+  --color-border-danger: var(--border-danger);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-background-panel: var(--background-panel);
   --color-foreground: var(--foreground);
-  --color-card: var(--card);
-  --color-card-foreground: var(--card-foreground);
-  --color-popover: var(--popover);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-primary-strong: var(--primary-strong);
-  --color-secondary: var(--secondary);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-destructive: var(--destructive);
-  --color-destructive-foreground: var(--destructive-foreground);
+  --color-theme-background-primary: var(--theme-background-primary);
+  --color-theme-foreground-on-primary: var(--theme-foreground-on-primary);
+  --color-background-selected: var(--background-selected);
+  --color-foreground-on-selected: var(--foreground-on-selected);
   --color-border: var(--border);
-  --color-input: var(--input);
-  --color-ring: var(--ring);
+  --color-border-focus: var(--border-focus);
+  --color-background-field: var(--background-field);
+  --color-background-inverse: var(--background-inverse);
+  --color-theme-background-primary-subtle: var(--theme-background-primary-subtle);
+  --color-theme-background-primary-hover: var(--theme-background-primary-hover);
+  --color-theme-background-primary-pressed: var(--theme-background-primary-pressed);
+  --color-theme-background-secondary-hover: var(--theme-background-secondary-hover);
+  --color-theme-background-secondary-pressed: var(--theme-background-secondary-pressed);
+  --color-background-info: var(--background-info);
+  --color-background-info-hover: var(--background-info-hover);
+  --color-background-info-subtle: var(--background-info-subtle);
+  --color-background-info-subtle-hover: var(--background-info-subtle-hover);
+  --color-background-success: var(--background-success);
+  --color-background-success-hover: var(--background-success-hover);
+  --color-background-success-subtle: var(--background-success-subtle);
+  --color-background-success-subtle-hover: var(--background-success-subtle-hover);
+  --color-background-warning: var(--background-warning);
+  --color-background-warning-hover: var(--background-warning-hover);
+  --color-background-warning-subtle: var(--background-warning-subtle);
+  --color-background-warning-subtle-hover: var(--background-warning-subtle-hover);
+  --color-background-danger: var(--background-danger);
+  --color-background-danger-hover: var(--background-danger-hover);
+  --color-background-danger-pressed: var(--background-danger-pressed);
+  --color-background-danger-subtle: var(--background-danger-subtle);
+  --color-background-danger-subtle-hover: var(--background-danger-subtle-hover);
+  --color-border-strong: var(--border-strong);
+  --color-foreground-placeholder: var(--foreground-placeholder);
+  --color-foreground-disabled: var(--foreground-disabled);
+  --color-foreground-on-inverse: var(--foreground-on-inverse);
+  --color-foreground-info: var(--foreground-info);
+  --color-foreground-on-info: var(--foreground-on-info);
+  --color-foreground-on-info-subtle: var(--foreground-on-info-subtle);
+  --color-foreground-success: var(--foreground-success);
+  --color-foreground-on-success: var(--foreground-on-success);
+  --color-foreground-on-success-subtle: var(--foreground-on-success-subtle);
+  --color-foreground-warning: var(--foreground-warning);
+  --color-foreground-on-warning: var(--foreground-on-warning);
+  --color-foreground-on-warning-subtle: var(--foreground-on-warning-subtle);
+  --color-foreground-danger: var(--foreground-danger);
+  --color-foreground-on-danger: var(--foreground-on-danger);
+  --color-foreground-on-danger-subtle: var(--foreground-on-danger-subtle);
+  --color-ring-offset: var(--ring-offset);
+  --color-background-raised: var(--background-raised);
+  --color-theme-foreground-primary: var(--theme-foreground-primary);
+  --color-theme-background-secondary: var(--theme-background-secondary);
+  --color-theme-foreground-on-secondary: var(--theme-foreground-on-secondary);
+  --color-background-base: var(--background-base);
+  --color-foreground-subtle: var(--foreground-subtle);
+  --color-destructive: var(--foreground-danger);
+  --color-border-field: var(--border-field);
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);

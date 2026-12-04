@@ -67,7 +67,7 @@ export const InText: Story = {
   parameters: { controls: { disable: true } },
   render: () => ({
     template: `
-			<p class="max-w-xs text-sm text-muted-foreground">
+			<p class="max-w-xs text-sm text-foreground-subtle">
 				Use
 				<kbd hlmKbdGroup>
 					<kbd hlmKbd>Ctrl + B</kbd>

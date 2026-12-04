@@ -26,7 +26,7 @@ export default function LoginPage() {
   }
 
   return (
-    <main className="grid min-h-screen place-items-center bg-muted p-4">
+    <main className="grid min-h-screen place-items-center bg-background-base p-4">
       <Card className="w-full max-w-sm">
         <CardHeader>
           <CardTitle>SURF Access</CardTitle>

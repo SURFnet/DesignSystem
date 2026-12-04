@@ -102,7 +102,7 @@ export const WithIcon: Story = {
  */
 export const FormattingToolbar: Story = {
   render: (args) => (
-    <div className="flex items-center gap-1 rounded-md border border-input p-1">
+    <div className="flex items-center gap-1 rounded-md border border-border-field p-1">
       <Toggle {...args} aria-label="Toggle bold" defaultPressed>
         <TextBIcon />
       </Toggle>

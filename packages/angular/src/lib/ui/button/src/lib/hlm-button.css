@@ -31,8 +31,8 @@
 }
 
 .curve-button:focus-visible {
-  border-color: var(--ring);
-  box-shadow: 0 0 0 3px color-mix(in oklch, var(--ring) 32%, transparent);
+  border-color: var(--border-focus);
+  box-shadow: 0 0 0 3px color-mix(in oklch, var(--border-focus) 32%, transparent);
 }
 
 .curve-button:disabled,
@@ -42,13 +42,13 @@
 }
 
 .curve-button[data-matches-spartan-invalid='true'] {
-  border-color: var(--destructive);
-  box-shadow: 0 0 0 3px color-mix(in oklch, var(--destructive) 20%, transparent);
+  border-color: var(--border-danger);
+  box-shadow: 0 0 0 3px color-mix(in oklch, var(--border-danger) 20%, transparent);
 }
 
 .dark .curve-button[data-matches-spartan-invalid='true'] {
-  border-color: color-mix(in oklch, var(--destructive) 50%, transparent);
-  box-shadow: 0 0 0 3px color-mix(in oklch, var(--destructive) 40%, transparent);
+  border-color: color-mix(in oklch, var(--border-danger) 50%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in oklch, var(--border-danger) 40%, transparent);
 }
 
 .curve-button ng-icon {
@@ -74,77 +74,77 @@
 
 /* Variants */
 .curve-button--variant-default {
-  background-color: var(--primary);
-  color: var(--primary-foreground);
+  background-color: var(--theme-background-primary);
+  color: var(--theme-foreground-on-primary);
 }
 
 .curve-button--variant-default:hover {
   border-color: transparent;
-  background-color: color-mix(in oklch, var(--primary) 80%, transparent);
+  background-color: var(--theme-background-primary-hover);
 }
 
 .curve-button--variant-outline {
   border-color: var(--border);
-  background-color: var(--background);
+  background-color: var(--background-panel);
 }
 
 .curve-button--variant-outline:hover,
 .curve-button--variant-outline[aria-expanded='true'] {
-  background-color: var(--muted);
+  background-color: var(--background-hover);
   color: var(--foreground);
 }
 
 .dark .curve-button--variant-outline {
-  border-color: var(--input);
-  background-color: color-mix(in oklch, var(--input) 30%, transparent);
+  border-color: var(--border-field);
+  background-color: color-mix(in oklch, var(--border-field) 30%, transparent);
 }
 
 .dark .curve-button--variant-outline:hover {
-  background-color: color-mix(in oklch, var(--input) 50%, transparent);
+  background-color: color-mix(in oklch, var(--border-field) 50%, transparent);
 }
 
 .curve-button--variant-secondary {
-  background-color: var(--secondary);
-  color: var(--secondary-foreground);
+  background-color: var(--theme-background-secondary);
+  color: var(--theme-foreground-on-secondary);
 }
 
 .curve-button--variant-secondary:hover,
 .curve-button--variant-secondary[aria-expanded='true'] {
-  background-color: color-mix(in oklch, var(--secondary), var(--foreground) 5%);
-  color: var(--secondary-foreground);
+  background-color: color-mix(in oklch, var(--theme-background-secondary), var(--foreground) 5%);
+  color: var(--theme-foreground-on-secondary);
 }
 
 .curve-button--variant-ghost:hover,
 .curve-button--variant-ghost[aria-expanded='true'] {
-  background-color: var(--muted);
+  background-color: var(--background-hover);
   color: var(--foreground);
 }
 
 .dark .curve-button--variant-ghost:hover {
-  background-color: color-mix(in oklch, var(--muted) 50%, transparent);
+  background-color: var(--background-hover);
 }
 
 .curve-button--variant-destructive {
-  background-color: var(--destructive);
-  color: var(--destructive-foreground);
+  background-color: var(--background-danger);
+  color: var(--foreground-on-danger);
 }
 
 .curve-button--variant-destructive:hover {
   border-color: transparent;
-  background-color: color-mix(in oklch, var(--destructive) 90%, transparent);
+  background-color: var(--background-danger-hover);
 }
 
 .curve-button--variant-destructive:focus-visible {
-  border-color: color-mix(in oklch, var(--destructive) 40%, transparent);
-  box-shadow: 0 0 0 3px color-mix(in oklch, var(--destructive) 20%, transparent);
+  border-color: color-mix(in oklch, var(--border-danger) 40%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in oklch, var(--border-danger) 20%, transparent);
 }
 
 .dark .curve-button--variant-destructive:focus-visible {
-  box-shadow: 0 0 0 3px color-mix(in oklch, var(--destructive) 40%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in oklch, var(--border-danger) 40%, transparent);
 }
 
 .curve-button--variant-link {
-  color: var(--primary-strong);
+  color: var(--theme-foreground-primary);
   text-underline-offset: 4px;
 }
 

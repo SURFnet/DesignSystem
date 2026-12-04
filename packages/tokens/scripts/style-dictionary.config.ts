@@ -15,8 +15,13 @@ type Theme = { cls: string; light: TokenMap; dark: TokenMap };
 // Reads the DTCG sources from `pnpm sync:figma` (tokens.json → :root,
 // tokens.dark.json → .dark, tokens.<class>[.dark].json → .theme-<class>) and
 // emits tokens.css with per-theme/per-mode diffs against the default theme.
+// src/local/tokens[.dark].json holds tokens that are not in Figma yet; they sit
+// under the Figma tokens, so a token Figma adds with the same name wins.
 
-/** Read a DTCG file into a flat { '--prop': value } map (or null if absent). */
+/**
+ * Read a DTCG file into a flat { '--prop': value } map (or null if absent).
+ * A `{token-name}` reference becomes `var(--token-name)`, so it follows the theme.
+ */
 function readTokens(filename: string): TokenMap | null {
   let raw: string;
   try {
@@ -28,18 +33,28 @@ function readTokens(filename: string): TokenMap | null {
   for (const [key, token] of Object.entries(JSON.parse(raw))) {
     if (key.startsWith('$')) continue;
     if (token && typeof token === 'object' && '$value' in token) {
-      out[`--${key}`] = String((token as { $value: unknown }).$value);
+      const value = String((token as { $value: unknown }).$value);
+      out[`--${key}`] = value.replace(/^\{([a-z0-9-]+)\}$/, 'var(--$1)');
     }
   }
   return out;
 }
 
-const defaultLight = readTokens('tokens.json');
-if (!defaultLight) {
+const figmaLight = readTokens('tokens.json');
+if (!figmaLight) {
   console.error('No src/tokens.json found. Run `pnpm sync:figma` first.');
   process.exit(1);
 }
-const defaultDark = readTokens('tokens.dark.json') ?? {};
+const figmaDark = readTokens('tokens.dark.json') ?? {};
+
+// Local tokens only fill gaps: drop any that Figma now defines itself.
+const onlyMissing = (map: TokenMap): TokenMap =>
+  Object.fromEntries(Object.entries(map).filter(([key]) => !(key in figmaLight)));
+const localLight = onlyMissing(readTokens('local/tokens.json') ?? {});
+const localDark = onlyMissing(readTokens('local/tokens.dark.json') ?? {});
+
+const defaultLight: TokenMap = { ...localLight, ...figmaLight };
+const defaultDark: TokenMap = { ...localDark, ...figmaDark };
 
 // Per-theme override files: tokens.<class>.json (+ optional dark).
 const themes: Theme[] = [];
@@ -85,13 +100,21 @@ const themeBlocks = themes.map(({ cls, light, dark }) => {
 // (theme + mode layered over the default :root). Keyed by theme class; the default
 // theme is keyed `default`. Keys drop the leading `--`.
 const themeModes = ['light', 'dark'] as const;
+// A `var(--x)` reference is resolved to x's value in the same theme/mode.
+const resolveRefs = (map: TokenMap): TokenMap =>
+  Object.fromEntries(
+    Object.entries(map).map(([k, v]) => [
+      k,
+      v.replace(/^var\((--[a-z0-9-]+)\)$/, (m, ref: string) => map[ref] ?? m),
+    ]),
+  );
 const themeValues: Record<string, { light: TokenMap; dark: TokenMap }> = {
-  default: { light: defaultLight, dark: fullDark },
+  default: { light: resolveRefs(defaultLight), dark: resolveRefs(fullDark) },
 };
 for (const { cls, light, dark } of themes) {
   themeValues[cls] = {
-    light: { ...defaultLight, ...light },
-    dark: { ...fullDark, ...light, ...dark },
+    light: resolveRefs({ ...defaultLight, ...light }),
+    dark: resolveRefs({ ...fullDark, ...light, ...dark }),
   };
 }
 
@@ -207,7 +230,8 @@ StyleDictionary.registerFormat({
 });
 
 const sd = new StyleDictionary({
-  source: [resolve(srcDir, 'tokens.json')],
+  // Local first, so a Figma token with the same name overrides it.
+  source: [resolve(srcDir, 'local/tokens.json'), resolve(srcDir, 'tokens.json')],
   platforms: {
     surf: {
       transforms: ['name/kebab'],

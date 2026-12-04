@@ -41,7 +41,7 @@ function ColorSwatch({ name, cssVar }: TokenEntry) {
       </div>
       <div className="min-w-0">
         <div className="truncate font-mono text-sm">{name}</div>
-        <div className="truncate font-mono text-xs text-muted-foreground">{value || '—'}</div>
+        <div className="truncate font-mono text-xs text-foreground-subtle">{value || '—'}</div>
       </div>
     </div>
   );
@@ -51,9 +51,12 @@ function RadiusSwatch({ name, cssVar }: TokenEntry) {
   const value = useTokenValue(name);
   return (
     <div className="flex flex-col items-center gap-2 text-center">
-      <div className="size-16 border-2 border-primary bg-muted" style={{ borderRadius: cssVar }} />
+      <div
+        className="size-16 border-2 border-theme-background-primary bg-background-base"
+        style={{ borderRadius: cssVar }}
+      />
       <div className="font-mono text-xs">{name}</div>
-      <div className="font-mono text-xs text-muted-foreground">{value}</div>
+      <div className="font-mono text-xs text-foreground-subtle">{value}</div>
     </div>
   );
 }
@@ -63,7 +66,7 @@ function RawRow({ name }: TokenEntry) {
   return (
     <div className="flex items-center justify-between gap-6 border-b border-border py-1.5 last:border-b-0">
       <span className="font-mono text-sm">{name}</span>
-      <span className="shrink-0 font-mono text-xs text-muted-foreground">{value || '—'}</span>
+      <span className="shrink-0 font-mono text-xs text-foreground-subtle">{value || '—'}</span>
     </div>
   );
 }
@@ -74,7 +77,7 @@ function FontFamilyRow({ name, cssVar }: TokenEntry) {
     <div className="border-b border-border py-3 last:border-b-0">
       <div className="flex items-baseline justify-between gap-6">
         <span className="font-mono text-sm">{name}</span>
-        <span className="shrink-0 font-mono text-xs text-muted-foreground">{value}</span>
+        <span className="shrink-0 font-mono text-xs text-foreground-subtle">{value}</span>
       </div>
       <p className="mt-1 text-xl" style={{ fontFamily: cssVar }}>
         The quick brown fox jumps over the lazy dog
@@ -90,7 +93,7 @@ function FontWeightRow({ name, cssVar }: TokenEntry) {
       <span className="text-lg" style={{ fontWeight: cssVar }}>
         {name.replace('font-weight-', '')}
       </span>
-      <span className="shrink-0 font-mono text-xs text-muted-foreground">{value}</span>
+      <span className="shrink-0 font-mono text-xs text-foreground-subtle">{value}</span>
     </div>
   );
 }
@@ -125,7 +128,7 @@ function TypeRow({
       >
         {id} — Almost before we knew it
       </span>
-      <span className="shrink-0 font-mono text-xs text-muted-foreground">
+      <span className="shrink-0 font-mono text-xs text-foreground-subtle">
         {fontSize} / {lineHeight}
       </span>
     </div>
@@ -184,7 +187,7 @@ function GroupSection(entry: TokenGroupWithTokens) {
   return (
     <section className="mb-12">
       <h3 className="text-lg font-semibold text-foreground">{entry.group.title}</h3>
-      <p className="mb-5 max-w-prose text-sm text-muted-foreground">{entry.group.description}</p>
+      <p className="mb-5 max-w-prose text-sm text-foreground-subtle">{entry.group.description}</p>
       <GroupBody {...entry} />
     </section>
   );

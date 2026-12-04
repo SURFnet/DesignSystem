@@ -330,7 +330,7 @@ export const WithHeaderAndFooter: Story = {
       <div hlmItem ${argsToTemplate(args)} class="w-full max-w-md">
         <div hlmItemHeader>
           <div hlmItemTitle>Storage plan</div>
-          <span class="text-sm text-muted-foreground">80% used</span>
+          <span class="text-sm text-foreground-subtle">80% used</span>
         </div>
         <div hlmItemContent>
           <div hlmItemDescription>You're approaching your storage limit.</div>

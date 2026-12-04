@@ -31,11 +31,11 @@
 }
 
 .group:has([aria-invalid='true']) {
-  box-shadow: 0 0 0 3px color-mix(in oklch, var(--destructive) 20%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in oklch, var(--border-danger) 20%, transparent);
 }
 
 :global(.dark) .group:has([aria-invalid='true']) {
-  box-shadow: 0 0 0 3px color-mix(in oklch, var(--destructive) 40%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in oklch, var(--border-danger) 40%, transparent);
 }
 
 .slot {
@@ -45,9 +45,9 @@
   height: calc(var(--spacing, 0.25rem) * 9);
   align-items: center;
   justify-content: center;
-  border-top: 1px solid var(--input);
-  border-right: 1px solid var(--input);
-  border-bottom: 1px solid var(--input);
+  border-top: 1px solid var(--border-field);
+  border-right: 1px solid var(--border-field);
+  border-bottom: 1px solid var(--border-field);
   font-size: 0.875rem;
   box-shadow: var(--shadow-xs, 0 1px 2px 0 rgb(0 0 0 / 0.05));
   transition: all 150ms ease;
@@ -55,7 +55,7 @@
 }
 
 .slot:first-child {
-  border-left: 1px solid var(--input);
+  border-left: 1px solid var(--border-field);
   border-top-left-radius: var(--radius-md, calc(var(--radius, 0.625rem) * 0.8));
   border-bottom-left-radius: var(--radius-md, calc(var(--radius, 0.625rem) * 0.8));
 }
@@ -66,7 +66,7 @@
 }
 
 :global(.dark) .slot {
-  background-color: color-mix(in oklch, var(--input) 30%, transparent);
+  background-color: var(--background-field);
 }
 
 /* `with-spacing` variant (issue #262): separate rounded slots with a gap. */
@@ -82,17 +82,17 @@
 .groupWithSpacing .slot {
   border: 1px solid var(--border);
   border-radius: var(--radius-md, calc(var(--radius, 0.625rem) * 0.8));
-  background-color: var(--background);
+  background-color: var(--background-field);
   color: var(--foreground);
 }
 
 /* Background only, so the invalid/active border rules below still win. */
 :global(.dark) .groupWithSpacing .slot {
-  background-color: var(--background);
+  background-color: var(--background-field);
 }
 
 .slot[aria-invalid='true'] {
-  border-color: var(--destructive);
+  border-color: var(--border-danger);
 }
 
 .slot:hover:not([aria-invalid='true']) {
@@ -101,13 +101,13 @@
 
 .slot[data-active='true'] {
   z-index: 10;
-  border-color: var(--ring);
-  box-shadow: 0 0 0 3px color-mix(in oklch, var(--ring) 32%, transparent);
+  border-color: var(--border-focus);
+  box-shadow: 0 0 0 3px color-mix(in oklch, var(--border-focus) 32%, transparent);
 }
 
 .slot[data-active='true'][aria-invalid='true'] {
-  border-color: var(--destructive);
-  box-shadow: 0 0 0 3px color-mix(in oklch, var(--destructive) 20%, transparent);
+  border-color: var(--border-danger);
+  box-shadow: 0 0 0 3px color-mix(in oklch, var(--border-danger) 20%, transparent);
 }
 
 .caretWrap {

@@ -37,7 +37,7 @@
 }
 
 .curve-stepper-connector[data-reached='true'] {
-  background-color: var(--primary);
+  background-color: var(--theme-background-primary);
 }
 
 .curve-stepper-panels {
@@ -61,7 +61,7 @@
 }
 
 .curve-step-header:focus-visible {
-  box-shadow: 0 0 0 3px color-mix(in oklch, var(--ring) 50%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in oklch, var(--border-focus) 50%, transparent);
 }
 
 .curve-step-header[data-label-position='bottom'] {
@@ -83,7 +83,7 @@
   height: calc(var(--spacing, 0.25rem) * 8);
   border: 1px solid var(--border);
   border-radius: 9999px;
-  background-color: var(--background);
+  background-color: var(--background-panel);
   color: var(--foreground);
   font-size: 0.875rem;
   font-weight: 500;
@@ -100,20 +100,20 @@
 }
 
 .curve-step-header:hover .curve-step-indicator {
-  background-color: var(--muted);
+  background-color: var(--background-hover);
 }
 
 .curve-step-header[data-state='current'] .curve-step-indicator,
 .curve-step-header[data-state='reached'] .curve-step-indicator {
-  border-color: var(--primary);
-  background-color: var(--primary);
-  color: var(--primary-foreground);
+  border-color: var(--theme-background-primary);
+  background-color: var(--theme-background-primary);
+  color: var(--theme-foreground-on-primary);
 }
 
 .curve-step-header[data-state='error'] .curve-step-indicator {
-  border-color: var(--destructive);
-  background-color: var(--destructive);
-  color: var(--destructive-foreground);
+  border-color: var(--border-danger);
+  background-color: var(--background-danger);
+  color: var(--foreground-on-danger);
 }
 
 .curve-step-header-text {
@@ -133,7 +133,7 @@
 
 .curve-step-header[data-state='error'] .curve-step-header-label,
 .curve-step-header-error {
-  color: var(--destructive);
+  color: var(--foreground-danger);
 }
 
 .curve-step-header-hint,
@@ -144,7 +144,7 @@
 }
 
 .curve-step-header-hint {
-  color: var(--muted-foreground);
+  color: var(--foreground-subtle);
 }
 
 /* Actions: a step's button row. Previous on the start side, the rest on the end side. */
@@ -196,7 +196,7 @@
 }
 
 .curve-stepper-vertical-step > .curve-stepper-connector[data-reached='true'] {
-  background-color: var(--primary);
+  background-color: var(--theme-background-primary);
 }
 
 /* Motion — only when the user hasn't asked for reduced motion. */

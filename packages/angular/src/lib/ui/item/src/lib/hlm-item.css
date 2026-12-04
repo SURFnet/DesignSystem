@@ -16,12 +16,12 @@
 }
 
 a.curve-item:hover {
-  background-color: var(--muted);
+  background-color: var(--background-hover);
 }
 
 .curve-item:focus-visible {
-  border-color: var(--ring);
-  box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring) 32%, transparent);
+  border-color: var(--border-focus);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--border-focus) 32%, transparent);
 }
 
 .curve-item--variant-default {
@@ -34,7 +34,7 @@ a.curve-item:hover {
 
 .curve-item--variant-muted {
   border-color: transparent;
-  background-color: color-mix(in oklab, var(--muted) 50%, transparent);
+  background-color: var(--background-section);
 }
 
 .curve-item--size-default {
@@ -162,7 +162,7 @@ a.curve-item:hover {
   font-size: 0.875rem;
   line-height: 1.5;
   font-weight: 400;
-  color: var(--muted-foreground);
+  color: var(--foreground-subtle);
 }
 
 /* line-height stays 1.5: only the size shrinks. */
@@ -176,7 +176,7 @@ a.curve-item:hover {
 }
 
 .curve-item-description > a:hover {
-  color: var(--primary);
+  color: var(--theme-background-primary);
 }
 
 .curve-item-actions {

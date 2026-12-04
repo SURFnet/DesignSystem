@@ -80,7 +80,7 @@ class AppCell {
 @Component({
   selector: 'app-muted-cell',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<span class="text-muted-foreground">{{ value() }}</span>`,
+  template: `<span class="text-foreground-subtle">{{ value() }}</span>`,
 })
 class MutedCell {
   public readonly value = input.required<string>();
