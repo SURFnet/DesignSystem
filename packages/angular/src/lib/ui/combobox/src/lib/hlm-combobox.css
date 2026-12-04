@@ -59,7 +59,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: calc(var(--spacing, 0.25rem) * 1.5);
-  border: 1px solid var(--input);
+  border: 1px solid var(--border-field);
   border-radius: var(--radius-md, calc(var(--radius, 0.625rem) * 0.8));
   background-color: var(--background-field);
   background-clip: padding-box;
@@ -85,23 +85,23 @@
 }
 
 .curve-combobox-chips:focus-within {
-  border-color: var(--ring);
+  border-color: var(--border-focus);
   box-shadow:
-    0 0 0 3px color-mix(in oklab, var(--ring) 32%, transparent),
+    0 0 0 3px color-mix(in oklab, var(--border-focus) 32%, transparent),
     var(--shadow-xs, 0 1px 2px 0 rgb(0 0 0 / 0.05));
 }
 
 .curve-combobox-chips[data-matches-spartan-invalid='true'] {
-  border-color: var(--destructive);
+  border-color: var(--border-danger);
   box-shadow:
-    0 0 0 3px color-mix(in oklab, var(--destructive) 20%, transparent),
+    0 0 0 3px color-mix(in oklab, var(--border-danger) 20%, transparent),
     var(--shadow-xs, 0 1px 2px 0 rgb(0 0 0 / 0.05));
 }
 
 .dark .curve-combobox-chips[data-matches-spartan-invalid='true'] {
-  border-color: color-mix(in oklab, var(--destructive) 50%, transparent);
+  border-color: color-mix(in oklab, var(--border-danger) 50%, transparent);
   box-shadow:
-    0 0 0 3px color-mix(in oklab, var(--destructive) 40%, transparent),
+    0 0 0 3px color-mix(in oklab, var(--border-danger) 40%, transparent),
     var(--shadow-xs, 0 1px 2px 0 rgb(0 0 0 / 0.05));
 }
 
@@ -163,7 +163,7 @@
   border-radius: var(--radius-md, calc(var(--radius, 0.625rem) * 0.8));
   background-color: var(--background-raised);
   padding: 0;
-  color: var(--popover-foreground);
+  color: var(--foreground);
   box-shadow:
     0 0 0 1px color-mix(in oklab, var(--foreground) 10%, transparent),
     0 4px 6px -1px rgb(0 0 0 / 0.1),
@@ -175,15 +175,15 @@
 .dark .curve-combobox-content [data-slot='input-group'] {
   margin: calc(var(--spacing, 0.25rem) * 1) calc(var(--spacing, 0.25rem) * 1) 0;
   height: calc(var(--spacing, 0.25rem) * 8);
-  border-color: color-mix(in oklab, var(--input) 30%, transparent);
-  background-color: color-mix(in oklab, var(--input) 30%, transparent);
+  border-color: color-mix(in oklab, var(--border-field) 30%, transparent);
+  background-color: color-mix(in oklab, var(--border-field) 30%, transparent);
   box-shadow: none;
 }
 
 .curve-combobox-content [data-slot='input-group']:focus-within,
 .curve-combobox-content
   [data-slot='input-group']:has([data-slot='input-group-control']:focus-visible) {
-  border-color: var(--input);
+  border-color: var(--border-field);
   box-shadow: none;
 }
 
@@ -191,7 +191,7 @@
   [data-slot='input-group']:has([data-slot][data-matches-spartan-invalid='true']):not(
     :has([data-slot='input-group-control']:focus-visible)
   ) {
-  box-shadow: 0 0 0 3px color-mix(in oklab, var(--destructive) 20%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--border-danger) 20%, transparent);
 }
 
 .curve-combobox-list {

@@ -52,7 +52,7 @@ import {
                 @for (t of entry.tokens; track t.name) {
                   <div class="flex flex-col items-center gap-2 text-center">
                     <div
-                      class="size-16 border-2 border-background-primary bg-background-base"
+                      class="size-16 border-2 border-theme-background-primary bg-background-base"
                       [style.border-radius]="cssVar(t.name)"
                     ></div>
                     <div class="font-mono text-xs">{{ t.name }}</div>

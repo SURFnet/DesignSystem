@@ -33,7 +33,7 @@
 
 .curve-alert--variant-default {
   background-color: var(--background-raised);
-  color: var(--card-foreground);
+  color: var(--foreground);
 }
 
 .curve-alert--variant-info {

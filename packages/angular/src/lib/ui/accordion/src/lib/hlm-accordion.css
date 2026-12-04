@@ -40,13 +40,13 @@
 }
 
 .curve-accordion-trigger:focus-visible {
-  border-color: var(--ring);
-  box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring) 32%, transparent);
+  border-color: var(--border-focus);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--border-focus) 32%, transparent);
 }
 
 .curve-accordion-trigger:focus::after {
   content: '';
-  border-color: var(--ring);
+  border-color: var(--border-focus);
 }
 
 .curve-accordion-trigger[aria-disabled='true'] {

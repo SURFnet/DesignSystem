@@ -13,7 +13,7 @@
   height: 100%;
   width: 100%;
   flex: 1 1 0%;
-  background-color: var(--background-primary);
+  background-color: var(--theme-background-primary);
   transition: all 150ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 

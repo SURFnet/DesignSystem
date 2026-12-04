@@ -129,7 +129,7 @@ export const FormattingToolbar: Story = {
   render: (args) => ({
     props: args,
     template: `
-      <div class="flex items-center gap-1 rounded-md border border-input p-1">
+      <div class="flex items-center gap-1 rounded-md border border-border-field p-1">
         <button hlmToggle ${argsToTemplate(args)} aria-label="Toggle bold" state="on">
           <ng-icon name="phosphorTextB" />
         </button>

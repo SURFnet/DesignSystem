@@ -96,7 +96,7 @@
   position: relative;
   flex-shrink: 0;
   align-self: stretch;
-  background-color: var(--input);
+  background-color: var(--border-field);
 }
 
 .curve-button-group-separator[data-orientation='horizontal'] {

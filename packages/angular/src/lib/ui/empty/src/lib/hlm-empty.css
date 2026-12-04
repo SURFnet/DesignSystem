@@ -72,7 +72,7 @@
 }
 
 .curve-empty-description > a:hover {
-  color: var(--foreground-primary);
+  color: var(--theme-foreground-primary);
 }
 
 .curve-empty-content {

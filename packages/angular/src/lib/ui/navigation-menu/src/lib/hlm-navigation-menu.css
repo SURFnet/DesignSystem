@@ -62,7 +62,7 @@
 .curve-navigation-menu-trigger:focus-visible {
   outline-style: solid;
   outline-width: 1px;
-  box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring) 32%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--border-focus) 32%, transparent);
 }
 
 .curve-navigation-menu-trigger:disabled {
@@ -121,7 +121,7 @@
 .curve-navigation-menu-link:focus-visible {
   outline-style: solid;
   outline-width: 1px;
-  box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring) 32%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--border-focus) 32%, transparent);
 }
 
 .curve-navigation-menu-link[data-disabled='true'] {
@@ -140,7 +140,7 @@
   background-color: var(--background-raised);
   padding: calc(var(--spacing, 0.25rem) * 2) calc(var(--spacing, 0.25rem) * 2.5)
     calc(var(--spacing, 0.25rem) * 2) calc(var(--spacing, 0.25rem) * 2);
-  color: var(--popover-foreground);
+  color: var(--foreground);
   box-shadow:
     0 1px 3px 0 rgb(0 0 0 / 0.1),
     0 1px 2px -1px rgb(0 0 0 / 0.1);

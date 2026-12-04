@@ -10,7 +10,7 @@
   flex-shrink: 0;
   align-items: center;
   justify-content: center;
-  border: 1px solid var(--input);
+  border: 1px solid var(--border-field);
   border-radius: 4px;
   box-shadow: var(--shadow-xs, 0 1px 2px 0 rgb(0 0 0 / 0.05));
   cursor: default;
@@ -25,51 +25,51 @@
 }
 
 .curve-checkbox:focus-visible {
-  border-color: var(--ring);
+  border-color: var(--border-focus);
   box-shadow:
-    0 0 0 3px color-mix(in oklab, var(--ring) 32%, transparent),
+    0 0 0 3px color-mix(in oklab, var(--border-focus) 32%, transparent),
     var(--shadow-xs, 0 1px 2px 0 rgb(0 0 0 / 0.05));
 }
 
 .curve-checkbox:is([data-state='checked'], [data-checked]:not([data-checked='false'])),
 .dark .curve-checkbox:is([data-state='checked'], [data-checked]:not([data-checked='false'])) {
-  border-color: var(--background-primary);
-  background-color: var(--background-primary);
-  color: var(--foreground-on-primary);
+  border-color: var(--theme-background-primary);
+  background-color: var(--theme-background-primary);
+  color: var(--theme-foreground-on-primary);
 }
 
 .curve-checkbox[data-matches-spartan-invalid='true'] {
-  border-color: var(--destructive);
+  border-color: var(--border-danger);
   box-shadow:
-    0 0 0 3px color-mix(in oklab, var(--destructive) 20%, transparent),
+    0 0 0 3px color-mix(in oklab, var(--border-danger) 20%, transparent),
     var(--shadow-xs, 0 1px 2px 0 rgb(0 0 0 / 0.05));
 }
 
 .dark .curve-checkbox[data-matches-spartan-invalid='true'] {
-  border-color: color-mix(in oklab, var(--destructive) 50%, transparent);
+  border-color: color-mix(in oklab, var(--border-danger) 50%, transparent);
   box-shadow:
-    0 0 0 3px color-mix(in oklab, var(--destructive) 40%, transparent),
+    0 0 0 3px color-mix(in oklab, var(--border-danger) 40%, transparent),
     var(--shadow-xs, 0 1px 2px 0 rgb(0 0 0 / 0.05));
 }
 
 .curve-checkbox[data-matches-spartan-invalid='true'][aria-checked='true'] {
-  border-color: var(--background-primary);
+  border-color: var(--theme-background-primary);
 }
 
 /* Invalid via the control state (forceInvalid or form validation). */
 .curve-checkbox--invalid {
-  border-color: var(--destructive);
+  border-color: var(--border-danger);
 }
 
 .curve-checkbox--invalid:focus-visible {
   box-shadow:
-    0 0 0 3px color-mix(in oklab, var(--destructive) 20%, transparent),
+    0 0 0 3px color-mix(in oklab, var(--border-danger) 20%, transparent),
     var(--shadow-xs, 0 1px 2px 0 rgb(0 0 0 / 0.05));
 }
 
 .dark .curve-checkbox--invalid:focus-visible {
   box-shadow:
-    0 0 0 3px color-mix(in oklab, var(--destructive) 40%, transparent),
+    0 0 0 3px color-mix(in oklab, var(--border-danger) 40%, transparent),
     var(--shadow-xs, 0 1px 2px 0 rgb(0 0 0 / 0.05));
 }
 

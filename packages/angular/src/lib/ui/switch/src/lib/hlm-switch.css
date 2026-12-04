@@ -25,35 +25,35 @@
 }
 
 .curve-switch:is([data-state='unchecked'], [data-unchecked]:not([data-unchecked='false'])) {
-  background-color: var(--input);
+  background-color: var(--border-field);
 }
 
 .dark .curve-switch:is([data-state='unchecked'], [data-unchecked]:not([data-unchecked='false'])) {
-  background-color: color-mix(in oklab, var(--input) 80%, transparent);
+  background-color: color-mix(in oklab, var(--border-field) 80%, transparent);
 }
 
 .curve-switch:is([data-state='checked'], [data-checked]:not([data-checked='false'])) {
-  background-color: var(--background-primary);
+  background-color: var(--theme-background-primary);
 }
 
 .curve-switch:focus-visible {
-  border-color: var(--ring);
+  border-color: var(--border-focus);
   box-shadow:
-    0 0 0 3px color-mix(in oklab, var(--ring) 32%, transparent),
+    0 0 0 3px color-mix(in oklab, var(--border-focus) 32%, transparent),
     var(--shadow-xs, 0 1px 2px 0 rgb(0 0 0 / 0.05));
 }
 
 .curve-switch[data-matches-spartan-invalid='true'] {
-  border-color: var(--destructive);
+  border-color: var(--border-danger);
   box-shadow:
-    0 0 0 3px color-mix(in oklab, var(--destructive) 20%, transparent),
+    0 0 0 3px color-mix(in oklab, var(--border-danger) 20%, transparent),
     var(--shadow-xs, 0 1px 2px 0 rgb(0 0 0 / 0.05));
 }
 
 .dark .curve-switch[data-matches-spartan-invalid='true'] {
-  border-color: color-mix(in oklab, var(--destructive) 50%, transparent);
+  border-color: color-mix(in oklab, var(--border-danger) 50%, transparent);
   box-shadow:
-    0 0 0 3px color-mix(in oklab, var(--destructive) 40%, transparent),
+    0 0 0 3px color-mix(in oklab, var(--border-danger) 40%, transparent),
     var(--shadow-xs, 0 1px 2px 0 rgb(0 0 0 / 0.05));
 }
 
@@ -102,5 +102,5 @@
 }
 
 .dark .curve-switch-thumb:is([data-state='checked'], [data-checked]:not([data-checked='false'])) {
-  background-color: var(--foreground-on-primary);
+  background-color: var(--theme-foreground-on-primary);
 }

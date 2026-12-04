@@ -29,7 +29,7 @@
 }
 
 .curve-toggle--variant-outline {
-  border: 1px solid var(--input);
+  border: 1px solid var(--border-field);
   background-color: transparent;
   box-shadow: var(--shadow-xs, 0 1px 2px 0 rgb(0 0 0 / 0.05));
 }
@@ -45,18 +45,18 @@
 }
 
 .curve-toggle:focus-visible {
-  border-color: var(--ring);
-  box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring) 32%, transparent);
+  border-color: var(--border-focus);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--border-focus) 32%, transparent);
 }
 
 .curve-toggle[data-matches-spartan-invalid='true'] {
-  border-color: var(--destructive);
-  box-shadow: 0 0 0 3px color-mix(in oklab, var(--destructive) 20%, transparent);
+  border-color: var(--border-danger);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--border-danger) 20%, transparent);
 }
 
 .dark .curve-toggle[data-matches-spartan-invalid='true'] {
-  border-color: color-mix(in oklab, var(--destructive) 50%, transparent);
-  box-shadow: 0 0 0 3px color-mix(in oklab, var(--destructive) 40%, transparent);
+  border-color: color-mix(in oklab, var(--border-danger) 50%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--border-danger) 40%, transparent);
 }
 
 .curve-toggle:disabled {

@@ -11,7 +11,7 @@
   width: 100%;
   min-width: 0;
   align-items: center;
-  border: 1px solid var(--input);
+  border: 1px solid var(--border-field);
   border-radius: var(--radius-md, calc(var(--radius, 0.625rem) * 0.8));
   box-shadow: var(--shadow-xs, 0 1px 2px 0 rgb(0 0 0 / 0.05));
   outline: none;
@@ -29,22 +29,22 @@
 }
 
 .curve-input-group:has([data-slot='input-group-control']:focus-visible) {
-  border-color: var(--ring);
+  border-color: var(--border-focus);
   box-shadow:
-    0 0 0 3px color-mix(in oklab, var(--ring) 32%, transparent),
+    0 0 0 3px color-mix(in oklab, var(--border-focus) 32%, transparent),
     var(--shadow-xs, 0 1px 2px 0 rgb(0 0 0 / 0.05));
 }
 
 .curve-input-group:has([data-slot][data-matches-spartan-invalid='true']) {
-  border-color: var(--destructive);
+  border-color: var(--border-danger);
   box-shadow:
-    0 0 0 3px color-mix(in oklab, var(--destructive) 20%, transparent),
+    0 0 0 3px color-mix(in oklab, var(--border-danger) 20%, transparent),
     var(--shadow-xs, 0 1px 2px 0 rgb(0 0 0 / 0.05));
 }
 
 .dark .curve-input-group:has([data-slot][data-matches-spartan-invalid='true']) {
   box-shadow:
-    0 0 0 3px color-mix(in oklab, var(--destructive) 40%, transparent),
+    0 0 0 3px color-mix(in oklab, var(--border-danger) 40%, transparent),
     var(--shadow-xs, 0 1px 2px 0 rgb(0 0 0 / 0.05));
 }
 

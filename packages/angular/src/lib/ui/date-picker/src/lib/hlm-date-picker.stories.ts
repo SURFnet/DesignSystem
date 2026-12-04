@@ -86,7 +86,7 @@ export const WithValue: Story = {
 };
 
 /**
- * A text-input trigger instead of a button — type a date directly or use the
+ * A text-border-field trigger instead of a button — type a date directly or use the
  * calendar/clear buttons. Built from `hlm-date-picker-input`.
  */
 export const TextInputTrigger: Story = {

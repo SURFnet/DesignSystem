@@ -167,7 +167,7 @@
 
 .curve-page-header-tab:focus-visible {
   border-radius: var(--radius-sm, calc(var(--radius, 0.625rem) * 0.6));
-  outline: 2px solid var(--ring);
+  outline: 2px solid var(--border-focus);
   outline-offset: -2px;
 }
 

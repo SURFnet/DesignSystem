@@ -80,7 +80,7 @@
   line-height: 1.25rem;
   font-weight: 500;
   white-space: nowrap;
-  color: var(--popover-foreground);
+  color: var(--foreground);
   transition-property:
     color, background-color, border-color, outline-color, text-decoration-color, fill, stroke;
   transition-duration: 150ms;
@@ -98,7 +98,7 @@
 .curve-calendar-nav--outline {
   width: calc(var(--spacing, 0.25rem) * 7);
   height: calc(var(--spacing, 0.25rem) * 7);
-  border: 1px solid var(--input);
+  border: 1px solid var(--border-field);
   color: inherit;
   opacity: 0.5;
 }
@@ -114,13 +114,13 @@
   outline-offset: 2px;
   box-shadow:
     0 0 0 2px #fff,
-    0 0 0 4px var(--ring);
+    0 0 0 4px var(--border-focus);
 }
 
 .curve-calendar-nav--outline:focus-visible {
   box-shadow:
     0 0 0 2px var(--background-panel),
-    0 0 0 4px var(--ring);
+    0 0 0 4px var(--border-focus);
 }
 
 .curve-calendar-nav:disabled {
@@ -271,22 +271,22 @@
 }
 
 .curve-button.curve-calendar-day[data-selected] {
-  background-color: var(--background-primary);
-  color: var(--foreground-on-primary);
+  background-color: var(--theme-background-primary);
+  color: var(--theme-foreground-on-primary);
 }
 
 .curve-button.curve-calendar-day--single[data-selected]:hover,
 .curve-button.curve-calendar-day--multi[data-selected]:hover {
-  background-color: var(--background-primary);
+  background-color: var(--theme-background-primary);
 }
 
 .curve-button.curve-calendar-day--multi[data-selected]:hover {
-  color: var(--foreground-on-primary);
+  color: var(--theme-foreground-on-primary);
 }
 
 .curve-button.curve-calendar-day[data-selected]:focus {
-  background-color: var(--background-primary);
-  color: var(--foreground-on-primary);
+  background-color: var(--theme-background-primary);
+  color: var(--theme-foreground-on-primary);
 }
 
 .curve-button.curve-calendar-day[data-today] {
@@ -308,5 +308,5 @@
   height: calc(var(--spacing, 0.25rem) * 1);
   translate: -50% 0;
   border-radius: calc(infinity * 1px);
-  background-color: var(--destructive);
+  background-color: var(--background-danger);
 }

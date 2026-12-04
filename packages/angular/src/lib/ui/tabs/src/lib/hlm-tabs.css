@@ -84,9 +84,9 @@
 }
 
 .curve-tabs-trigger:focus-visible {
-  border-color: var(--ring);
-  outline: 1px solid var(--ring);
-  box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring) 32%, transparent);
+  border-color: var(--border-focus);
+  outline: 1px solid var(--border-focus);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--border-focus) 32%, transparent);
 }
 
 .curve-tabs-trigger:disabled {
@@ -101,8 +101,8 @@
 }
 
 .dark .curve-tabs-trigger:is([data-state='active'], [data-active]:not([data-active='false'])) {
-  border-color: var(--input);
-  background-color: color-mix(in oklab, var(--input) 30%, transparent);
+  border-color: var(--border-field);
+  background-color: color-mix(in oklab, var(--border-field) 30%, transparent);
   color: var(--foreground);
 }
 
@@ -119,7 +119,7 @@
     [data-active]:not([data-active='false'])
   ):focus-visible {
   box-shadow:
-    0 0 0 3px color-mix(in oklab, var(--ring) 32%, transparent),
+    0 0 0 3px color-mix(in oklab, var(--border-focus) 32%, transparent),
     0 1px 3px 0 rgb(0 0 0 / 0.1),
     0 1px 2px -1px rgb(0 0 0 / 0.1);
 }

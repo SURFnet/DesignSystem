@@ -68,9 +68,9 @@
   align-items: center;
   justify-content: center;
   border-radius: calc(infinity * 1px);
-  background-color: var(--background-primary);
+  background-color: var(--theme-background-primary);
   background-blend-mode: color;
-  color: var(--foreground-on-primary);
+  color: var(--theme-foreground-on-primary);
   box-shadow: 0 0 0 2px var(--background-panel);
   user-select: none;
 }

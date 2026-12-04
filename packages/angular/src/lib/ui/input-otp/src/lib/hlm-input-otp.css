@@ -16,12 +16,12 @@
 }
 
 .curve-input-otp-group[data-matches-spartan-invalid='true'] {
-  border-color: var(--destructive);
-  box-shadow: 0 0 0 3px color-mix(in oklab, var(--destructive) 20%, transparent);
+  border-color: var(--border-danger);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--border-danger) 20%, transparent);
 }
 
 .dark .curve-input-otp-group[data-matches-spartan-invalid='true'] {
-  box-shadow: 0 0 0 3px color-mix(in oklab, var(--destructive) 40%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--border-danger) 40%, transparent);
 }
 
 /* Slots share borders: each draws top, bottom and end; the first also start. */
@@ -32,7 +32,7 @@
   height: calc(var(--spacing, 0.25rem) * 9);
   align-items: center;
   justify-content: center;
-  border-color: var(--input);
+  border-color: var(--border-field);
   border-block-width: 1px;
   border-inline-end-width: 1px;
   font-size: 0.875rem;
@@ -85,7 +85,7 @@
 }
 
 .curve-input-otp-slot[data-matches-spartan-invalid='true'] {
-  border-color: var(--destructive);
+  border-color: var(--border-danger);
 }
 
 /* Hover; the active state below overrides it. */
@@ -96,18 +96,18 @@
 /* The slot the next character goes into. */
 .curve-input-otp-slot:has(brn-input-otp-slot[data-active='true']) {
   z-index: 10;
-  border-color: var(--ring);
+  border-color: var(--border-focus);
   box-shadow:
-    0 0 0 3px color-mix(in oklab, var(--ring) 32%, transparent),
+    0 0 0 3px color-mix(in oklab, var(--border-focus) 32%, transparent),
     var(--shadow-xs, 0 1px 2px 0 rgb(0 0 0 / 0.05));
 }
 
 .curve-input-otp-slot:has(
     brn-input-otp-slot[data-active='true']
   )[data-matches-spartan-invalid='true'] {
-  border-color: var(--destructive);
+  border-color: var(--border-danger);
   box-shadow:
-    0 0 0 3px color-mix(in oklab, var(--destructive) 20%, transparent),
+    0 0 0 3px color-mix(in oklab, var(--border-danger) 20%, transparent),
     var(--shadow-xs, 0 1px 2px 0 rgb(0 0 0 / 0.05));
 }
 
@@ -116,7 +116,7 @@
     brn-input-otp-slot[data-active='true']
   )[data-matches-spartan-invalid='true'] {
   box-shadow:
-    0 0 0 3px color-mix(in oklab, var(--destructive) 40%, transparent),
+    0 0 0 3px color-mix(in oklab, var(--border-danger) 40%, transparent),
     var(--shadow-xs, 0 1px 2px 0 rgb(0 0 0 / 0.05));
 }
 

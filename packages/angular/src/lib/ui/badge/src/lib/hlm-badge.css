@@ -23,17 +23,17 @@
 }
 
 .curve-badge:focus-visible {
-  border-color: var(--ring);
-  box-shadow: 0 0 0 3px color-mix(in oklch, var(--ring) 32%, transparent);
+  border-color: var(--border-focus);
+  box-shadow: 0 0 0 3px color-mix(in oklch, var(--border-focus) 32%, transparent);
 }
 
 .curve-badge[aria-invalid='true'] {
-  border-color: var(--destructive);
-  box-shadow: 0 0 0 3px color-mix(in oklch, var(--destructive) 20%, transparent);
+  border-color: var(--border-danger);
+  box-shadow: 0 0 0 3px color-mix(in oklch, var(--border-danger) 20%, transparent);
 }
 
 .dark .curve-badge[aria-invalid='true'] {
-  box-shadow: 0 0 0 3px color-mix(in oklch, var(--destructive) 40%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in oklch, var(--border-danger) 40%, transparent);
 }
 
 .curve-badge:has([data-icon='inline-end']) {
@@ -50,21 +50,21 @@
 }
 
 .curve-badge--variant-default {
-  background-color: var(--background-primary);
-  color: var(--foreground-on-primary);
+  background-color: var(--theme-background-primary);
+  color: var(--theme-foreground-on-primary);
 }
 
 a.curve-badge--variant-default:hover {
-  background-color: var(--background-primary-hover);
+  background-color: var(--theme-background-primary-hover);
 }
 
 .curve-badge--variant-secondary {
-  background-color: var(--background-secondary);
-  color: var(--foreground-on-secondary);
+  background-color: var(--theme-background-secondary);
+  color: var(--theme-foreground-on-secondary);
 }
 
 a.curve-badge--variant-secondary:hover {
-  background-color: var(--background-secondary-hover);
+  background-color: var(--theme-background-secondary-hover);
 }
 
 .curve-badge--variant-info {
@@ -155,7 +155,7 @@ a.curve-badge--variant-outline:hover {
 }
 
 .curve-badge--variant-link {
-  color: var(--foreground-primary);
+  color: var(--theme-foreground-primary);
   text-underline-offset: 4px;
 }
 

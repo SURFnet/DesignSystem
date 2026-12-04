@@ -6,7 +6,7 @@
  */
 .curve-sidebar {
   display: none;
-  color: var(--sidebar-foreground);
+  color: var(--foreground);
 }
 
 @media (min-width: 48rem) {
@@ -22,7 +22,7 @@
   width: var(--sidebar-width);
   flex-direction: column;
   background-color: var(--background-panel);
-  color: var(--sidebar-foreground);
+  color: var(--foreground);
 }
 
 /* Mobile: inside the sheet. Width/height stay the sheet's (per side), as before. */
@@ -34,7 +34,7 @@
 .curve-sheet-content.curve-sidebar-mobile {
   background-color: var(--background-panel);
   padding: 0;
-  color: var(--sidebar-foreground);
+  color: var(--foreground);
 }
 
 .curve-sidebar-mobile > button {
@@ -139,7 +139,7 @@
 .curve-sidebar[data-variant='floating'] .curve-sidebar-inner {
   border-radius: var(--radius-lg, var(--radius, 0.625rem));
   box-shadow:
-    0 0 0 1px var(--sidebar-border),
+    0 0 0 1px var(--border),
     0 1px 3px 0 rgb(0 0 0 / 0.1),
     0 1px 2px -1px rgb(0 0 0 / 0.1);
 }
@@ -205,7 +205,7 @@
 }
 
 .curve-sidebar-rail:hover::after {
-  background-color: var(--sidebar-border);
+  background-color: var(--border);
 }
 
 .curve-sidebar[data-side='left'] .curve-sidebar-rail {
@@ -283,7 +283,7 @@
 .curve-separator.curve-sidebar-separator {
   margin-inline: calc(var(--spacing, 0.25rem) * 2);
   width: auto;
-  background-color: var(--sidebar-border);
+  background-color: var(--border);
 }
 
 .curve-input.curve-sidebar-input {
@@ -294,19 +294,19 @@
 }
 
 .dark .curve-input.curve-sidebar-input {
-  background-color: color-mix(in oklab, var(--input) 30%, transparent);
+  background-color: color-mix(in oklab, var(--border-field) 30%, transparent);
 }
 
 .curve-input.curve-sidebar-input:focus-visible {
-  box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring) 32%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--border-focus) 32%, transparent);
 }
 
 .curve-input.curve-sidebar-input[data-matches-spartan-invalid='true'] {
-  box-shadow: 0 0 0 3px color-mix(in oklab, var(--destructive) 20%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--border-danger) 20%, transparent);
 }
 
 .dark .curve-input.curve-sidebar-input[data-matches-spartan-invalid='true'] {
-  box-shadow: 0 0 0 3px color-mix(in oklab, var(--destructive) 40%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--border-danger) 40%, transparent);
 }
 
 /* Groups */
@@ -329,7 +329,7 @@
   font-size: 0.75rem;
   line-height: 1rem;
   font-weight: 500;
-  color: color-mix(in oklab, var(--sidebar-foreground) 70%, transparent);
+  color: color-mix(in oklab, var(--foreground) 70%, transparent);
   transition-property: margin, opacity;
   transition-duration: 200ms;
   transition-timing-function: linear;
@@ -347,7 +347,7 @@
 }
 
 .curve-sidebar-group-label:focus-visible {
-  box-shadow: 0 0 0 2px var(--sidebar-ring);
+  box-shadow: 0 0 0 2px var(--border-focus);
 }
 
 .curve-sidebar-group-label > ng-icon {
@@ -376,7 +376,7 @@
   justify-content: center;
   border-radius: var(--radius-md, calc(var(--radius, 0.625rem) * 0.8));
   padding: 0;
-  color: var(--sidebar-foreground);
+  color: var(--foreground);
   transition-property: transform, translate, scale, rotate;
   transition-duration: 150ms;
   transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
@@ -394,12 +394,12 @@
 }
 
 .curve-sidebar-action:hover {
-  background-color: var(--sidebar-accent);
-  color: var(--sidebar-accent-foreground);
+  background-color: var(--background-selected);
+  color: var(--foreground-on-selected);
 }
 
 .curve-sidebar-action:focus-visible {
-  box-shadow: 0 0 0 2px var(--sidebar-ring);
+  box-shadow: 0 0 0 2px var(--border-focus);
 }
 
 .curve-sidebar-action > ng-icon {
@@ -447,7 +447,7 @@
 }
 
 [data-sidebar='menu-button']:hover ~ .curve-sidebar-menu-action {
-  color: var(--sidebar-accent-foreground);
+  color: var(--foreground-on-selected);
 }
 
 /* showOnHover: hidden on desktop until the item is hovered/focused. */
@@ -526,18 +526,18 @@
 
 .curve-sidebar-menu-button--variant-outline {
   background-color: var(--background-panel);
-  box-shadow: 0 0 0 1px var(--sidebar-border);
+  box-shadow: 0 0 0 1px var(--border);
 }
 
 .curve-sidebar-menu-button:hover,
 .curve-sidebar-menu-button:active,
 .curve-sidebar-menu-button:is([data-state='open'], [data-open]:not([data-open='false'])):hover {
-  background-color: var(--sidebar-accent);
-  color: var(--sidebar-accent-foreground);
+  background-color: var(--background-selected);
+  color: var(--foreground-on-selected);
 }
 
 .curve-sidebar-menu-button--variant-outline:hover {
-  box-shadow: 0 0 0 1px var(--sidebar-accent);
+  box-shadow: 0 0 0 1px var(--background-selected);
 }
 
 .curve-sidebar-menu-button:is([data-state='active'], [data-active]:not([data-active='false'])) {
@@ -547,13 +547,13 @@
 }
 
 .curve-sidebar-menu-button:focus-visible {
-  box-shadow: 0 0 0 2px var(--sidebar-ring);
+  box-shadow: 0 0 0 2px var(--border-focus);
 }
 
 .curve-sidebar-menu-button--variant-outline:focus-visible {
   box-shadow:
-    0 0 0 2px var(--sidebar-ring),
-    0 0 0 1px var(--sidebar-border);
+    0 0 0 2px var(--border-focus),
+    0 0 0 1px var(--border);
 }
 
 .curve-sidebar-menu-button:disabled,
@@ -606,14 +606,14 @@
   line-height: 1rem;
   font-weight: 500;
   font-variant-numeric: tabular-nums;
-  color: var(--sidebar-foreground);
+  color: var(--foreground);
   user-select: none;
 }
 
 [data-sidebar='menu-button']:hover ~ .curve-sidebar-menu-badge,
 [data-sidebar='menu-button']:is([data-state='active'], [data-active]:not([data-active='false']))
   ~ .curve-sidebar-menu-badge {
-  color: var(--sidebar-accent-foreground);
+  color: var(--foreground-on-selected);
 }
 
 [data-sidebar='menu-button'][data-size='default'] ~ .curve-sidebar-menu-badge {
@@ -661,7 +661,7 @@
   flex-direction: column;
   gap: calc(var(--spacing, 0.25rem) * 1);
   border-inline-start-width: 1px;
-  border-color: var(--sidebar-border);
+  border-color: var(--border);
   padding: calc(var(--spacing, 0.25rem) * 0.5) calc(var(--spacing, 0.25rem) * 2.5);
   translate: 1px 0;
 }
@@ -683,7 +683,7 @@
   overflow: hidden;
   border-radius: var(--radius-md, calc(var(--radius, 0.625rem) * 0.8));
   padding-inline: calc(var(--spacing, 0.25rem) * 2);
-  color: var(--sidebar-foreground);
+  color: var(--foreground);
   translate: -1px 0;
 }
 
@@ -699,7 +699,7 @@
 }
 
 .curve-sidebar-menu-sub-button > svg {
-  color: var(--sidebar-accent-foreground);
+  color: var(--foreground-on-selected);
 }
 
 .curve-sidebar-menu-sub-button > ng-icon {
@@ -715,8 +715,8 @@
 
 .curve-sidebar-menu-sub-button:hover,
 .curve-sidebar-menu-sub-button:active {
-  background-color: var(--sidebar-accent);
-  color: var(--sidebar-accent-foreground);
+  background-color: var(--background-selected);
+  color: var(--foreground-on-selected);
 }
 
 .curve-sidebar-menu-sub-button:is([data-state='active'], [data-active]:not([data-active='false'])) {
@@ -725,7 +725,7 @@
 }
 
 .curve-sidebar-menu-sub-button:focus-visible {
-  box-shadow: 0 0 0 2px var(--sidebar-ring);
+  box-shadow: 0 0 0 2px var(--border-focus);
 }
 
 .curve-sidebar-menu-sub-button[data-size='md'] {

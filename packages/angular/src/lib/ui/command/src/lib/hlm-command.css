@@ -8,7 +8,7 @@
   border-radius: var(--radius-xl, calc(var(--radius, 0.625rem) * 1.4));
   background-color: var(--background-raised);
   padding: calc(var(--spacing, 0.25rem) * 1);
-  color: var(--popover-foreground);
+  color: var(--foreground);
 }
 
 .curve-dialog-content.curve-command-dialog-content {
@@ -23,9 +23,9 @@
 /* Search field: compact and flat (the input isn't an input-group control, so no focus ring). */
 .curve-input-group.curve-command-input-group {
   height: calc(var(--spacing, 0.25rem) * 8);
-  border-color: color-mix(in oklab, var(--input) 30%, transparent);
+  border-color: color-mix(in oklab, var(--border-field) 30%, transparent);
   border-radius: var(--radius-lg, var(--radius, 0.625rem));
-  background-color: color-mix(in oklab, var(--input) 30%, transparent);
+  background-color: color-mix(in oklab, var(--border-field) 30%, transparent);
   box-shadow: none;
 }
 

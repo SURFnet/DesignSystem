@@ -11,7 +11,7 @@
   border-radius: var(--radius-md, calc(var(--radius, 0.625rem) * 0.8));
   background-color: var(--background-raised);
   padding: calc(var(--spacing, 0.25rem) * 1);
-  color: var(--popover-foreground);
+  color: var(--foreground);
 }
 
 .curve-dropdown-menu {
@@ -76,12 +76,12 @@
 }
 
 .curve-dropdown-menu-item[data-variant='destructive'] {
-  color: var(--destructive);
+  color: var(--foreground-danger);
 }
 
 .curve-dropdown-menu-item[data-variant='destructive']:focus {
   background-color: var(--background-danger-subtle);
-  color: var(--destructive);
+  color: var(--foreground-danger);
 }
 
 .dark .curve-dropdown-menu-item[data-variant='destructive']:focus {
@@ -89,7 +89,7 @@
 }
 
 .curve-dropdown-menu-item[data-variant='destructive'] > ng-icon {
-  color: var(--destructive) !important;
+  color: var(--foreground-danger) !important;
 }
 
 .curve-dropdown-menu-item[data-disabled] {
