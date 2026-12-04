@@ -336,8 +336,8 @@
 }
 
 .groupAction:hover {
-  background-color: var(--background-selected);
-  color: var(--foreground-on-selected);
+  background-color: var(--background-hover);
+  color: var(--foreground);
 }
 
 .groupAction:focus-visible {
@@ -400,8 +400,8 @@
 
 .menuButton:hover,
 .menuButton[data-open]:hover {
-  background-color: var(--background-selected);
-  color: var(--foreground-on-selected);
+  background-color: var(--background-hover);
+  color: var(--foreground);
 }
 
 .menuButton:focus-visible {
@@ -409,8 +409,8 @@
 }
 
 .menuButton:active {
-  background-color: var(--background-selected);
-  color: var(--foreground-on-selected);
+  background-color: var(--background-pressed);
+  color: var(--foreground);
 }
 
 .menuButton:disabled,
@@ -444,9 +444,9 @@
 }
 
 .menuButtonVariantOutline:hover {
-  background-color: var(--background-selected);
-  color: var(--foreground-on-selected);
-  box-shadow: 0 0 0 1px var(--background-selected);
+  background-color: var(--background-hover);
+  color: var(--foreground);
+  box-shadow: 0 0 0 1px var(--border);
 }
 
 .menuButtonSizeDefault {
@@ -485,8 +485,8 @@
 }
 
 .menuAction:hover {
-  background-color: var(--background-selected);
-  color: var(--foreground-on-selected);
+  background-color: var(--background-hover);
+  color: var(--foreground);
 }
 
 .menuAction:focus-visible {
@@ -592,10 +592,14 @@
   outline: none;
 }
 
-.menuSubButton:hover,
+.menuSubButton:hover {
+  background-color: var(--background-hover);
+  color: var(--foreground);
+}
+
 .menuSubButton:active {
-  background-color: var(--background-selected);
-  color: var(--foreground-on-selected);
+  background-color: var(--background-pressed);
+  color: var(--foreground);
 }
 
 .menuSubButton:focus-visible {
@@ -636,5 +640,5 @@
   width: 1rem;
   height: 1rem;
   flex-shrink: 0;
-  color: var(--foreground-on-selected);
+  color: var(--foreground);
 }

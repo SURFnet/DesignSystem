@@ -394,8 +394,8 @@
 }
 
 .curve-sidebar-action:hover {
-  background-color: var(--background-selected);
-  color: var(--foreground-on-selected);
+  background-color: var(--background-hover);
+  color: var(--foreground);
 }
 
 .curve-sidebar-action:focus-visible {
@@ -447,7 +447,7 @@
 }
 
 [data-sidebar='menu-button']:hover ~ .curve-sidebar-menu-action {
-  color: var(--foreground-on-selected);
+  color: var(--foreground);
 }
 
 /* showOnHover: hidden on desktop until the item is hovered/focused. */
@@ -530,14 +530,18 @@
 }
 
 .curve-sidebar-menu-button:hover,
-.curve-sidebar-menu-button:active,
 .curve-sidebar-menu-button:is([data-state='open'], [data-open]:not([data-open='false'])):hover {
-  background-color: var(--background-selected);
-  color: var(--foreground-on-selected);
+  background-color: var(--background-hover);
+  color: var(--foreground);
+}
+
+.curve-sidebar-menu-button:active {
+  background-color: var(--background-pressed);
+  color: var(--foreground);
 }
 
 .curve-sidebar-menu-button--variant-outline:hover {
-  box-shadow: 0 0 0 1px var(--background-selected);
+  box-shadow: 0 0 0 1px var(--border);
 }
 
 .curve-sidebar-menu-button:is([data-state='active'], [data-active]:not([data-active='false'])) {
@@ -613,7 +617,7 @@
 [data-sidebar='menu-button']:hover ~ .curve-sidebar-menu-badge,
 [data-sidebar='menu-button']:is([data-state='active'], [data-active]:not([data-active='false']))
   ~ .curve-sidebar-menu-badge {
-  color: var(--foreground-on-selected);
+  color: var(--foreground);
 }
 
 [data-sidebar='menu-button'][data-size='default'] ~ .curve-sidebar-menu-badge {
@@ -699,7 +703,7 @@
 }
 
 .curve-sidebar-menu-sub-button > svg {
-  color: var(--foreground-on-selected);
+  color: var(--foreground);
 }
 
 .curve-sidebar-menu-sub-button > ng-icon {
@@ -713,10 +717,14 @@
   white-space: nowrap;
 }
 
-.curve-sidebar-menu-sub-button:hover,
+.curve-sidebar-menu-sub-button:hover {
+  background-color: var(--background-hover);
+  color: var(--foreground);
+}
+
 .curve-sidebar-menu-sub-button:active {
-  background-color: var(--background-selected);
-  color: var(--foreground-on-selected);
+  background-color: var(--background-pressed);
+  color: var(--foreground);
 }
 
 .curve-sidebar-menu-sub-button:is([data-state='active'], [data-active]:not([data-active='false'])) {
