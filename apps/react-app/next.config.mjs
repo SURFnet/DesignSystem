@@ -13,9 +13,12 @@ const workspaceRoot = join(__dirname, '..', '..');
 const isStaticExport = process.env.NEXT_PUBLIC_STATIC_EXPORT === '1';
 
 // Public path on GitHub Pages: https://surfnet.github.io/DesignSystem/react-app/
-// Must stay in sync with the folder the deploy workflow copies `out/` into
-// (site/react-app) in .github/workflows/deploy-storybook.yml.
-const basePath = '/DesignSystem/react-app';
+// PAGES_BASE_PATH is the site root: `/DesignSystem` for main, or
+// `/DesignSystem/pr-preview/pr-<n>` for a PR preview (set by the
+// build-pages-site action). `/react-app` must match the folder that action
+// copies `out/` into.
+const pagesBasePath = process.env.PAGES_BASE_PATH || '/DesignSystem';
+const basePath = `${pagesBasePath}/react-app`;
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
