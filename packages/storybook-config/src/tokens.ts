@@ -1,4 +1,4 @@
-import { themes, tokenNames } from '@surfnet/curve-tokens';
+import { themes, tokenDescriptions, tokenNames } from '@surfnet/curve-tokens';
 
 // Shared, framework-agnostic data for the "Foundations / Design Tokens" stories.
 // React and Angular both render from these helpers so the two Storybooks stay in
@@ -26,6 +26,8 @@ export interface TokenEntry {
   name: string;
   /** The `var(--name)` reference, ready to drop into a style. */
   cssVar: string;
+  /** What the token is for, synced from Figma. Empty when Figma has none. */
+  description: string;
 }
 
 export interface TokenGroupWithTokens {
@@ -153,12 +155,20 @@ export function getTokenGroups(): TokenGroupWithTokens[] {
 
   for (const name of tokenNames) {
     const group = TOKEN_GROUPS.find((g) => g.match(name));
-    if (group) buckets.get(group.id)!.push({ name, cssVar: `var(--${name})` });
+    if (group)
+      buckets
+        .get(group.id)!
+        .push({ name, cssVar: `var(--${name})`, description: getTokenDescription(name) });
   }
 
   return TOKEN_GROUPS.map((group) => ({ group, tokens: buckets.get(group.id)! })).filter(
     ({ tokens }) => tokens.length > 0,
   );
+}
+
+/** What a token is for, synced from Figma (or `src/local`). Empty when there is none. */
+export function getTokenDescription(name: string): string {
+  return tokenDescriptions[name as keyof typeof tokenDescriptions] ?? '';
 }
 
 export interface TypeScaleEntry {

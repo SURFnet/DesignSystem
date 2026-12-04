@@ -351,22 +351,6 @@
     "$type": "color",
     "$value": "rgba(115, 115, 115, 1)"
   },
-  "custom-blue-500-dark-blue-600": {
-    "$type": "color",
-    "$value": "rgba(37, 99, 235, 1)"
-  },
-  "custom-border-dark-input-dark": {
-    "$type": "color",
-    "$value": "rgba(115, 115, 115, 1)"
-  },
-  "custom-ring-dark-input-dark": {
-    "$type": "color",
-    "$value": "rgba(115, 115, 115, 1)"
-  },
-  "custom-ring-dark-input-dark-2": {
-    "$type": "color",
-    "$value": "rgba(115, 115, 115, 1)"
-  },
   "custom-kbd-inverted": {
     "$type": "color",
     "$value": "rgba(10, 10, 10, 0.1)"

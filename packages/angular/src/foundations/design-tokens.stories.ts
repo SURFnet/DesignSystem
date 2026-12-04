@@ -1,6 +1,7 @@
 import { Component, Input, type OnInit } from '@angular/core';
 import { type Meta, moduleMetadata, type StoryObj } from '@storybook/angular';
 import {
+  getTokenDescription,
   getTokenGroups,
   getTokenValue,
   getTypographyScale,
@@ -42,6 +43,9 @@ import {
                       <div class="truncate font-mono text-xs text-foreground-subtle">
                         {{ val(t.name) || '—' }}
                       </div>
+                      @if (t.description; as text) {
+                        <p class="mt-1 text-xs text-foreground-subtle">{{ text }}</p>
+                      }
                     </div>
                   </div>
                 }
@@ -50,13 +54,16 @@ import {
             @case ('radius') {
               <div class="flex flex-wrap gap-6">
                 @for (t of entry.tokens; track t.name) {
-                  <div class="flex flex-col items-center gap-2 text-center">
+                  <div class="flex max-w-xs flex-col items-center gap-2 text-center">
                     <div
                       class="size-16 border-2 border-theme-background-primary bg-background-base"
                       [style.border-radius]="cssVar(t.name)"
                     ></div>
                     <div class="font-mono text-xs">{{ t.name }}</div>
                     <div class="font-mono text-xs text-foreground-subtle">{{ val(t.name) }}</div>
+                    @if (t.description; as text) {
+                      <p class="mt-1 text-xs text-foreground-subtle">{{ text }}</p>
+                    }
                   </div>
                 }
               </div>
@@ -73,49 +80,61 @@ import {
                   <p class="mt-1 text-xl" [style.font-family]="cssVar(t.name)">
                     The quick brown fox jumps over the lazy dog
                   </p>
+                  @if (t.description; as text) {
+                    <p class="mt-1 text-xs text-foreground-subtle">{{ text }}</p>
+                  }
                 </div>
               }
             }
             @case ('font-weight') {
               @for (t of entry.tokens; track t.name) {
-                <div
-                  class="flex items-baseline justify-between gap-6 border-b border-border py-2 last:border-b-0"
-                >
-                  <span class="text-lg" [style.font-weight]="val(t.name)">{{
-                    weightLabel(t.name)
-                  }}</span>
-                  <span class="shrink-0 font-mono text-xs text-foreground-subtle">{{
-                    val(t.name)
-                  }}</span>
+                <div class="border-b border-border py-2 last:border-b-0">
+                  <div class="flex items-baseline justify-between gap-6">
+                    <span class="text-lg" [style.font-weight]="val(t.name)">{{
+                      weightLabel(t.name)
+                    }}</span>
+                    <span class="shrink-0 font-mono text-xs text-foreground-subtle">{{
+                      val(t.name)
+                    }}</span>
+                  </div>
+                  @if (t.description; as text) {
+                    <p class="mt-1 text-xs text-foreground-subtle">{{ text }}</p>
+                  }
                 </div>
               }
             }
             @case ('font-size') {
               @for (s of typeScale; track s.id) {
-                <div
-                  class="flex items-baseline justify-between gap-6 border-b border-border py-3 last:border-b-0"
-                >
-                  <span
-                    class="truncate"
-                    [style.font-size]="cssVar(s.fontSizeName)"
-                    [style.line-height]="cssVar(s.lineHeightName)"
-                    >{{ s.id }} — Almost before we knew it</span
-                  >
-                  <span class="shrink-0 font-mono text-xs text-foreground-subtle"
-                    >{{ val(s.fontSizeName) }} / {{ val(s.lineHeightName) }}</span
-                  >
+                <div class="border-b border-border py-3 last:border-b-0">
+                  <div class="flex items-baseline justify-between gap-6">
+                    <span
+                      class="truncate"
+                      [style.font-size]="cssVar(s.fontSizeName)"
+                      [style.line-height]="cssVar(s.lineHeightName)"
+                      >{{ s.id }} — Almost before we knew it</span
+                    >
+                    <span class="shrink-0 font-mono text-xs text-foreground-subtle"
+                      >{{ val(s.fontSizeName) }} / {{ val(s.lineHeightName) }}</span
+                    >
+                  </div>
+                  @if (describe(s.fontSizeName); as text) {
+                    <p class="mt-1 text-xs text-foreground-subtle">{{ text }}</p>
+                  }
                 </div>
               }
             }
             @default {
               @for (t of entry.tokens; track t.name) {
-                <div
-                  class="flex items-center justify-between gap-6 border-b border-border py-1.5 last:border-b-0"
-                >
-                  <span class="font-mono text-sm">{{ t.name }}</span>
-                  <span class="shrink-0 font-mono text-xs text-foreground-subtle">{{
-                    val(t.name) || '—'
-                  }}</span>
+                <div class="border-b border-border py-1.5 last:border-b-0">
+                  <div class="flex items-center justify-between gap-6">
+                    <span class="font-mono text-sm">{{ t.name }}</span>
+                    <span class="shrink-0 font-mono text-xs text-foreground-subtle">{{
+                      val(t.name) || '—'
+                    }}</span>
+                  </div>
+                  @if (t.description; as text) {
+                    <p class="mt-1 text-xs text-foreground-subtle">{{ text }}</p>
+                  }
                 </div>
               }
             }
@@ -146,6 +165,10 @@ export class DesignTokensComponent implements OnInit {
 
   protected val(name: string): string {
     return getTokenValue(this.theme, this.mode, name);
+  }
+
+  protected describe(name: string): string {
+    return getTokenDescription(name);
   }
 
   protected cssVar(name: string): string {

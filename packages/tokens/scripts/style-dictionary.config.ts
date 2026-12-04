@@ -40,6 +40,23 @@ function readTokens(filename: string): TokenMap | null {
   return out;
 }
 
+/** Read the `$description` of every token in a DTCG file (empty if absent). */
+function readDescriptions(filename: string): TokenMap {
+  let raw: string;
+  try {
+    raw = readFileSync(resolve(srcDir, filename), 'utf8');
+  } catch {
+    return {};
+  }
+  const out: TokenMap = {};
+  for (const [key, token] of Object.entries(JSON.parse(raw))) {
+    if (key.startsWith('$') || !token || typeof token !== 'object') continue;
+    const text = (token as { $description?: unknown }).$description;
+    if (typeof text === 'string' && text.trim()) out[key] = text.trim();
+  }
+  return out;
+}
+
 const figmaLight = readTokens('tokens.json');
 if (!figmaLight) {
   console.error('No src/tokens.json found. Run `pnpm sync:figma` first.');
@@ -54,6 +71,17 @@ const localLight = onlyMissing(readTokens('local/tokens.json') ?? {});
 const localDark = onlyMissing(readTokens('local/tokens.dark.json') ?? {});
 
 const defaultLight: TokenMap = { ...localLight, ...figmaLight };
+
+// Token descriptions (name without `--` → text). A Figma token takes Figma's
+// description only, so a stale local note doesn't stick once Figma owns the token.
+const localDescriptions = readDescriptions('local/tokens.json');
+const figmaDescriptions = readDescriptions('tokens.json');
+const descriptions: TokenMap = {};
+for (const prop of Object.keys(defaultLight)) {
+  const key = prop.replace(/^--/, '');
+  const text = `--${key}` in figmaLight ? figmaDescriptions[key] : localDescriptions[key];
+  if (text) descriptions[key] = text;
+}
 const defaultDark: TokenMap = { ...localDark, ...figmaDark };
 
 // Per-theme override files: tokens.<class>.json (+ optional dark).
@@ -203,6 +231,8 @@ StyleDictionary.registerFormat({
       '',
       themesJs,
       '',
+      `export const tokenDescriptions = ${JSON.stringify(descriptions, null, 2)};`,
+      '',
     ].join('\n');
   },
 });
@@ -224,6 +254,8 @@ StyleDictionary.registerFormat({
       `export type ThemeName = ${themeNames};`,
       `export type ThemeMode = ${themeModes.map((m) => `'${m}'`).join(' | ')};`,
       'export declare const themes: Record<ThemeName, Record<ThemeMode, Record<TokenName, string>>>;',
+      '/** What each token is for, from Figma (or src/local). Tokens without one are left out. */',
+      'export declare const tokenDescriptions: Partial<Record<TokenName, string>>;',
       '',
     ].join('\n');
   },

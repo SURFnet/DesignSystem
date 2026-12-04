@@ -351,18 +351,6 @@
     "$type": "color",
     "$value": "rgba(255, 255, 255, 0)"
   },
-  "custom-blue-500-dark-blue-600": {
-    "$type": "color",
-    "$value": "rgba(59, 130, 246, 1)"
-  },
-  "custom-ring-dark-input-dark": {
-    "$type": "color",
-    "$value": "rgba(6, 75, 203, 1)"
-  },
-  "custom-ring-dark-input-dark-2": {
-    "$type": "color",
-    "$value": "rgba(6, 75, 203, 1)"
-  },
   "custom-kbd-inverted": {
     "$type": "color",
     "$value": "rgba(255, 255, 255, 0.2)"
