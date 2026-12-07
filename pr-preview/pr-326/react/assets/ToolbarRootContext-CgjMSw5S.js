@@ -1,1 +1,0 @@
-import{i as e,s as t}from"./preload-helper-xPQekRTU.js";import{P as n}from"./iframe-BnYSR7Ym.js";import{_ as r,v as i}from"./useRenderElement-DQ2zwzUt.js";function a(e){let t=o.useContext(s);if(t===void 0&&!e)throw Error(r(69));return t}var o,s,c=e((()=>{i(),o=t(n()),s=o.createContext(void 0)}));export{a as n,c as t};
