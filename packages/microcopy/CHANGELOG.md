@@ -1,5 +1,9 @@
 # @surfnet/curve-microcopy
 
+## 5.0.0
+
+No changes in this release.
+
 ## 4.0.0
 
 ### Major Changes
