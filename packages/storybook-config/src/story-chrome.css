@@ -618,3 +618,6 @@
 .bg-destructive\/90\! {
   background-color: color-mix(in oklab, var(--background-danger) 90%, transparent) !important;
 }
+.bg-background-section {
+  background-color: var(--background-section);
+}

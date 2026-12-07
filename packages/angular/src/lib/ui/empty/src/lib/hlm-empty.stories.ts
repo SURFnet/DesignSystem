@@ -6,13 +6,20 @@ import {
   phosphorTray,
 } from '@ng-icons/phosphor-icons/regular';
 import { type Meta, moduleMetadata, type StoryObj } from '@storybook/angular';
-import { emptyContract, type EmptyMediaVariantName } from '@surfnet/curve-contracts';
+import {
+  emptyContract,
+  type EmptyAppearanceName,
+  type EmptyMediaVariantName,
+} from '@surfnet/curve-contracts';
 
 import { HlmButton } from '../../../button/src';
 import { HlmEmpty, HlmEmptyImports } from '..';
 
 /** `variant` is a story arg for the `hlmEmptyMedia` inside the empty state. */
-type EmptyArgs = HlmEmpty & { variant: EmptyMediaVariantName };
+type EmptyArgs = Omit<HlmEmpty, 'appearance'> & {
+  variant: EmptyMediaVariantName;
+  appearance: EmptyAppearanceName;
+};
 
 const meta: Meta<EmptyArgs> = {
   title: 'Components/Empty',
@@ -50,9 +57,23 @@ const meta: Meta<EmptyArgs> = {
         defaultValue: { summary: emptyContract.defaults.variants },
       },
     },
+    appearance: {
+      control: 'inline-radio',
+      options: [...emptyContract.props.appearances],
+      description: emptyContract.props.appearances
+        .map((appearance) => `\`${appearance}\` — ${emptyContract.docs.appearances[appearance]}`)
+        .join('\n\n'),
+      table: {
+        type: {
+          summary: emptyContract.props.appearances.join(' | '),
+        },
+        defaultValue: { summary: emptyContract.defaults.appearances },
+      },
+    },
   },
   args: {
     variant: emptyContract.defaults.variants,
+    appearance: emptyContract.defaults.appearances,
   },
 };
 
@@ -66,7 +87,7 @@ export const Default: Story = {
   render: (args) => ({
     props: args,
     template: `
-      <div hlmEmpty class="w-full max-w-sm">
+      <div hlmEmpty [appearance]="appearance" class="w-full max-w-sm">
         <div hlmEmptyHeader>
           <div hlmEmptyMedia [variant]="variant" title="${emptyContract.docs.variants.icon}">
             <ng-icon name="phosphorFolder" />
@@ -162,4 +183,50 @@ export const WithMultipleActions: Story = {
       </div>
     `,
   }),
+};
+
+/** Shared template for the appearance stories: the same "no documents" state in each look. */
+const appearanceTemplate = `
+  <div hlmEmpty [appearance]="appearance" class="w-full max-w-sm">
+    <div hlmEmptyHeader>
+      <div hlmEmptyMedia [variant]="variant">
+        <ng-icon name="phosphorFolder" />
+      </div>
+      <div hlmEmptyTitle>No documents yet</div>
+      <div hlmEmptyDescription>Create your first document to get started.</div>
+    </div>
+    <div hlmEmptyContent>
+      <button hlmBtn>
+        <ng-icon name="phosphorPlus" data-icon="inline-start" />
+        New document
+      </button>
+    </div>
+  </div>
+`;
+
+/** Transparent appearance — no border, no background. */
+export const Transparent: Story = {
+  args: { variant: 'icon', appearance: 'transparent' },
+  render: (args) => ({ props: args, template: appearanceTemplate }),
+};
+
+/** Boxed appearance (default) — dashed border, no background. */
+export const Boxed: Story = {
+  args: { variant: 'icon', appearance: 'boxed' },
+  render: (args) => ({ props: args, template: appearanceTemplate }),
+};
+
+/** Filled appearance — panel background. Shown on a section background so the panel stands out. */
+export const Filled: Story = {
+  args: { variant: 'icon', appearance: 'filled' },
+  render: (args) => ({
+    props: args,
+    template: `<div class="bg-background-section p-6 rounded-xl">${appearanceTemplate}</div>`,
+  }),
+};
+
+/** Muted appearance — subtle section background. */
+export const Muted: Story = {
+  args: { variant: 'icon', appearance: 'muted' },
+  render: (args) => ({ props: args, template: appearanceTemplate }),
 };
