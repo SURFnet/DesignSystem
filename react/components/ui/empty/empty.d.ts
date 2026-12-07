@@ -1,5 +1,7 @@
-import { EmptyMediaVariantName } from '@surfnet/curve-contracts';
-declare function Empty({ className, ...props }: React.ComponentProps<'div'>): import("react").JSX.Element;
+import { EmptyAppearanceName, EmptyMediaVariantName } from '@surfnet/curve-contracts';
+declare function Empty({ className, appearance, ...props }: React.ComponentProps<'div'> & {
+    appearance?: EmptyAppearanceName;
+}): import("react").JSX.Element;
 declare function EmptyHeader({ className, ...props }: React.ComponentProps<'div'>): import("react").JSX.Element;
 declare function EmptyMedia({ className, variant, ...props }: React.ComponentProps<'div'> & {
     variant?: EmptyMediaVariantName;
