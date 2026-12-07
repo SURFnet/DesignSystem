@@ -1,0 +1,1 @@
+(globalThis.TURBOPACK||(globalThis.TURBOPACK=[])).push(["object"==typeof document?document.currentScript:void 0,67922,(e,t,o)=>{t.exports=e.r(41419)},69408,e=>{"use strict";var t=e.i(67922),o=e.i(77285);e.s(["RootRedirect",0,function(){let e=(0,t.useRouter)();return(0,o.useEffect)(()=>{e.replace("/browse-apps")},[e]),null}])}]);
