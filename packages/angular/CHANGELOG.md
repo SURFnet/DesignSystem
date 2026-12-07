@@ -1,5 +1,71 @@
 # @surfnet/curve-angular
 
+## 5.0.0
+
+### Major Changes
+
+- 9fd13b1: Second Figma token sync for week 49, plus local tokens for what is not in Figma yet.
+
+  Renamed (update your app):
+
+  | Old                                                                            | New                                                                                                              |
+  | ------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------- |
+  | `--background-primary*`, `--background-secondary*`                             | `--theme-background-primary*`, `--theme-background-secondary*`                                                   |
+  | `--foreground-primary`, `--foreground-on-primary`, `--foreground-on-secondary` | `--theme-foreground-*`                                                                                           |
+  | `--popover`                                                                    | `--background-raised`                                                                                            |
+  | `--popover-foreground`, `--card-foreground`, `--sidebar-foreground`            | `--foreground`                                                                                                   |
+  | `--sidebar`                                                                    | `--background-panel`                                                                                             |
+  | `--sidebar-accent`                                                             | `--background-hover` / `--background-pressed` / `--background-selected`                                          |
+  | `--sidebar-border`                                                             | `--border`                                                                                                       |
+  | `--ring`, `--sidebar-ring`                                                     | `--border-focus`                                                                                                 |
+  | `--input`                                                                      | `--border-field`                                                                                                 |
+  | `--destructive`                                                                | `--border-danger` (invalid borders and rings), `--foreground-danger` (error text), `--background-danger` (fills) |
+  | `--destructive-foreground`                                                     | `--foreground-on-danger`                                                                                         |
+
+  New local tokens (not in Figma yet; transparent layers over the surface below): `--background-section`, `--background-element`, `--background-hover`, `--background-pressed`, `--background-selected-hover`. `--border` stays as a local token with its old value until Figma has a successor.
+
+  Components use them by role: `--background-element` for tab lists, tracks, kbd, avatar fallback, calendar range and today, combobox chips, skeleton and media icons; `--background-hover` for hover and focus of menu items, links, table rows, toggles, ghost/outline buttons and sidebar items; `--background-pressed` for pressed sidebar items; `--background-section` for the muted item variant, the table footer and button-group text.
+
+  Design review fixes: outline toggles (and toggle groups) use `--border-strong`, choice cards (a `FieldLabel` around a `Field`) use the default `--border`, and alert borders are see-through so they lie over the alert's background colour.
+
+- 9fd13b1: Sync design tokens from Figma (week 49). Colour tokens now say what they are for, and the old shadcn names are gone.
+
+  Rename the CSS variables (and the matching `bg-*` / `text-*` utility classes) in your app:
+
+  | Old                                                 | New                                                                                  |
+  | --------------------------------------------------- | ------------------------------------------------------------------------------------ |
+  | `--background`                                      | `--background-panel`                                                                 |
+  | `--card`                                            | `--background-raised`                                                                |
+  | `--muted`                                           | `--background-base`                                                                  |
+  | `--accent`                                          | `--background-selected`                                                              |
+  | `--background-strong`                               | `--background-inverse`                                                               |
+  | `--primary` / `--secondary`                         | `--background-primary` / `--background-secondary`                                    |
+  | `--{danger,info,success,warning}`                   | `--background-{…}`                                                                   |
+  | `--{…}-hover`, `--{…}-subtle`, `--{…}-subtle-hover` | `--background-{…}-hover`, `--background-{…}-subtle`, `--background-{…}-subtle-hover` |
+  | `--primary-foreground` / `--secondary-foreground`   | `--foreground-on-primary` / `--foreground-on-secondary`                              |
+  | `--{…}-foreground`, `--{…}-subtle-foreground`       | `--foreground-on-{…}`, `--foreground-on-{…}-subtle`                                  |
+  | `--muted-foreground`                                | `--foreground-subtle`                                                                |
+  | `--accent-foreground`                               | `--foreground-on-selected`                                                           |
+  | `--foreground-strong`                               | `--foreground-on-inverse`                                                            |
+  | `--primary-strong`                                  | `--foreground-primary`                                                               |
+  | `--placeholder`                                     | `--foreground-placeholder`                                                           |
+  | `--custom-background-dark-input30`                  | `--background-field`                                                                 |
+
+  Components now use the new tokens by role:
+
+  - Inputs, textareas, selects, comboboxes, input groups, checkboxes, radios and OTP slots: `--background-field`.
+  - Popovers, menus, dialogs, sheets, hover cards and command: `--background-raised`. The sidebar: `--background-panel`.
+  - Checked menu items, open submenus, active navigation links, selected table rows, pressed toggles and active sidebar items: `--background-selected`.
+  - Primary/secondary button and badge hover: `--background-primary-hover` / `--background-secondary-hover`. Destructive button: `--background-danger` / `--background-danger-hover`. Destructive menu item focus: `--background-danger-subtle`. Checked field label: `--background-primary-subtle`.
+
+  Some colours change, mainly in dark mode: panels are now grey-900 and cards grey-800.
+
+  Themes: added `theme-surf-blue-orange`, `theme-surf-orange-blue` and `theme-surf-yellow-blue`; removed `theme-groenvermogen-nkph2`, `theme-shadcn-default` and `theme-shadcn-default-grey-background`.
+
+### Minor Changes
+
+- 9fd13b1: Empty: add an `appearance` prop (`transparent`, `boxed`, `filled`, `muted`). `boxed` (dashed border) stays the default.
+
 ## 4.0.0
 
 ### Major Changes
