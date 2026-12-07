@@ -23,6 +23,7 @@
     },
     "test:a11y:ci": {
       "dependsOn": ["build-storybook"],
+      "passThroughEnv": ["A11Y_CHECK_COLOR_CONTRAST"],
       "cache": false,
       "outputs": [".a11y-report/**"]
     }
