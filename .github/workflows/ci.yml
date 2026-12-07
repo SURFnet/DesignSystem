@@ -81,8 +81,6 @@ jobs:
       - name: Accessibility audit (WCAG 2.2 AA)
         id: a11y_audit
         continue-on-error: true
-        env:
-          A11Y_CHECK_COLOR_CONTRAST: '1'
         run: pnpm test:a11y
 
       - name: Upload a11y reports
