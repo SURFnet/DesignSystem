@@ -17,13 +17,13 @@
 }
 
 .toggle:hover {
-  background-color: var(--muted);
+  background-color: var(--background-hover);
   color: var(--foreground);
 }
 
 .toggle:focus-visible {
-  border-color: var(--ring);
-  box-shadow: 0 0 0 3px color-mix(in oklch, var(--ring) 32%, transparent);
+  border-color: var(--border-focus);
+  box-shadow: 0 0 0 3px color-mix(in oklch, var(--border-focus) 32%, transparent);
 }
 
 .toggle:disabled {
@@ -32,17 +32,17 @@
 }
 
 .toggle[aria-invalid='true'] {
-  border-color: var(--destructive);
-  box-shadow: 0 0 0 3px color-mix(in oklch, var(--destructive) 20%, transparent);
+  border-color: var(--border-danger);
+  box-shadow: 0 0 0 3px color-mix(in oklch, var(--border-danger) 20%, transparent);
 }
 
 :global(.dark) .toggle[aria-invalid='true'] {
-  box-shadow: 0 0 0 3px color-mix(in oklch, var(--destructive) 40%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in oklch, var(--border-danger) 40%, transparent);
 }
 
 .toggle[aria-pressed='true'] {
-  background-color: var(--secondary);
-  color: var(--secondary-foreground);
+  background-color: var(--background-selected);
+  color: var(--foreground-on-selected);
 }
 
 .toggle svg {
@@ -65,13 +65,13 @@
 }
 
 .variantOutline {
-  border-color: var(--input);
+  border-color: var(--border-strong);
   background-color: transparent;
   box-shadow: var(--shadow-xs, 0 1px 2px 0 rgb(0 0 0 / 0.05));
 }
 
 .variantOutline:hover {
-  background-color: var(--muted);
+  background-color: var(--background-hover);
 }
 
 .sizeDefault {

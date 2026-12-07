@@ -41,7 +41,7 @@
 }
 
 .curve-page-header-media--variant-icon {
-  background-color: var(--muted);
+  background-color: var(--background-element);
   color: var(--foreground);
 }
 
@@ -95,7 +95,7 @@
   margin: 0;
   font-size: var(--text-sm-font-size, 0.875rem);
   line-height: var(--text-sm-line-height, 1.25rem);
-  color: var(--muted-foreground);
+  color: var(--foreground-subtle);
 }
 
 /* Actions */
@@ -156,7 +156,7 @@
   line-height: var(--text-sm-line-height, 1.25rem);
   font-weight: var(--font-weight-medium, 500);
   white-space: nowrap;
-  color: var(--muted-foreground);
+  color: var(--foreground-subtle);
   text-decoration: none;
   transition: color 150ms ease;
 }
@@ -167,7 +167,7 @@
 
 .curve-page-header-tab:focus-visible {
   border-radius: var(--radius-sm, calc(var(--radius, 0.625rem) * 0.6));
-  outline: 2px solid var(--ring);
+  outline: 2px solid var(--border-focus);
   outline-offset: -2px;
 }
 

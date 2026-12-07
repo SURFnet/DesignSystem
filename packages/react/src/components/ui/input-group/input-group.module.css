@@ -5,7 +5,7 @@
   width: 100%;
   min-width: 0;
   align-items: center;
-  border: 1px solid var(--input);
+  border: 1px solid var(--border-field);
   border-radius: var(--radius-md, calc(var(--radius, 0.625rem) * 0.8));
   box-shadow: var(--shadow-xs, 0 1px 2px 0 rgb(0 0 0 / 0.05));
   transition:
@@ -15,7 +15,7 @@
 }
 
 :global(.dark) .group {
-  background-color: color-mix(in oklch, var(--input) 30%, transparent);
+  background-color: var(--background-field);
 }
 
 .group:hover:where(:not(:has(:disabled))) {
@@ -23,17 +23,17 @@
 }
 
 .group:has([data-slot='input-group-control']:focus-visible) {
-  border-color: var(--ring);
-  box-shadow: 0 0 0 3px color-mix(in oklch, var(--ring) 32%, transparent);
+  border-color: var(--border-focus);
+  box-shadow: 0 0 0 3px color-mix(in oklch, var(--border-focus) 32%, transparent);
 }
 
 .group:has([data-slot][aria-invalid='true']) {
-  border-color: var(--destructive);
-  box-shadow: 0 0 0 3px color-mix(in oklch, var(--destructive) 20%, transparent);
+  border-color: var(--border-danger);
+  box-shadow: 0 0 0 3px color-mix(in oklch, var(--border-danger) 20%, transparent);
 }
 
 :global(.dark) .group:has([data-slot][aria-invalid='true']) {
-  box-shadow: 0 0 0 3px color-mix(in oklch, var(--destructive) 40%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in oklch, var(--border-danger) 40%, transparent);
 }
 
 .group:has(> [data-align='block-end']),
@@ -62,7 +62,7 @@
   padding-block: calc(var(--spacing, 0.25rem) * 1.5);
   font-size: 0.875rem;
   font-weight: 500;
-  color: var(--muted-foreground);
+  color: var(--foreground-subtle);
   user-select: none;
 }
 
@@ -139,7 +139,7 @@
   align-items: center;
   gap: calc(var(--spacing, 0.25rem) * 2);
   font-size: 0.875rem;
-  color: var(--muted-foreground);
+  color: var(--foreground-subtle);
 }
 
 .text svg {

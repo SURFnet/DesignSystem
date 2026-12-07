@@ -92,7 +92,7 @@ export const ComposedLayout: Story = {
         <ResizablePanel defaultSize={20} minSize={15}>
           <div className="flex h-full min-w-0 flex-col gap-1 p-4">
             <span className="truncate text-sm font-medium">Sidebar</span>
-            <span className="truncate text-xs text-muted-foreground">Navigation</span>
+            <span className="truncate text-xs text-foreground-subtle">Navigation</span>
           </div>
         </ResizablePanel>
         <ResizableHandle withHandle />
@@ -106,7 +106,7 @@ export const ComposedLayout: Story = {
             <ResizableHandle withHandle />
             <ResizablePanel defaultSize={30}>
               <div className="flex h-full items-center justify-center p-4">
-                <span className="text-xs text-muted-foreground">Console</span>
+                <span className="text-xs text-foreground-subtle">Console</span>
               </div>
             </ResizablePanel>
           </ResizablePanelGroup>
@@ -115,7 +115,7 @@ export const ComposedLayout: Story = {
         <ResizablePanel defaultSize={25} minSize={15}>
           <div className="flex h-full min-w-0 flex-col gap-1 p-4">
             <span className="truncate text-sm font-medium">Inspector</span>
-            <span className="truncate text-xs text-muted-foreground">Properties</span>
+            <span className="truncate text-xs text-foreground-subtle">Properties</span>
           </div>
         </ResizablePanel>
       </ResizablePanelGroup>

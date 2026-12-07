@@ -17,7 +17,7 @@
 
   <div class="mb-8 space-y-1">
     <h1 class="text-3xl font-semibold tracking-tight">Browse apps</h1>
-    <p class="text-muted-foreground">
+    <p class="text-foreground-subtle">
       Manage access to the apps that the Dummy IdP is connected to.
     </p>
   </div>
@@ -50,9 +50,11 @@
         Load more apps…
       </a>
     } @else {
-      <span class="text-sm text-muted-foreground">No more apps.</span>
+      <span class="text-sm text-foreground-subtle">No more apps.</span>
     }
 
-    <span class="text-sm text-muted-foreground">Showing {{ items().length }} of {{ total() }}</span>
+    <span class="text-sm text-foreground-subtle"
+      >Showing {{ items().length }} of {{ total() }}</span
+    >
   </div>
 </div>

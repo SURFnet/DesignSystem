@@ -88,7 +88,7 @@ function ListItem({
     <li>
       <NavigationMenuLink href={href}>
         <div className="text-sm leading-none font-medium">{title}</div>
-        <p className="line-clamp-2 text-sm leading-snug text-muted-foreground">{children}</p>
+        <p className="line-clamp-2 text-sm leading-snug text-foreground-subtle">{children}</p>
       </NavigationMenuLink>
     </li>
   );
@@ -109,7 +109,7 @@ export const Default: Story = {
               <li className="row-span-3">
                 <NavigationMenuLink href="#" className="story-nav-featured">
                   <div className="mb-2 text-lg font-medium">Curve</div>
-                  <p className="text-sm leading-tight text-muted-foreground">
+                  <p className="text-sm leading-tight text-foreground-subtle">
                     SURF's design system, built on shadcn/ui and Base UI.
                   </p>
                 </NavigationMenuLink>
@@ -129,11 +129,13 @@ export const Default: Story = {
               <li>
                 <NavigationMenuLink href="#">
                   <div className="font-medium">Components</div>
-                  <div className="text-muted-foreground">Browse all components in the library.</div>
+                  <div className="text-foreground-subtle">
+                    Browse all components in the library.
+                  </div>
                 </NavigationMenuLink>
                 <NavigationMenuLink href="#">
                   <div className="font-medium">Documentation</div>
-                  <div className="text-muted-foreground">Learn how to use the library.</div>
+                  <div className="text-foreground-subtle">Learn how to use the library.</div>
                 </NavigationMenuLink>
               </li>
             </ul>

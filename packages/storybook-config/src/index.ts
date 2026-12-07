@@ -13,7 +13,13 @@ export {
 } from './language.js';
 export { THEME_NAMES, themeGlobalTypes, themeInitialGlobals, themeSwitcher } from './themes.js';
 export { visualReadyMarker } from './visual-ready.js';
-export { TOKEN_GROUPS, getTokenGroups, getTokenValue, getTypographyScale } from './tokens.js';
+export {
+  TOKEN_GROUPS,
+  getTokenDescription,
+  getTokenGroups,
+  getTokenValue,
+  getTypographyScale,
+} from './tokens.js';
 export type {
   TokenEntry,
   TokenGroup,

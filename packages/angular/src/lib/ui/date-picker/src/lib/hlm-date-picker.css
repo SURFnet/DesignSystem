@@ -9,7 +9,7 @@
 }
 
 .curve-button.curve-date-picker-trigger[data-placeholder] {
-  color: var(--placeholder);
+  color: var(--foreground-placeholder);
 }
 
 .curve-date-picker-value {

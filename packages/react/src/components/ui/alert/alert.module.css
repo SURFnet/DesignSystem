@@ -3,7 +3,8 @@
   display: grid;
   width: 100%;
   gap: 0.125rem;
-  border: 1px solid var(--border);
+  /* A see-through border lies over the background colour, like an inside stroke in Figma. */
+  border: 1px solid color-mix(in oklab, var(--foreground) 12%, transparent);
   border-radius: var(--radius-lg, var(--radius, 0.625rem));
   padding: 0.75rem 1rem;
   text-align: left;
@@ -29,28 +30,28 @@
 }
 
 .variantDefault {
-  background-color: var(--card);
-  color: var(--card-foreground);
+  background-color: var(--background-raised);
+  color: var(--foreground);
 }
 
 .variantInfo {
-  background-color: var(--info-subtle);
-  color: var(--info-subtle-foreground);
+  background-color: var(--background-info-subtle);
+  color: var(--foreground-on-info-subtle);
 }
 
 .variantSuccess {
-  background-color: var(--success-subtle);
-  color: var(--success-subtle-foreground);
+  background-color: var(--background-success-subtle);
+  color: var(--foreground-on-success-subtle);
 }
 
 .variantWarning {
-  background-color: var(--warning-subtle);
-  color: var(--warning-subtle-foreground);
+  background-color: var(--background-warning-subtle);
+  color: var(--foreground-on-warning-subtle);
 }
 
 .variantDanger {
-  background-color: var(--danger-subtle);
-  color: var(--danger-subtle-foreground);
+  background-color: var(--background-danger-subtle);
+  color: var(--foreground-on-danger-subtle);
 }
 
 .variantInfo > .title,
@@ -81,7 +82,7 @@
   font-size: 0.875rem;
   line-height: 1.5;
   text-wrap: balance;
-  color: var(--muted-foreground);
+  color: var(--foreground-subtle);
 }
 
 @media (min-width: 768px) {

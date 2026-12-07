@@ -160,6 +160,10 @@ OpenCode): `npx shadcn@latest mcp init --client <name>` for shadcn, and add the
 - **Token source of truth is DTCG JSON only.** All color and other semantic token values
   live in `packages/tokens/src/tokens*.json`. Never hand-edit `:root` or `.dark` blocks in
   a framework stylesheet — change the DTCG JSON and rebuild `@surfnet/curve-tokens` instead.
+- **Local tokens:** tokens that are not in Figma yet live in `packages/tokens/src/local/tokens[.dark].json`
+  (light + dark only, the same for every theme). `sync:figma` leaves them alone. The build puts them
+  under the Figma tokens, so once Figma has a token with the same name, Figma's value wins: then
+  delete it from `local/`. A `{token-name}` value becomes `var(--token-name)`, so it follows the theme.
 - **Figma sync:** `pnpm sync:figma` (`scripts/sync-figma.ts`, root, run via `jiti`) pulls variables from
   the Figma Variables API and (re)writes the DTCG JSON: `tokens.json` / `tokens.dark.json`
   for the default theme plus `tokens.<class>.json` / `tokens.<class>.dark.json` per extra

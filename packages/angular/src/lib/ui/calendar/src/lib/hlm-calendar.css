@@ -80,7 +80,7 @@
   line-height: 1.25rem;
   font-weight: 500;
   white-space: nowrap;
-  color: var(--popover-foreground);
+  color: var(--foreground);
   transition-property:
     color, background-color, border-color, outline-color, text-decoration-color, fill, stroke;
   transition-duration: 150ms;
@@ -98,13 +98,13 @@
 .curve-calendar-nav--outline {
   width: calc(var(--spacing, 0.25rem) * 7);
   height: calc(var(--spacing, 0.25rem) * 7);
-  border: 1px solid var(--input);
+  border: 1px solid var(--border-field);
   color: inherit;
   opacity: 0.5;
 }
 
 .curve-calendar-nav:hover {
-  background-color: var(--muted);
+  background-color: var(--background-hover);
   color: var(--foreground);
   opacity: 1;
 }
@@ -114,13 +114,13 @@
   outline-offset: 2px;
   box-shadow:
     0 0 0 2px #fff,
-    0 0 0 4px var(--ring);
+    0 0 0 4px var(--border-focus);
 }
 
 .curve-calendar-nav--outline:focus-visible {
   box-shadow:
-    0 0 0 2px var(--background),
-    0 0 0 4px var(--ring);
+    0 0 0 2px var(--background-panel),
+    0 0 0 4px var(--border-focus);
 }
 
 .curve-calendar-nav:disabled {
@@ -147,7 +147,7 @@
   border-radius: var(--radius-md, calc(var(--radius, 0.625rem) * 0.8));
   font-size: 0.8rem;
   font-weight: 400;
-  color: var(--muted-foreground);
+  color: var(--foreground-subtle);
 }
 
 .curve-calendar-week {
@@ -172,7 +172,7 @@
 }
 
 .curve-calendar-cell[data-selected] {
-  background-color: var(--muted);
+  background-color: var(--background-element);
 }
 
 .curve-calendar-cell:not(.curve-calendar-cell--range):first-child[data-selected] {
@@ -186,7 +186,7 @@
 }
 
 .curve-calendar-cell[data-selected][data-outside] {
-  background-color: color-mix(in oklab, var(--muted) 50%, transparent);
+  background-color: color-mix(in oklab, var(--background-element) 50%, transparent);
 }
 
 .curve-calendar-cell:not(.curve-calendar-cell--range):has([aria-selected].day-range-end) {
@@ -201,7 +201,7 @@
   position: absolute;
   inset-block: 0;
   width: calc(var(--spacing, 0.25rem) * 4);
-  background-color: var(--muted);
+  background-color: var(--background-element);
 }
 
 .curve-calendar-cell--range:has([data-range-end])::after {
@@ -241,12 +241,12 @@
 }
 
 .curve-button.curve-calendar-day[data-disabled] {
-  color: var(--muted-foreground);
+  color: var(--foreground-subtle);
   opacity: 0.5;
 }
 
 .curve-button.curve-calendar-day[data-outside] {
-  color: var(--muted-foreground);
+  color: var(--foreground-subtle);
 }
 
 .curve-button.curve-calendar-day--single[data-outside],
@@ -256,41 +256,41 @@
 
 .curve-button.curve-calendar-day--single[data-outside][aria-selected='true'],
 .curve-button.curve-calendar-day--multi[data-outside][aria-selected='true'] {
-  background-color: color-mix(in oklab, var(--muted) 50%, transparent);
+  background-color: color-mix(in oklab, var(--background-element) 50%, transparent);
   opacity: 0.3;
 }
 
 .curve-button.curve-calendar-day[data-outside][aria-selected='true'] {
-  color: var(--muted-foreground);
+  color: var(--foreground-subtle);
 }
 
 .curve-button.curve-calendar-day--range[data-range-between] {
   border-radius: 0;
-  background-color: var(--muted);
+  background-color: var(--background-element);
   color: var(--foreground);
 }
 
 .curve-button.curve-calendar-day[data-selected] {
-  background-color: var(--primary);
-  color: var(--primary-foreground);
+  background-color: var(--theme-background-primary);
+  color: var(--theme-foreground-on-primary);
 }
 
 .curve-button.curve-calendar-day--single[data-selected]:hover,
 .curve-button.curve-calendar-day--multi[data-selected]:hover {
-  background-color: var(--primary);
+  background-color: var(--theme-background-primary);
 }
 
 .curve-button.curve-calendar-day--multi[data-selected]:hover {
-  color: var(--primary-foreground);
+  color: var(--theme-foreground-on-primary);
 }
 
 .curve-button.curve-calendar-day[data-selected]:focus {
-  background-color: var(--primary);
-  color: var(--primary-foreground);
+  background-color: var(--theme-background-primary);
+  color: var(--theme-foreground-on-primary);
 }
 
 .curve-button.curve-calendar-day[data-today] {
-  background-color: var(--muted);
+  background-color: var(--background-element);
   color: var(--foreground);
 }
 
@@ -308,5 +308,5 @@
   height: calc(var(--spacing, 0.25rem) * 1);
   translate: -50% 0;
   border-radius: calc(infinity * 1px);
-  background-color: var(--destructive);
+  background-color: var(--background-danger);
 }

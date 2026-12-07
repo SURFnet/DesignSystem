@@ -1,13 +1,31 @@
 'use client';
 
-import type { EmptyMediaVariantName } from '@surfnet/curve-contracts';
+import type { EmptyAppearanceName, EmptyMediaVariantName } from '@surfnet/curve-contracts';
 
 import { cn } from '@/lib/utils';
 
 import styles from './empty.module.css';
 
-function Empty({ className, ...props }: React.ComponentProps<'div'>) {
-  return <div data-slot="empty" className={cn(styles.empty, className)} {...props} />;
+const appearanceClass = {
+  transparent: styles.appearanceTransparent,
+  boxed: styles.appearanceBoxed,
+  filled: styles.appearanceFilled,
+  muted: styles.appearanceMuted,
+} satisfies Record<EmptyAppearanceName, string | undefined>;
+
+function Empty({
+  className,
+  appearance = 'boxed',
+  ...props
+}: React.ComponentProps<'div'> & { appearance?: EmptyAppearanceName }) {
+  return (
+    <div
+      data-slot="empty"
+      data-appearance={appearance}
+      className={cn(styles.empty, appearanceClass[appearance], className)}
+      {...props}
+    />
+  );
 }
 
 function EmptyHeader({ className, ...props }: React.ComponentProps<'div'>) {

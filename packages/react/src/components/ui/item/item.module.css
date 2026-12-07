@@ -32,8 +32,8 @@
 }
 
 .item:focus-visible {
-  border-color: var(--ring);
-  box-shadow: 0 0 0 3px color-mix(in oklch, var(--ring) 32%, transparent);
+  border-color: var(--border-focus);
+  box-shadow: 0 0 0 3px color-mix(in oklch, var(--border-focus) 32%, transparent);
 }
 
 .item a {
@@ -41,7 +41,7 @@
 }
 
 .item a:hover {
-  background-color: var(--muted);
+  background-color: var(--background-hover);
 }
 
 .variantDefault {
@@ -54,7 +54,7 @@
 
 .variantMuted {
   border-color: transparent;
-  background-color: color-mix(in oklch, var(--muted) 50%, transparent);
+  background-color: var(--background-section);
 }
 
 .sizeDefault {
@@ -155,7 +155,7 @@
   font-size: 0.875rem;
   line-height: 1.5;
   font-weight: 400;
-  color: var(--muted-foreground);
+  color: var(--foreground-subtle);
 }
 
 .sizeXs .description {
@@ -168,7 +168,7 @@
 }
 
 .description a:hover {
-  color: var(--primary);
+  color: var(--theme-background-primary);
 }
 
 .actions {

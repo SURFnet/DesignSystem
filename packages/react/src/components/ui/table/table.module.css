@@ -21,7 +21,7 @@
 
 .footer {
   border-top: 1px solid var(--border);
-  background-color: color-mix(in oklch, var(--muted) 50%, transparent);
+  background-color: var(--background-section);
   font-weight: 500;
 }
 
@@ -37,16 +37,16 @@
 }
 
 .row:hover {
-  background-color: color-mix(in oklch, var(--muted) 50%, transparent);
+  background-color: var(--background-hover);
 }
 
 .row:has([aria-expanded='true']) {
-  background-color: color-mix(in oklch, var(--muted) 50%, transparent);
+  background-color: var(--background-hover);
 }
 
 .row[data-state='selected'] {
-  background-color: var(--secondary);
-  color: var(--secondary-foreground);
+  background-color: var(--background-selected);
+  color: var(--foreground-on-selected);
 }
 
 .head {
@@ -76,5 +76,5 @@
 .caption {
   margin-top: calc(var(--spacing, 0.25rem) * 4);
   font-size: 0.875rem;
-  color: var(--muted-foreground);
+  color: var(--foreground-subtle);
 }

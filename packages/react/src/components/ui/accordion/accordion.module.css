@@ -33,8 +33,8 @@
 }
 
 .trigger:focus-visible {
-  border-color: var(--ring);
-  box-shadow: 0 0 0 3px color-mix(in oklch, var(--ring) 32%, transparent);
+  border-color: var(--border-focus);
+  box-shadow: 0 0 0 3px color-mix(in oklch, var(--border-focus) 32%, transparent);
 }
 
 .trigger[aria-disabled='true'] {
@@ -48,7 +48,7 @@
   height: 1rem;
   flex-shrink: 0;
   pointer-events: none;
-  color: var(--muted-foreground);
+  color: var(--foreground-subtle);
 }
 
 .iconCollapsed {

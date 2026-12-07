@@ -12,10 +12,10 @@
   overflow-x: hidden;
   overflow-y: auto;
   border-radius: var(--radius-md, calc(var(--radius, 0.625rem) * 0.8));
-  background-color: var(--popover);
+  background-color: var(--background-raised);
   padding: calc(var(--spacing, 0.25rem) * 1);
   font-size: 0.875rem;
-  color: var(--popover-foreground);
+  color: var(--foreground);
   box-shadow: var(--shadow-md, 0 4px 6px -1px rgb(0 0 0 / 0.1));
   outline: 1px solid color-mix(in oklch, var(--foreground) 10%, transparent);
 }
@@ -30,7 +30,7 @@
   padding: calc(var(--spacing, 0.25rem) * 1.5) calc(var(--spacing, 0.25rem) * 2);
   font-size: 0.75rem;
   font-weight: 500;
-  color: var(--muted-foreground);
+  color: var(--foreground-subtle);
 }
 
 .label[data-inset] {
@@ -51,7 +51,7 @@
 }
 
 .item:focus {
-  background-color: var(--muted);
+  background-color: var(--background-hover);
   color: var(--foreground);
 }
 
@@ -60,20 +60,20 @@
 }
 
 .item[data-variant='destructive'] {
-  color: var(--destructive);
+  color: var(--foreground-danger);
 }
 
 .item[data-variant='destructive']:focus {
-  background-color: color-mix(in oklch, var(--destructive) 10%, transparent);
-  color: var(--destructive);
+  background-color: var(--background-danger-subtle);
+  color: var(--foreground-danger);
 }
 
 :global(.dark) .item[data-variant='destructive']:focus {
-  background-color: color-mix(in oklch, var(--destructive) 20%, transparent);
+  background-color: var(--background-danger-subtle);
 }
 
 .item[data-variant='destructive'] svg {
-  color: var(--destructive);
+  color: var(--foreground-danger);
 }
 
 .item[data-disabled] {
@@ -101,7 +101,7 @@
 }
 
 .subTrigger:focus {
-  background-color: var(--muted);
+  background-color: var(--background-hover);
   color: var(--foreground);
 }
 
@@ -111,8 +111,8 @@
 
 .subTrigger[data-open],
 .subTrigger[data-popup-open] {
-  background-color: var(--secondary);
-  color: var(--secondary-foreground);
+  background-color: var(--background-selected);
+  color: var(--foreground-on-selected);
 }
 
 .subTrigger svg {
@@ -141,13 +141,13 @@
 }
 
 .checkItem:focus {
-  background-color: var(--muted);
+  background-color: var(--background-hover);
   color: var(--foreground);
 }
 
 .checkItem[data-checked] {
-  background-color: var(--secondary);
-  color: var(--secondary-foreground);
+  background-color: var(--background-selected);
+  color: var(--foreground-on-selected);
 }
 
 .checkItem[data-inset] {
@@ -186,7 +186,7 @@
   margin-left: auto;
   font-size: 0.75rem;
   letter-spacing: 0.1em;
-  color: var(--muted-foreground);
+  color: var(--foreground-subtle);
 }
 
 .item:focus .shortcut {

@@ -9,11 +9,26 @@
   justify-content: center;
   gap: calc(var(--spacing, 0.25rem) * 4);
   border-radius: var(--radius-lg, var(--radius, 0.625rem));
-  border-style: dashed;
-  border-width: 1px;
+  border: 1px dashed transparent;
   padding: calc(var(--spacing, 0.25rem) * 12);
   text-align: center;
   text-wrap: balance;
+}
+
+.curve-empty--appearance-transparent {
+  background-color: transparent;
+}
+
+.curve-empty--appearance-boxed {
+  border-color: var(--border);
+}
+
+.curve-empty--appearance-filled {
+  background-color: var(--background-panel);
+}
+
+.curve-empty--appearance-muted {
+  background-color: var(--background-section);
 }
 
 .curve-empty-header {
@@ -45,7 +60,7 @@
   width: calc(var(--spacing, 0.25rem) * 10);
   height: calc(var(--spacing, 0.25rem) * 10);
   border-radius: var(--radius-lg, var(--radius, 0.625rem));
-  background-color: var(--muted);
+  background-color: var(--background-element);
   color: var(--foreground);
 }
 
@@ -54,16 +69,16 @@
 }
 
 .curve-empty-title {
-  font-size: 1.125rem;
-  line-height: 1.75rem;
+  font-size: var(--text-lg-font-size, 1.25rem);
+  line-height: var(--text-lg-line-height, 1.75rem);
   font-weight: 500;
   letter-spacing: -0.025em;
 }
 
 .curve-empty-description {
-  font-size: 0.875rem;
-  line-height: 1.625;
-  color: var(--muted-foreground);
+  font-size: var(--text-sm-font-size, 1rem);
+  line-height: var(--text-sm-line-height, 1.5rem);
+  color: var(--foreground-subtle);
 }
 
 .curve-empty-description > a {
@@ -72,7 +87,7 @@
 }
 
 .curve-empty-description > a:hover {
-  color: var(--primary-strong);
+  color: var(--theme-foreground-primary);
 }
 
 .curve-empty-content {
@@ -83,7 +98,7 @@
   flex-direction: column;
   align-items: center;
   gap: calc(var(--spacing, 0.25rem) * 4);
-  font-size: 0.875rem;
-  line-height: 1.25rem;
+  font-size: var(--text-sm-font-size, 1rem);
+  line-height: var(--text-sm-line-height, 1.5rem);
   text-wrap: balance;
 }

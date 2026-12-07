@@ -15,6 +15,7 @@ import { parseArgs } from 'node:util';
 
 import type {
   GetLocalVariablesResponse,
+  LocalVariable,
   LocalVariableCollection,
   RGBA,
   VariableAlias,
@@ -22,6 +23,7 @@ import type {
 
 type ModeValue = boolean | number | string | RGBA | VariableAlias;
 type TokenMap = Record<string, string>;
+type FigmaVariable = LocalVariable;
 type DtcgType = 'color' | 'number' | 'fontFamily' | 'dimension' | 'other';
 
 const repoRoot = resolve(fileURLToPath(import.meta.url), '..', '..');
@@ -58,6 +60,16 @@ if (!resp.ok) {
 const { meta } = (await resp.json()) as GetLocalVariablesResponse;
 const collections = meta.variableCollections;
 const variables = meta.variables;
+
+/** Token key → the Figma variable's description. Descriptions belong to the
+ *  variable, not to a theme or mode, so one map serves every file. */
+const descriptions: TokenMap = {};
+
+/** Remember `v`'s description (if it has one) under the token key `key`. */
+function noteDescription(key: string, v: FigmaVariable): void {
+  const text = v.description?.trim();
+  if (text) descriptions[key] = text;
+}
 
 const isAlias = (v: ModeValue): v is VariableAlias =>
   typeof v === 'object' && v !== null && (v as VariableAlias).type === 'VARIABLE_ALIAS';
@@ -200,7 +212,10 @@ function collectColorTokens(semanticModeId: string, themeModeId: string): TokenM
     const v = variables[varId];
     if (!v || v.resolvedType !== 'COLOR') continue;
     const val = resolveColor(varId, semanticModeId, themeModeId);
-    if (val) tokens[figmaNameToCssProp(v.name)] = val;
+    if (!val) continue;
+    const key = figmaNameToCssProp(v.name);
+    tokens[key] = val;
+    noteDescription(key, v);
   }
   return tokens;
 }
@@ -216,7 +231,10 @@ function collectPrimitiveColorTokens(): TokenMap {
     const raw = v?.valuesByMode[primitiveModeId];
     if (!v || v.resolvedType !== 'COLOR' || raw === undefined) continue;
     const val = resolveAlias(raw, primitiveModeId);
-    if (isColor(val)) tokens[figmaNameToCssProp(v.name).toLowerCase()] = figmaColorToRgba(val);
+    if (!isColor(val)) continue;
+    const key = figmaNameToCssProp(v.name).toLowerCase();
+    tokens[key] = figmaColorToRgba(val);
+    noteDescription(key, v);
   }
   return tokens;
 }
@@ -241,6 +259,7 @@ function collectTailwindTokens(): { radius: TokenMap; font: TokenMap } {
       const step = v.name.slice('border-radius/'.length).replace(/^rounded-/, '');
       radius[`radius-${step}`] =
         val === 9999 ? '624.9375rem' : `${(val / 16).toFixed(4).replace(/\.?0+$/, '')}rem`;
+      noteDescription(`radius-${step}`, v);
     }
     if (
       v.resolvedType === 'STRING' &&
@@ -248,6 +267,7 @@ function collectTailwindTokens(): { radius: TokenMap; font: TokenMap } {
       typeof val === 'string'
     ) {
       font[`font-${v.name.slice('font-family/'.length)}`] = val;
+      noteDescription(`font-${v.name.slice('font-family/'.length)}`, v);
     }
   }
   return { radius, font };
@@ -268,6 +288,7 @@ function collectThemeNonColorTokens(themeModeId: string): TokenMap {
     const parts = v.name.split('/');
     const top = parts[0] ?? '';
     const name = parts[1] ?? '';
+    const before = new Set(Object.keys(tokens));
 
     if (top === 'text' && parts.length === 3 && typeof val === 'number') {
       const prop = parts[2];
@@ -291,6 +312,8 @@ function collectThemeNonColorTokens(themeModeId: string): TokenMap {
     ) {
       tokens[figmaNameToCssProp(v.name)] = `${val}px`;
     }
+    // Note the description under whichever key the branches above just added.
+    for (const key of Object.keys(tokens)) if (!before.has(key)) noteDescription(key, v);
   }
 
   // Collapse font stacks (font/font-sans, font/font-mono) → --font-sans / --font-mono.
@@ -299,6 +322,10 @@ function collectThemeNonColorTokens(themeModeId: string): TokenMap {
   delete tokens['font-font-sans'];
   delete tokens['font-font-serif'];
   delete tokens['font-font-mono'];
+  for (const stack of ['sans', 'mono']) {
+    const text = descriptions[`font-font-${stack}`];
+    if (text) descriptions[`font-${stack}`] = text;
+  }
   tokens['font-sans'] = `${withSelfHostedAlias(sans)}, sans-serif`;
   tokens['font-mono'] = `${withSelfHostedAlias(mono)}, monospace`;
 
@@ -357,12 +384,17 @@ function orderedKeys(map: TokenMap): string[] {
   return [...known, ...rest];
 }
 
-function writeJson(filename: string, map: TokenMap): number {
-  const doc: Record<string, { $type: DtcgType; $value: string }> = {};
+/** Write a DTCG file. With `withDescriptions`, each token also gets the Figma
+ *  description as `$description` (only tokens.json needs them: they are the same
+ *  in every theme and mode). */
+function writeJson(filename: string, map: TokenMap, withDescriptions = false): number {
+  const doc: Record<string, { $type: DtcgType; $value: string; $description?: string }> = {};
   for (const key of orderedKeys(map)) {
     const value = map[key];
     if (value === undefined) continue;
     doc[key] = { $type: inferType(key, value), $value: value };
+    const description = descriptions[key];
+    if (withDescriptions && description) doc[key].$description = description;
   }
   writeFileSync(resolve(outDir, filename), JSON.stringify(doc, null, 2) + '\n', 'utf8');
   return Object.keys(map).length;
@@ -398,7 +430,7 @@ for (const { modeId, name } of allThemeModes) {
   const darkFile = isDefault ? 'tokens.dark.json' : `tokens.${cls}.dark.json`;
 
   console.log(
-    `  ${name.padEnd(20)} → ${lightFile} (${writeJson(lightFile, light)}), ${darkFile} (${writeJson(darkFile, dark)})`,
+    `  ${name.padEnd(20)} → ${lightFile} (${writeJson(lightFile, light, isDefault)}), ${darkFile} (${writeJson(darkFile, dark)})`,
   );
 }
 

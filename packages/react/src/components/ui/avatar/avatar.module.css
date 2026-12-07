@@ -47,9 +47,9 @@
   align-items: center;
   justify-content: center;
   border-radius: 9999px;
-  background-color: var(--muted);
+  background-color: var(--background-element);
   font-size: 0.875rem;
-  color: var(--muted-foreground);
+  color: var(--foreground-subtle);
 }
 
 .root[data-size='sm'] .fallback {
@@ -65,10 +65,10 @@
   align-items: center;
   justify-content: center;
   border-radius: 9999px;
-  background-color: var(--primary);
-  color: var(--primary-foreground);
+  background-color: var(--theme-background-primary);
+  color: var(--theme-foreground-on-primary);
   background-blend-mode: color;
-  box-shadow: 0 0 0 2px var(--background);
+  box-shadow: 0 0 0 2px var(--background-panel);
   user-select: none;
 }
 
@@ -107,7 +107,7 @@
 
 .group > :global([data-slot='avatar']) {
   margin-inline-start: calc(var(--spacing, 0.25rem) * -2);
-  box-shadow: 0 0 0 2px var(--background);
+  box-shadow: 0 0 0 2px var(--background-panel);
 }
 
 .group > :global([data-slot='avatar']:first-child) {
@@ -123,10 +123,10 @@
   align-items: center;
   justify-content: center;
   border-radius: 9999px;
-  background-color: var(--muted);
+  background-color: var(--background-element);
   font-size: 0.875rem;
-  color: var(--muted-foreground);
-  box-shadow: 0 0 0 2px var(--background);
+  color: var(--foreground-subtle);
+  box-shadow: 0 0 0 2px var(--background-panel);
 }
 
 .groupCount svg {

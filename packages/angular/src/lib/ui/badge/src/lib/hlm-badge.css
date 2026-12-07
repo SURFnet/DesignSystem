@@ -23,17 +23,17 @@
 }
 
 .curve-badge:focus-visible {
-  border-color: var(--ring);
-  box-shadow: 0 0 0 3px color-mix(in oklch, var(--ring) 32%, transparent);
+  border-color: var(--border-focus);
+  box-shadow: 0 0 0 3px color-mix(in oklch, var(--border-focus) 32%, transparent);
 }
 
 .curve-badge[aria-invalid='true'] {
-  border-color: var(--destructive);
-  box-shadow: 0 0 0 3px color-mix(in oklch, var(--destructive) 20%, transparent);
+  border-color: var(--border-danger);
+  box-shadow: 0 0 0 3px color-mix(in oklch, var(--border-danger) 20%, transparent);
 }
 
 .dark .curve-badge[aria-invalid='true'] {
-  box-shadow: 0 0 0 3px color-mix(in oklch, var(--destructive) 40%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in oklch, var(--border-danger) 40%, transparent);
 }
 
 .curve-badge:has([data-icon='inline-end']) {
@@ -50,89 +50,89 @@
 }
 
 .curve-badge--variant-default {
-  background-color: var(--primary);
-  color: var(--primary-foreground);
+  background-color: var(--theme-background-primary);
+  color: var(--theme-foreground-on-primary);
 }
 
 a.curve-badge--variant-default:hover {
-  background-color: color-mix(in oklch, var(--primary) 80%, transparent);
+  background-color: var(--theme-background-primary-hover);
 }
 
 .curve-badge--variant-secondary {
-  background-color: var(--secondary);
-  color: var(--secondary-foreground);
+  background-color: var(--theme-background-secondary);
+  color: var(--theme-foreground-on-secondary);
 }
 
 a.curve-badge--variant-secondary:hover {
-  background-color: color-mix(in oklch, var(--secondary) 80%, transparent);
+  background-color: var(--theme-background-secondary-hover);
 }
 
 .curve-badge--variant-info {
-  background-color: var(--info-subtle);
-  color: var(--info-subtle-foreground);
+  background-color: var(--background-info-subtle);
+  color: var(--foreground-on-info-subtle);
 }
 
 a.curve-badge--variant-info:hover {
-  background-color: var(--info-subtle-hover);
+  background-color: var(--background-info-subtle-hover);
 }
 
 .curve-badge--variant-info:focus-visible {
-  box-shadow: 0 0 0 3px color-mix(in oklch, var(--info) 20%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in oklch, var(--background-info) 20%, transparent);
 }
 
 .dark .curve-badge--variant-info:focus-visible {
-  box-shadow: 0 0 0 3px color-mix(in oklch, var(--info) 40%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in oklch, var(--background-info) 40%, transparent);
 }
 
 .curve-badge--variant-success {
-  background-color: var(--success-subtle);
-  color: var(--success-subtle-foreground);
+  background-color: var(--background-success-subtle);
+  color: var(--foreground-on-success-subtle);
 }
 
 a.curve-badge--variant-success:hover {
-  background-color: var(--success-subtle-hover);
+  background-color: var(--background-success-subtle-hover);
 }
 
 .curve-badge--variant-success:focus-visible {
-  box-shadow: 0 0 0 3px color-mix(in oklch, var(--success) 20%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in oklch, var(--background-success) 20%, transparent);
 }
 
 .dark .curve-badge--variant-success:focus-visible {
-  box-shadow: 0 0 0 3px color-mix(in oklch, var(--success) 40%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in oklch, var(--background-success) 40%, transparent);
 }
 
 .curve-badge--variant-warning {
-  background-color: var(--warning-subtle);
-  color: var(--warning-subtle-foreground);
+  background-color: var(--background-warning-subtle);
+  color: var(--foreground-on-warning-subtle);
 }
 
 a.curve-badge--variant-warning:hover {
-  background-color: var(--warning-subtle-hover);
+  background-color: var(--background-warning-subtle-hover);
 }
 
 .curve-badge--variant-warning:focus-visible {
-  box-shadow: 0 0 0 3px color-mix(in oklch, var(--warning) 20%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in oklch, var(--background-warning) 20%, transparent);
 }
 
 .dark .curve-badge--variant-warning:focus-visible {
-  box-shadow: 0 0 0 3px color-mix(in oklch, var(--warning) 40%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in oklch, var(--background-warning) 40%, transparent);
 }
 
 .curve-badge--variant-danger {
-  background-color: var(--danger-subtle);
-  color: var(--danger-subtle-foreground);
+  background-color: var(--background-danger-subtle);
+  color: var(--foreground-on-danger-subtle);
 }
 
 a.curve-badge--variant-danger:hover {
-  background-color: var(--danger-subtle-hover);
+  background-color: var(--background-danger-subtle-hover);
 }
 
 .curve-badge--variant-danger:focus-visible {
-  box-shadow: 0 0 0 3px color-mix(in oklch, var(--danger) 20%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in oklch, var(--background-danger) 20%, transparent);
 }
 
 .dark .curve-badge--variant-danger:focus-visible {
-  box-shadow: 0 0 0 3px color-mix(in oklch, var(--danger) 40%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in oklch, var(--background-danger) 40%, transparent);
 }
 
 .curve-badge--variant-outline {
@@ -141,21 +141,21 @@ a.curve-badge--variant-danger:hover {
 }
 
 a.curve-badge--variant-outline:hover {
-  background-color: var(--muted);
-  color: var(--muted-foreground);
+  background-color: var(--background-hover);
+  color: var(--foreground-subtle);
 }
 
 .curve-badge--variant-ghost:hover {
-  background-color: var(--muted);
-  color: var(--muted-foreground);
+  background-color: var(--background-hover);
+  color: var(--foreground-subtle);
 }
 
 .dark .curve-badge--variant-ghost:hover {
-  background-color: color-mix(in oklch, var(--muted) 50%, transparent);
+  background-color: var(--background-hover);
 }
 
 .curve-badge--variant-link {
-  color: var(--primary-strong);
+  color: var(--theme-foreground-primary);
   text-underline-offset: 4px;
 }
 

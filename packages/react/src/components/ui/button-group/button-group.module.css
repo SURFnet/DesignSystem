@@ -69,7 +69,7 @@
   gap: calc(var(--spacing, 0.25rem) * 2);
   border-radius: var(--radius-md, calc(var(--radius, 0.625rem) * 0.8));
   border: 1px solid var(--border);
-  background-color: var(--muted);
+  background-color: var(--background-section);
   padding-inline: calc(var(--spacing, 0.25rem) * 2.5);
   font-size: 0.875rem;
   font-weight: 500;
@@ -85,7 +85,7 @@
 .separator {
   position: relative;
   align-self: stretch;
-  background-color: var(--input);
+  background-color: var(--border-field);
 }
 
 .separator[data-orientation='horizontal'] {

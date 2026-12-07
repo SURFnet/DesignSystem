@@ -6,7 +6,7 @@
   flex-shrink: 0;
   align-items: center;
   justify-content: center;
-  border: 1px solid var(--input);
+  border: 1px solid var(--border-field);
   border-radius: 4px;
   box-shadow: var(--shadow-xs, 0 1px 2px 0 rgb(0 0 0 / 0.05));
   transition: box-shadow 150ms ease;
@@ -24,8 +24,8 @@
 }
 
 .checkbox:focus-visible {
-  border-color: var(--ring);
-  box-shadow: 0 0 0 3px color-mix(in oklch, var(--ring) 32%, transparent);
+  border-color: var(--border-focus);
+  box-shadow: 0 0 0 3px color-mix(in oklch, var(--border-focus) 32%, transparent);
 }
 
 .checkbox[data-disabled] {
@@ -34,34 +34,34 @@
 }
 
 .checkbox[aria-invalid='true'] {
-  border-color: var(--destructive);
-  box-shadow: 0 0 0 3px color-mix(in oklch, var(--destructive) 20%, transparent);
+  border-color: var(--border-danger);
+  box-shadow: 0 0 0 3px color-mix(in oklch, var(--border-danger) 20%, transparent);
 }
 
 :global(.dark) .checkbox {
-  background-color: color-mix(in oklch, var(--input) 30%, transparent);
+  background-color: var(--background-field);
 }
 
 :global(.dark) .checkbox[aria-invalid='true'] {
-  border-color: color-mix(in oklch, var(--destructive) 50%, transparent);
-  box-shadow: 0 0 0 3px color-mix(in oklch, var(--destructive) 40%, transparent);
+  border-color: color-mix(in oklch, var(--border-danger) 50%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in oklch, var(--border-danger) 40%, transparent);
 }
 
 .checkbox[data-checked],
 .checkbox[aria-checked='true'] {
-  border-color: var(--primary);
-  background-color: var(--primary);
-  color: var(--primary-foreground);
+  border-color: var(--theme-background-primary);
+  background-color: var(--theme-background-primary);
+  color: var(--theme-foreground-on-primary);
 }
 
 :global(.dark) .checkbox[data-checked],
 :global(.dark) .checkbox[aria-checked='true'] {
-  background-color: var(--primary);
+  background-color: var(--theme-background-primary);
 }
 
 .checkbox[aria-invalid='true'][data-checked],
 .checkbox[aria-invalid='true'][aria-checked='true'] {
-  border-color: var(--primary);
+  border-color: var(--theme-background-primary);
 }
 
 .indicator {

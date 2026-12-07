@@ -28,11 +28,11 @@
   margin-inline: auto;
   gap: calc(var(--spacing, 0.25rem) * 6);
   border-radius: var(--radius-xl, calc(var(--radius, 0.625rem) * 1.4));
-  background-color: var(--popover);
+  background-color: var(--background-raised);
   padding: var(--curve-dialog-padding);
   font-size: 0.875rem;
   line-height: 1.25rem;
-  color: var(--popover-foreground);
+  color: var(--foreground);
   outline: none;
   box-shadow: 0 0 0 1px color-mix(in oklch, var(--foreground) 10%, transparent);
 }
@@ -81,7 +81,7 @@
 .curve-dialog-description {
   font-size: 0.875rem;
   line-height: 1.25rem;
-  color: var(--muted-foreground);
+  color: var(--foreground-subtle);
 }
 
 .curve-dialog-description > a {

@@ -122,7 +122,7 @@ type Story = StoryObj<HlmSidebar>;
           <button hlmSidebarTrigger></button>
           <span class="text-sm font-medium">App catalog</span>
         </header>
-        <div class="p-4 text-sm text-muted-foreground">Page content goes here.</div>
+        <div class="p-4 text-sm text-foreground-subtle">Page content goes here.</div>
       </main>
     </div>
   `,

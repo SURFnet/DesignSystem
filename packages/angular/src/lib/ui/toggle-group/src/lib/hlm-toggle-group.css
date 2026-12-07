@@ -31,8 +31,8 @@
 }
 
 .curve-toggle-group-item[data-state='on'] {
-  background-color: var(--secondary);
-  color: var(--secondary-foreground);
+  background-color: var(--background-selected);
+  color: var(--foreground-on-selected);
 }
 
 /* Joined (spacing 0): square inner corners, round only the ends. */

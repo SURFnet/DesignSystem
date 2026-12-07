@@ -1,7 +1,11 @@
 import { FolderIcon, MagnifyingGlassIcon, PlusIcon, TrayIcon } from '@phosphor-icons/react';
 import type { ComponentProps } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { emptyContract, type EmptyMediaVariantName } from '@surfnet/curve-contracts';
+import {
+  emptyContract,
+  type EmptyAppearanceName,
+  type EmptyMediaVariantName,
+} from '@surfnet/curve-contracts';
 
 import { Button } from '@/components/ui/button';
 import {
@@ -14,7 +18,10 @@ import {
 } from './empty';
 
 /** `variant` is a story arg for the `EmptyMedia` inside the empty state. */
-type EmptyArgs = ComponentProps<typeof Empty> & { variant?: EmptyMediaVariantName };
+type EmptyArgs = ComponentProps<typeof Empty> & {
+  variant?: EmptyMediaVariantName;
+  appearance?: EmptyAppearanceName;
+};
 
 const meta = {
   title: 'Components/Empty',
@@ -41,9 +48,20 @@ const meta = {
         defaultValue: { summary: emptyContract.defaults.variants },
       },
     },
+    appearance: {
+      control: 'inline-radio',
+      options: emptyContract.props.appearances,
+      description: emptyContract.props.appearances
+        .map((appearance) => `\`${appearance}\` — ${emptyContract.docs.appearances[appearance]}`)
+        .join('\n\n'),
+      table: {
+        defaultValue: { summary: emptyContract.defaults.appearances },
+      },
+    },
   },
   args: {
     variant: emptyContract.defaults.variants,
+    appearance: emptyContract.defaults.appearances,
   },
 } satisfies Meta<EmptyArgs>;
 
@@ -54,8 +72,8 @@ type Story = StoryObj<EmptyArgs>;
 /** A "no documents" state with an icon-badged media, title, description, and a call to action. */
 export const Default: Story = {
   args: { variant: 'icon' },
-  render: ({ variant }) => (
-    <Empty className="w-full max-w-sm">
+  render: ({ variant, appearance }) => (
+    <Empty appearance={appearance} className="w-full max-w-sm">
       <EmptyHeader>
         <EmptyMedia variant={variant} title={emptyContract.docs.variants.icon}>
           <FolderIcon />
@@ -138,4 +156,49 @@ export const WithMultipleActions: Story = {
       </EmptyContent>
     </Empty>
   ),
+};
+
+/** Shared render for the appearance stories: the same "no documents" state in each look. */
+const renderAppearance = ({ variant, appearance }: EmptyArgs) => (
+  <Empty appearance={appearance} className="w-full max-w-sm">
+    <EmptyHeader>
+      <EmptyMedia variant={variant}>
+        <FolderIcon />
+      </EmptyMedia>
+      <EmptyTitle>No documents yet</EmptyTitle>
+      <EmptyDescription>Create your first document to get started.</EmptyDescription>
+    </EmptyHeader>
+    <EmptyContent>
+      <Button>
+        <PlusIcon data-icon="inline-start" />
+        New document
+      </Button>
+    </EmptyContent>
+  </Empty>
+);
+
+/** Transparent appearance — no border, no background. */
+export const Transparent: Story = {
+  args: { variant: 'icon', appearance: 'transparent' },
+  render: renderAppearance,
+};
+
+/** Boxed appearance (default) — dashed border, no background. */
+export const Boxed: Story = {
+  args: { variant: 'icon', appearance: 'boxed' },
+  render: renderAppearance,
+};
+
+/** Filled appearance — panel background. Shown on a section background so the panel stands out. */
+export const Filled: Story = {
+  args: { variant: 'icon', appearance: 'filled' },
+  render: (args) => (
+    <div className="bg-background-section p-6 rounded-xl">{renderAppearance(args)}</div>
+  ),
+};
+
+/** Muted appearance — subtle section background. */
+export const Muted: Story = {
+  args: { variant: 'icon', appearance: 'muted' },
+  render: renderAppearance,
 };

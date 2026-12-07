@@ -11,7 +11,7 @@
 }
 
 .curve-field[data-matches-spartan-invalid='true'] {
-  color: var(--destructive);
+  color: var(--foreground-danger);
 }
 
 /* Vertical: controls stretch. */
@@ -106,25 +106,25 @@
   font-size: 0.875rem;
   line-height: 1;
   font-weight: 400;
-  color: var(--muted-foreground);
+  color: var(--foreground-subtle);
 }
 
 .curve-field-label:has(:is([data-state='checked'], [data-checked]:not([data-checked='false']))) {
-  border-color: color-mix(in oklab, var(--primary) 30%, transparent);
-  background-color: color-mix(in oklab, var(--primary) 5%, transparent);
+  border-color: color-mix(in oklab, var(--theme-background-primary) 30%, transparent);
+  background-color: var(--theme-background-primary-subtle);
 }
 
 .dark
   .curve-field-label:has(:is([data-state='checked'], [data-checked]:not([data-checked='false']))) {
-  border-color: color-mix(in oklab, var(--primary) 20%, transparent);
-  background-color: color-mix(in oklab, var(--primary) 10%, transparent);
+  border-color: color-mix(in oklab, var(--theme-background-primary) 20%, transparent);
+  background-color: var(--theme-background-primary-subtle);
 }
 
 /* A label wrapping a whole field becomes a selectable card. */
 .curve-field-label:has(> [data-slot='field']) {
   width: 100%;
   flex-direction: column;
-  border: 1px solid var(--input);
+  border: 1px solid var(--border);
   border-radius: var(--radius-md, calc(var(--radius, 0.625rem) * 0.8));
 }
 
@@ -152,7 +152,7 @@
   font-size: 0.875rem;
   line-height: 1.5;
   font-weight: 400;
-  color: var(--muted-foreground);
+  color: var(--foreground-subtle);
 }
 
 .curve-field-description:nth-last-child(2) {
@@ -177,14 +177,14 @@
 }
 
 .curve-field-description > a:hover {
-  color: var(--primary);
+  color: var(--theme-background-primary);
 }
 
 .curve-field-error {
   font-size: 0.875rem;
   line-height: 1.25rem;
   font-weight: 400;
-  color: var(--destructive);
+  color: var(--foreground-danger);
 }
 
 .curve-field-error:not([hidden]) {
@@ -281,9 +281,9 @@
   display: block;
   width: fit-content;
   margin-inline: auto;
-  background-color: var(--background);
+  background-color: var(--background-panel);
   padding-inline: calc(var(--spacing, 0.25rem) * 2);
-  color: var(--muted-foreground);
+  color: var(--foreground-subtle);
 }
 
 /* CURVE: the legend isn't a flex row like the label, so the suffix needs its own 4px gap (issue #144). */

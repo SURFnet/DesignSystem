@@ -417,11 +417,11 @@
 .border-border {
   border-color: var(--border);
 }
-.border-input {
-  border-color: var(--input);
+.border-border-field {
+  border-color: var(--border-field);
 }
-.border-primary {
-  border-color: var(--primary);
+.border-theme-background-primary {
+  border-color: var(--theme-background-primary);
 }
 .last\:border-b-0:last-child {
   border-bottom-width: 0;
@@ -534,11 +534,11 @@
 }
 
 /* -- semantic backgrounds (story-only modifiers) -- */
-.bg-muted {
-  background-color: var(--muted);
+.bg-background-base {
+  background-color: var(--background-base);
 }
 .bg-destructive\/90 {
-  background-color: color-mix(in oklch, var(--destructive) 90%, transparent);
+  background-color: color-mix(in oklch, var(--background-danger) 90%, transparent);
 }
 .bg-linear-to-b {
   background-image: linear-gradient(
@@ -547,11 +547,11 @@
     var(--gradient-to, transparent)
   );
 }
-.from-muted\/50 {
-  --gradient-from: color-mix(in oklch, var(--muted) 50%, transparent);
+.from-background-base\/50 {
+  --gradient-from: color-mix(in oklch, var(--background-base) 50%, transparent);
 }
-.to-muted {
-  --gradient-to: var(--muted);
+.to-background-base {
+  --gradient-to: var(--background-base);
 }
 
 .story-nav-featured {
@@ -563,8 +563,8 @@
   border-radius: var(--radius-md, calc(var(--radius, 0.625rem) * 0.8));
   background: linear-gradient(
     to bottom,
-    color-mix(in oklch, var(--muted) 50%, transparent),
-    var(--muted)
+    color-mix(in oklch, var(--background-base) 50%, transparent),
+    var(--background-base)
   );
   padding: calc(var(--spacing, 0.25rem) * 4);
   text-decoration: none;
@@ -616,5 +616,8 @@
   padding-left: calc(var(--spacing, 0.25rem) * 1) !important;
 }
 .bg-destructive\/90\! {
-  background-color: color-mix(in oklab, var(--destructive) 90%, transparent) !important;
+  background-color: color-mix(in oklab, var(--background-danger) 90%, transparent) !important;
+}
+.bg-background-section {
+  background-color: var(--background-section);
 }

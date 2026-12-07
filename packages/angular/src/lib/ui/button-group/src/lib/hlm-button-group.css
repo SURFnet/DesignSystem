@@ -76,7 +76,7 @@
   gap: calc(var(--spacing, 0.25rem) * 2);
   border: 1px solid var(--border);
   border-radius: var(--radius-md, calc(var(--radius, 0.625rem) * 0.8));
-  background-color: var(--muted);
+  background-color: var(--background-section);
   padding-inline: calc(var(--spacing, 0.25rem) * 2.5);
   font-size: 0.875rem;
   line-height: 1.25rem;
@@ -96,7 +96,7 @@
   position: relative;
   flex-shrink: 0;
   align-self: stretch;
-  background-color: var(--input);
+  background-color: var(--border-field);
 }
 
 .curve-button-group-separator[data-orientation='horizontal'] {

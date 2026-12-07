@@ -70,10 +70,10 @@ export const Default: Story = {
             </hlm-avatar>
             <div class="flex flex-col gap-1">
               <p class="text-sm font-medium">&#64;surfnet</p>
-              <p class="text-sm text-muted-foreground">
+              <p class="text-sm text-foreground-subtle">
                 Dutch collaborative organisation for IT in education and research.
               </p>
-              <div class="flex items-center gap-1 pt-1 text-xs text-muted-foreground">
+              <div class="flex items-center gap-1 pt-1 text-xs text-foreground-subtle">
                 <ng-icon name="phosphorCalendarBlank" />
                 <span>Joined December 2010</span>
               </div>

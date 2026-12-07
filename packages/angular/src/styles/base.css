@@ -2,7 +2,7 @@
 *::before,
 *::after {
   border-color: var(--border);
-  outline-color: color-mix(in oklab, var(--ring) 32%, transparent);
+  outline-color: color-mix(in oklab, var(--border-focus) 32%, transparent);
 }
 
 html {
@@ -10,6 +10,6 @@ html {
 }
 
 body {
-  background-color: var(--background);
+  background-color: var(--background-panel);
   color: var(--foreground);
 }

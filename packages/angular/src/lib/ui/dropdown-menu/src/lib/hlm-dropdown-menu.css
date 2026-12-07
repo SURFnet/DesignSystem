@@ -9,9 +9,9 @@
   transform-origin: top;
   border: 1px solid var(--border);
   border-radius: var(--radius-md, calc(var(--radius, 0.625rem) * 0.8));
-  background-color: var(--popover);
+  background-color: var(--background-raised);
   padding: calc(var(--spacing, 0.25rem) * 1);
-  color: var(--popover-foreground);
+  color: var(--foreground);
 }
 
 .curve-dropdown-menu {
@@ -54,7 +54,7 @@
 /* Muted icons, unless they carry their own text-* colour (or are ours). */
 .curve-dropdown-menu-item
   ng-icon:not([class*='text-']):not(.curve-dropdown-menu-sub-indicator-icon) {
-  color: var(--muted-foreground);
+  color: var(--foreground-subtle);
 }
 
 .curve-dropdown-menu-item svg:not([class*='text-']) {
@@ -64,7 +64,7 @@
 
 .curve-dropdown-menu-item:hover,
 .curve-dropdown-menu-item:focus-visible {
-  background-color: var(--muted);
+  background-color: var(--background-hover);
 }
 
 .curve-dropdown-menu-item:focus {
@@ -76,20 +76,20 @@
 }
 
 .curve-dropdown-menu-item[data-variant='destructive'] {
-  color: var(--destructive);
+  color: var(--foreground-danger);
 }
 
 .curve-dropdown-menu-item[data-variant='destructive']:focus {
-  background-color: color-mix(in oklab, var(--destructive) 10%, transparent);
-  color: var(--destructive);
+  background-color: var(--background-danger-subtle);
+  color: var(--foreground-danger);
 }
 
 .dark .curve-dropdown-menu-item[data-variant='destructive']:focus {
-  background-color: color-mix(in oklab, var(--destructive) 20%, transparent);
+  background-color: var(--background-danger-subtle);
 }
 
 .curve-dropdown-menu-item[data-variant='destructive'] > ng-icon {
-  color: var(--destructive) !important;
+  color: var(--foreground-danger) !important;
 }
 
 .curve-dropdown-menu-item[data-disabled] {
@@ -119,13 +119,13 @@
 
 .curve-dropdown-menu-choice:hover,
 .curve-dropdown-menu-choice:focus-visible {
-  background-color: var(--muted);
+  background-color: var(--background-hover);
   color: var(--foreground);
 }
 
 .curve-dropdown-menu-choice:is([data-state='checked'], [data-checked]:not([data-checked='false'])) {
-  background-color: var(--secondary);
-  color: var(--secondary-foreground);
+  background-color: var(--background-selected);
+  color: var(--foreground-on-selected);
 }
 
 .curve-dropdown-menu-choice[data-disabled] {
@@ -216,7 +216,7 @@
   font-size: 0.75rem;
   line-height: 1rem;
   letter-spacing: 0.1em;
-  color: var(--muted-foreground);
+  color: var(--foreground-subtle);
 }
 
 /*

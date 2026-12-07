@@ -5,65 +5,56 @@
  */
 
 /* -- text-* -- */
-.text-background {
-  color: var(--background);
+.text-background-panel {
+  color: var(--background-panel);
 }
 .text-foreground {
   color: var(--foreground);
 }
-.text-card {
-  color: var(--card);
+.text-background-raised {
+  color: var(--background-raised);
 }
-.text-card-foreground {
-  color: var(--card-foreground);
+.text-theme-background-primary {
+  color: var(--theme-background-primary);
 }
-.text-popover {
-  color: var(--popover);
+.text-theme-foreground-on-primary {
+  color: var(--theme-foreground-on-primary);
 }
-.text-popover-foreground {
-  color: var(--popover-foreground);
+.text-theme-foreground-primary {
+  color: var(--theme-foreground-primary);
 }
-.text-primary {
-  color: var(--primary);
+.text-theme-background-secondary {
+  color: var(--theme-background-secondary);
 }
-.text-primary-foreground {
-  color: var(--primary-foreground);
+.text-theme-foreground-on-secondary {
+  color: var(--theme-foreground-on-secondary);
 }
-.text-primary-strong {
-  color: var(--primary-strong);
+.text-background-base {
+  color: var(--background-base);
 }
-.text-secondary {
-  color: var(--secondary);
+.text-foreground-subtle {
+  color: var(--foreground-subtle);
 }
-.text-secondary-foreground {
-  color: var(--secondary-foreground);
+.text-background-selected {
+  color: var(--background-selected);
 }
-.text-muted {
-  color: var(--muted);
-}
-.text-muted-foreground {
-  color: var(--muted-foreground);
-}
-.text-accent {
-  color: var(--accent);
-}
-.text-accent-foreground {
-  color: var(--accent-foreground);
+.text-foreground-on-selected {
+  color: var(--foreground-on-selected);
 }
 .text-destructive {
-  color: var(--destructive);
+  color: var(--foreground-danger);
 }
-.text-destructive-foreground {
-  color: var(--destructive-foreground);
+.text-foreground-on-danger {
+  color: var(--foreground-on-danger);
 }
 .text-border {
   color: var(--border);
 }
-.text-input {
-  color: var(--input);
+.text-border-field {
+  color: var(--border-field);
 }
-.text-ring {
-  color: var(--ring);
+.text-border-focus {
+  color: var(--border-focus);
 }
 .text-chart-1 {
   color: var(--chart-1);
@@ -80,91 +71,207 @@
 .text-chart-5 {
   color: var(--chart-5);
 }
-.text-sidebar {
-  color: var(--sidebar);
+
+.text-background-field {
+  color: var(--background-field);
 }
-.text-sidebar-foreground {
-  color: var(--sidebar-foreground);
+.text-background-inverse {
+  color: var(--background-inverse);
 }
-.text-sidebar-primary {
-  color: var(--sidebar-primary);
+.text-theme-background-primary-subtle {
+  color: var(--theme-background-primary-subtle);
 }
-.text-sidebar-primary-foreground {
-  color: var(--sidebar-primary-foreground);
+.text-theme-background-primary-hover {
+  color: var(--theme-background-primary-hover);
 }
-.text-sidebar-accent {
-  color: var(--sidebar-accent);
+.text-theme-background-primary-pressed {
+  color: var(--theme-background-primary-pressed);
 }
-.text-sidebar-accent-foreground {
-  color: var(--sidebar-accent-foreground);
+.text-theme-background-secondary-hover {
+  color: var(--theme-background-secondary-hover);
 }
-.text-sidebar-border {
-  color: var(--sidebar-border);
+.text-theme-background-secondary-pressed {
+  color: var(--theme-background-secondary-pressed);
 }
-.text-sidebar-ring {
-  color: var(--sidebar-ring);
+.text-background-info {
+  color: var(--background-info);
+}
+.text-background-info-hover {
+  color: var(--background-info-hover);
+}
+.text-background-info-subtle {
+  color: var(--background-info-subtle);
+}
+.text-background-info-subtle-hover {
+  color: var(--background-info-subtle-hover);
+}
+.text-background-success {
+  color: var(--background-success);
+}
+.text-background-success-hover {
+  color: var(--background-success-hover);
+}
+.text-background-success-subtle {
+  color: var(--background-success-subtle);
+}
+.text-background-success-subtle-hover {
+  color: var(--background-success-subtle-hover);
+}
+.text-background-warning {
+  color: var(--background-warning);
+}
+.text-background-warning-hover {
+  color: var(--background-warning-hover);
+}
+.text-background-warning-subtle {
+  color: var(--background-warning-subtle);
+}
+.text-background-warning-subtle-hover {
+  color: var(--background-warning-subtle-hover);
+}
+.text-background-danger {
+  color: var(--background-danger);
+}
+.text-background-danger-hover {
+  color: var(--background-danger-hover);
+}
+.text-background-danger-pressed {
+  color: var(--background-danger-pressed);
+}
+.text-background-danger-subtle {
+  color: var(--background-danger-subtle);
+}
+.text-background-danger-subtle-hover {
+  color: var(--background-danger-subtle-hover);
+}
+.text-border-strong {
+  color: var(--border-strong);
+}
+.text-foreground-placeholder {
+  color: var(--foreground-placeholder);
+}
+.text-foreground-disabled {
+  color: var(--foreground-disabled);
+}
+.text-foreground-on-inverse {
+  color: var(--foreground-on-inverse);
+}
+.text-foreground-info {
+  color: var(--foreground-info);
+}
+.text-foreground-on-info {
+  color: var(--foreground-on-info);
+}
+.text-foreground-on-info-subtle {
+  color: var(--foreground-on-info-subtle);
+}
+.text-foreground-success {
+  color: var(--foreground-success);
+}
+.text-foreground-on-success {
+  color: var(--foreground-on-success);
+}
+.text-foreground-on-success-subtle {
+  color: var(--foreground-on-success-subtle);
+}
+.text-foreground-warning {
+  color: var(--foreground-warning);
+}
+.text-foreground-on-warning {
+  color: var(--foreground-on-warning);
+}
+.text-foreground-on-warning-subtle {
+  color: var(--foreground-on-warning-subtle);
+}
+.text-foreground-danger {
+  color: var(--foreground-danger);
+}
+.text-foreground-on-danger-subtle {
+  color: var(--foreground-on-danger-subtle);
+}
+.text-ring-offset {
+  color: var(--ring-offset);
+}
+
+.text-background-section {
+  color: var(--background-section);
+}
+.text-background-element {
+  color: var(--background-element);
+}
+.text-background-hover {
+  color: var(--background-hover);
+}
+.text-background-pressed {
+  color: var(--background-pressed);
+}
+.text-background-selected-hover {
+  color: var(--background-selected-hover);
+}
+.text-border-strong-hover {
+  color: var(--border-strong-hover);
+}
+.text-border-field-hover {
+  color: var(--border-field-hover);
+}
+.text-theme-border-primary {
+  color: var(--theme-border-primary);
+}
+.text-border-danger {
+  color: var(--border-danger);
 }
 
 /* -- bg-* -- */
-.bg-background {
-  background-color: var(--background);
+.bg-background-panel {
+  background-color: var(--background-panel);
 }
 .bg-foreground {
   background-color: var(--foreground);
 }
-.bg-card {
-  background-color: var(--card);
+.bg-background-raised {
+  background-color: var(--background-raised);
 }
-.bg-card-foreground {
-  background-color: var(--card-foreground);
+.bg-theme-background-primary {
+  background-color: var(--theme-background-primary);
 }
-.bg-popover {
-  background-color: var(--popover);
+.bg-theme-foreground-on-primary {
+  background-color: var(--theme-foreground-on-primary);
 }
-.bg-popover-foreground {
-  background-color: var(--popover-foreground);
+.bg-theme-foreground-primary {
+  background-color: var(--theme-foreground-primary);
 }
-.bg-primary {
-  background-color: var(--primary);
+.bg-theme-background-secondary {
+  background-color: var(--theme-background-secondary);
 }
-.bg-primary-foreground {
-  background-color: var(--primary-foreground);
+.bg-theme-foreground-on-secondary {
+  background-color: var(--theme-foreground-on-secondary);
 }
-.bg-primary-strong {
-  background-color: var(--primary-strong);
+.bg-background-base {
+  background-color: var(--background-base);
 }
-.bg-secondary {
-  background-color: var(--secondary);
+.bg-foreground-subtle {
+  background-color: var(--foreground-subtle);
 }
-.bg-secondary-foreground {
-  background-color: var(--secondary-foreground);
+.bg-background-selected {
+  background-color: var(--background-selected);
 }
-.bg-muted {
-  background-color: var(--muted);
-}
-.bg-muted-foreground {
-  background-color: var(--muted-foreground);
-}
-.bg-accent {
-  background-color: var(--accent);
-}
-.bg-accent-foreground {
-  background-color: var(--accent-foreground);
+.bg-foreground-on-selected {
+  background-color: var(--foreground-on-selected);
 }
 .bg-destructive {
-  background-color: var(--destructive);
+  background-color: var(--background-danger);
 }
-.bg-destructive-foreground {
-  background-color: var(--destructive-foreground);
+.bg-foreground-on-danger {
+  background-color: var(--foreground-on-danger);
 }
 .bg-border {
   background-color: var(--border);
 }
-.bg-input {
-  background-color: var(--input);
+.bg-border-field {
+  background-color: var(--border-field);
 }
-.bg-ring {
-  background-color: var(--ring);
+.bg-border-focus {
+  background-color: var(--border-focus);
 }
 .bg-chart-1 {
   background-color: var(--chart-1);
@@ -181,47 +288,169 @@
 .bg-chart-5 {
   background-color: var(--chart-5);
 }
-.bg-sidebar {
-  background-color: var(--sidebar);
+
+.bg-background-field {
+  background-color: var(--background-field);
 }
-.bg-sidebar-foreground {
-  background-color: var(--sidebar-foreground);
+.bg-background-inverse {
+  background-color: var(--background-inverse);
 }
-.bg-sidebar-primary {
-  background-color: var(--sidebar-primary);
+.bg-theme-background-primary-subtle {
+  background-color: var(--theme-background-primary-subtle);
 }
-.bg-sidebar-primary-foreground {
-  background-color: var(--sidebar-primary-foreground);
+.bg-theme-background-primary-hover {
+  background-color: var(--theme-background-primary-hover);
 }
-.bg-sidebar-accent {
-  background-color: var(--sidebar-accent);
+.bg-theme-background-primary-pressed {
+  background-color: var(--theme-background-primary-pressed);
 }
-.bg-sidebar-accent-foreground {
-  background-color: var(--sidebar-accent-foreground);
+.bg-theme-background-secondary-hover {
+  background-color: var(--theme-background-secondary-hover);
 }
-.bg-sidebar-border {
-  background-color: var(--sidebar-border);
+.bg-theme-background-secondary-pressed {
+  background-color: var(--theme-background-secondary-pressed);
 }
-.bg-sidebar-ring {
-  background-color: var(--sidebar-ring);
+.bg-background-info {
+  background-color: var(--background-info);
+}
+.bg-background-info-hover {
+  background-color: var(--background-info-hover);
+}
+.bg-background-info-subtle {
+  background-color: var(--background-info-subtle);
+}
+.bg-background-info-subtle-hover {
+  background-color: var(--background-info-subtle-hover);
+}
+.bg-background-success {
+  background-color: var(--background-success);
+}
+.bg-background-success-hover {
+  background-color: var(--background-success-hover);
+}
+.bg-background-success-subtle {
+  background-color: var(--background-success-subtle);
+}
+.bg-background-success-subtle-hover {
+  background-color: var(--background-success-subtle-hover);
+}
+.bg-background-warning {
+  background-color: var(--background-warning);
+}
+.bg-background-warning-hover {
+  background-color: var(--background-warning-hover);
+}
+.bg-background-warning-subtle {
+  background-color: var(--background-warning-subtle);
+}
+.bg-background-warning-subtle-hover {
+  background-color: var(--background-warning-subtle-hover);
+}
+.bg-background-danger {
+  background-color: var(--background-danger);
+}
+.bg-background-danger-hover {
+  background-color: var(--background-danger-hover);
+}
+.bg-background-danger-pressed {
+  background-color: var(--background-danger-pressed);
+}
+.bg-background-danger-subtle {
+  background-color: var(--background-danger-subtle);
+}
+.bg-background-danger-subtle-hover {
+  background-color: var(--background-danger-subtle-hover);
+}
+.bg-border-strong {
+  background-color: var(--border-strong);
+}
+.bg-foreground-placeholder {
+  background-color: var(--foreground-placeholder);
+}
+.bg-foreground-disabled {
+  background-color: var(--foreground-disabled);
+}
+.bg-foreground-on-inverse {
+  background-color: var(--foreground-on-inverse);
+}
+.bg-foreground-info {
+  background-color: var(--foreground-info);
+}
+.bg-foreground-on-info {
+  background-color: var(--foreground-on-info);
+}
+.bg-foreground-on-info-subtle {
+  background-color: var(--foreground-on-info-subtle);
+}
+.bg-foreground-success {
+  background-color: var(--foreground-success);
+}
+.bg-foreground-on-success {
+  background-color: var(--foreground-on-success);
+}
+.bg-foreground-on-success-subtle {
+  background-color: var(--foreground-on-success-subtle);
+}
+.bg-foreground-warning {
+  background-color: var(--foreground-warning);
+}
+.bg-foreground-on-warning {
+  background-color: var(--foreground-on-warning);
+}
+.bg-foreground-on-warning-subtle {
+  background-color: var(--foreground-on-warning-subtle);
+}
+.bg-foreground-danger {
+  background-color: var(--foreground-danger);
+}
+.bg-foreground-on-danger-subtle {
+  background-color: var(--foreground-on-danger-subtle);
+}
+.bg-ring-offset {
+  background-color: var(--ring-offset);
+}
+
+.bg-background-section {
+  background-color: var(--background-section);
+}
+.bg-background-element {
+  background-color: var(--background-element);
+}
+.bg-background-hover {
+  background-color: var(--background-hover);
+}
+.bg-background-pressed {
+  background-color: var(--background-pressed);
+}
+.bg-background-selected-hover {
+  background-color: var(--background-selected-hover);
+}
+.bg-border-strong-hover {
+  background-color: var(--border-strong-hover);
+}
+.bg-border-field-hover {
+  background-color: var(--border-field-hover);
+}
+.bg-theme-border-primary {
+  background-color: var(--theme-border-primary);
+}
+.bg-border-danger {
+  background-color: var(--border-danger);
 }
 
 /* -- border-* (common semantic borders) -- */
 .border-border {
   border-color: var(--border);
 }
-.border-input {
-  border-color: var(--input);
+.border-border-field {
+  border-color: var(--border-field);
 }
-.border-ring {
-  border-color: var(--ring);
+.border-border-focus {
+  border-color: var(--border-focus);
 }
-.border-primary {
-  border-color: var(--primary);
+.border-theme-background-primary {
+  border-color: var(--theme-background-primary);
 }
 .border-destructive {
-  border-color: var(--destructive);
-}
-.border-sidebar-border {
-  border-color: var(--sidebar-border);
+  border-color: var(--border-danger);
 }
