@@ -2,21 +2,11 @@
 
 import { mergeProps } from '@base-ui/react/merge-props';
 import { useRender } from '@base-ui/react/use-render';
-import type { ButtonGroupOrientationName } from '@surfnet/curve-contracts';
-
 import { cn } from '@/lib/utils';
 import { Separator } from '@/components/ui/separator';
 
+import { buttonGroupVariants, type ButtonGroupVariantsOptions } from './button-group-variants';
 import styles from './button-group.module.css';
-
-export type ButtonGroupVariantsOptions = {
-  orientation?: ButtonGroupOrientationName;
-  className?: string;
-};
-
-function buttonGroupVariants({ className }: ButtonGroupVariantsOptions = {}) {
-  return cn(styles.group, className);
-}
 
 function ButtonGroup({
   className,
@@ -65,4 +55,4 @@ function ButtonGroupSeparator({
   );
 }
 
-export { ButtonGroup, ButtonGroupSeparator, ButtonGroupText, buttonGroupVariants };
+export { ButtonGroup, ButtonGroupSeparator, ButtonGroupText };

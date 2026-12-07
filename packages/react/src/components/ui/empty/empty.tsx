@@ -1,5 +1,3 @@
-'use client';
-
 import type { EmptyAppearanceName, EmptyMediaVariantName } from '@surfnet/curve-contracts';
 
 import { cn } from '@/lib/utils';
