@@ -4,7 +4,8 @@
   display: grid;
   width: 100%;
   gap: calc(var(--spacing, 0.25rem) * 0.5);
-  border: 1px solid var(--border);
+  /* A see-through border lies over the background colour, like an inside stroke in Figma. */
+  border: 1px solid color-mix(in oklab, var(--foreground) 12%, transparent);
   border-radius: var(--radius-lg, var(--radius, 0.625rem));
   padding: calc(var(--spacing, 0.25rem) * 3) calc(var(--spacing, 0.25rem) * 4);
   text-align: start;
