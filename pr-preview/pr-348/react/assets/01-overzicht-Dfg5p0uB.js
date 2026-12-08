@@ -1,0 +1,28 @@
+import{i as e}from"./preload-helper-xPQekRTU.js";import{o as t}from"./iframe-BRSvdda0.js";import{bt as n}from"./esm-CC4o7LAY.js";import{n as r,r as i,t as a}from"./blocks-DohMIFhc.js";function o(e){let t={a:`a`,h1:`h1`,h2:`h2`,li:`li`,ol:`ol`,p:`p`,strong:`strong`,table:`table`,tbody:`tbody`,td:`td`,th:`th`,thead:`thead`,tr:`tr`,ul:`ul`,...n(),...e.components};return(0,c.jsxs)(c.Fragment,{children:[(0,c.jsx)(a,{title:`Curve/Voor developers/Je werk testen`,name:`Overzicht`}),`
+`,(0,c.jsx)(t.h1,{id:`je-werk-testen`,children:`Je werk testen`}),`
+`,(0,c.jsx)(t.p,{children:`Eén tool dekt toegankelijkheid niet af. Automatische controle vindt ongeveer 40% van de echte WCAG-fouten. In dat deel dat wordt gemist zitten de meeste problemen die iemand daadwerkelijk in de weg zitten. Een pagina kan nul AXE-meldingen geven of een perfecte Lighthouse score, en toch onbruikbaar zijn. Maar daarom blijft het ook mensenwerk! Maar hoe fijn is het als het laaghangend fruit vroeg opgespoord wordt, zodat je je de rest van de tijd kunt focussen op het maken van een goede gebruiksvriendelijke website?`}),`
+`,(0,c.jsx)(t.h2,{id:`automatische-controle`,children:`Automatische controle`}),`
+`,(0,c.jsxs)(t.table,{children:[(0,c.jsx)(t.thead,{children:(0,c.jsxs)(t.tr,{children:[(0,c.jsx)(t.th,{children:`Wanneer`}),(0,c.jsx)(t.th,{children:`Hulpmiddel`}),(0,c.jsx)(t.th,{children:`Wat het opmerkt`})]})}),(0,c.jsxs)(t.tbody,{children:[(0,c.jsxs)(t.tr,{children:[(0,c.jsx)(t.td,{children:`Tijdens het schrijven en reviewen`}),(0,c.jsx)(t.td,{children:`Agent skill (voor wie LLM's gebruikt)`}),(0,c.jsx)(t.td,{children:`Verkeerd element, ontbrekende naam, overgeslagen koppen, weggehaalde focusstijlen`})]}),(0,c.jsxs)(t.tr,{children:[(0,c.jsx)(t.td,{children:`Bij opslaan en in pull requests`}),(0,c.jsx)(t.td,{children:`Linter`}),(0,c.jsx)(t.td,{children:`Ontbrekende labels en alt-teksten, klikafhandelaars op niet-knoppen, ARIA-fouten`})]}),(0,c.jsxs)(t.tr,{children:[(0,c.jsx)(t.td,{children:`Bij elke pull request`}),(0,c.jsx)(t.td,{children:`Geautomatiseerde tests + CI voor wie CI gebruikt`}),(0,c.jsx)(t.td,{children:`Terugval op belangrijke flows (formulieren, navigatie, dialogen)`})]}),(0,c.jsxs)(t.tr,{children:[(0,c.jsx)(t.td,{children:`Vlak voor je een nieuw scherm oplevert`}),(0,c.jsx)(t.td,{children:`Toetsenbord en screenreader voor wie toetsenbord en screenreader gebruikt`}),(0,c.jsx)(t.td,{children:`Focusvolgorde, skiplinks, koplogica, echt gebruik: dingen die axe niet ziet`})]})]})]}),`
+`,(0,c.jsx)(t.h2,{id:`waar-je-begint-als-je-nog-geen-werkwijze-hebt`,children:`Waar je begint als je nog geen werkwijze hebt`}),`
+`,(0,c.jsxs)(t.ol,{children:[`
+`,(0,c.jsxs)(t.li,{children:[`Installeer
+`,(0,c.jsx)(t.a,{href:`?path=/docs/curve-voor-developers-je-werk-testen--wanneer-je-gebruik-maakt-van-ai`,children:`de agent skill`}),` zodat nieuwe
+code dichter bij goed begint.`]}),`
+`,(0,c.jsxs)(t.li,{children:[`Zet de toegankelijkheidsregels van je linter aan.
+`,(0,c.jsx)(t.a,{href:`https://marketplace.visualstudio.com/items?itemName=deque-systems.vscode-axe-linter`,rel:`nofollow`,children:`Axe accessibility linter for Visual Studio Code`}),`
+`,(0,c.jsx)(t.a,{href:`https://www.24a11y.com/2017/reacts-accessibility-code-linter/`,rel:`nofollow`,children:`React's accessibility code linter`}),`
+`,(0,c.jsx)(t.a,{href:`https://plugins.jetbrains.com/plugin/19498-accessibility-linter`,rel:`nofollow`,children:`Jetbrains IDE's Accessibility Linter`}),`
+`,(0,c.jsx)(t.a,{href:`https://dev.to/believer/how-to-lint-html-using-css-5dc`,rel:`nofollow`,children:`How to lint HTML using CSS`})]}),`
+`,(0,c.jsx)(t.li,{children:(0,c.jsx)(t.a,{href:`?path=/docs/curve-voor-developers-je-werk-testen--handmatig-testen`,children:`Loop de feature die je bouwt één keer met het toetsenbord door.`})}),`
+`,(0,c.jsxs)(t.li,{children:[`Hang axe pas daarna in CI, zodat je niet begint met een muur aan bestaande meldingen.
+`,(0,c.jsx)(t.a,{href:`https://github.com/marketplace/axe-linter`,rel:`nofollow`,children:`Axe accessibility linter for GitHub Actions`}),`
+`,(0,c.jsx)(t.a,{href:`https://accesslint.com/`,rel:`nofollow`,children:`AccessLint`}),`
+`,(0,c.jsx)(t.a,{href:`https://github.com/GoogleChrome/accessibility-check`,rel:`nofollow`,children:`accessibility-check`}),`
+`,(0,c.jsx)(t.a,{href:`https://bolonio.medium.com/automating-the-accessibility-tests-of-your-source-code-with-github-actions-63590cdc6860#:~:text=Using%20GitHub%20Actions%20to%20automate%20accessibility%20tests&text=The%20first%20thing%20is%20to,main%20branch%20has%20that%20name`,rel:`nofollow`,children:`Using GitHub Actions to automate accessibility tests`})]}),`
+`]}),`
+`,(0,c.jsx)(t.p,{children:`Allerlei hulpmiddelen tegelijk invoeren op een bestaand product levert een lijst op die niemand leest. In deze volgorde toevoegen betekent dat elke nieuwe pull request iets beter is dan de vorige.`}),`
+`,(0,c.jsx)(t.h2,{id:`tips`,children:`Tips`}),`
+`,(0,c.jsxs)(t.ul,{children:[`
+`,(0,c.jsxs)(t.li,{children:[(0,c.jsx)(t.strong,{children:`Behandel meldingen als bugs, niet als ruis.`}),` Een toegankelijkheidspaneel dat altijd rood staat, leert het team om het te negeren. Dat is erger dan het niet hebben. Komt het team er niet goed uit? Neem dan contact op met het toegankelijkheidsteam!`]}),`
+`,(0,c.jsxs)(t.li,{children:[(0,c.jsx)(t.strong,{children:`Laat de build niet struikelen over je bestaande achterstand.`}),` Laat hem falen op nieuwe fouten in de code die wordt aangeraakt, en houd bekende problemen apart bij. Een geblokkeerde pipeline die iedereen omzeilt, beschermt niemand.`]}),`
+`]})]})}function s(e={}){let{wrapper:t}={...n(),...e.components};return t?(0,c.jsx)(t,{...e,children:(0,c.jsx)(o,{...e})}):o(e)}var c;e((()=>{c=t(),i(),r()}))();export{s as default};
