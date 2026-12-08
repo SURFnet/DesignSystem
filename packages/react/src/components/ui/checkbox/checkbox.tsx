@@ -1,7 +1,7 @@
 'use client';
 
 import { Checkbox as CheckboxPrimitive } from '@base-ui/react/checkbox';
-import { CheckIcon } from '@phosphor-icons/react';
+import { CheckIcon, MinusIcon } from '@phosphor-icons/react';
 
 import { cn } from '@/lib/utils';
 import { useAriaRequired } from '@/components/ui/field/field-context';
@@ -18,9 +18,13 @@ function Checkbox({ className, ...props }: CheckboxPrimitive.Root.Props) {
       className={cn(styles.checkbox, className)}
       {...props}
     >
-      <CheckboxPrimitive.Indicator data-slot="checkbox-indicator" className={styles.indicator}>
-        <CheckIcon />
-      </CheckboxPrimitive.Indicator>
+      <CheckboxPrimitive.Indicator
+        data-slot="checkbox-indicator"
+        className={styles.indicator}
+        render={(indicatorProps, state) => (
+          <span {...indicatorProps}>{state.indeterminate ? <MinusIcon /> : <CheckIcon />}</span>
+        )}
+      />
     </CheckboxPrimitive.Root>
   );
 }
