@@ -772,6 +772,62 @@
         "change": null
       }
     },
+    "curve-filter.show-more": {
+      "component": "CurveFilter",
+      "kind": "zichtbaar",
+      "description": "Knop onder de eerste opties van een filter, die de rest toont.",
+      "text": { "en": "Show more", "nl": "Toon meer" },
+      "angular": null,
+      "react": { "where": "CurveFilterShowMore", "change": "`children`" }
+    },
+    "curve-filter.show-less": {
+      "component": "CurveFilter",
+      "kind": "zichtbaar",
+      "description": "Dezelfde knop als curve-filter.show-more, als alle opties getoond worden. Verbergt de opties na de eerste weer.",
+      "text": { "en": "Show less", "nl": "Toon minder" },
+      "angular": null,
+      "react": { "where": "CurveFilterShowMore", "change": "`children`" }
+    },
+    "curve-filter.clear": {
+      "component": "CurveFilter",
+      "kind": "zichtbaar",
+      "description": "Knop die alle gekozen filters wist.",
+      "text": { "en": "Clear filters", "nl": "Wis filters" },
+      "angular": null,
+      "react": { "where": "CurveFilterClear", "change": "`children`" }
+    },
+    "curve-filter.skip-to-results": {
+      "component": "CurveFilter",
+      "kind": "zichtbaar",
+      "description": "Skiplink na een filtergroep, die naar de resultaten gaat. Alleen zichtbaar met focus.",
+      "text": { "en": "Skip to results", "nl": "Ga naar resultaten" },
+      "angular": null,
+      "react": { "where": "CurveFilterSkipLink", "change": "`children`" }
+    },
+    "curve-filter.chip-remove": {
+      "component": "CurveFilter",
+      "kind": "screenreader",
+      "description": "Voor de tekst van een filterchip, zodat een screenreader zegt wat de knop doet: \"Verwijder filter Taal: Nederlands\".",
+      "text": { "en": "Remove filter", "nl": "Verwijder filter" },
+      "angular": null,
+      "react": { "where": "CurveFilterChip", "change": "prop `srOnlyText`" }
+    },
+    "curve-filter.count": {
+      "component": "CurveFilter",
+      "kind": "zichtbaar",
+      "description": "Het aantal gekozen filters, zoals in \"Filters (3)\". {count} wordt het aantal.",
+      "text": { "en": "({count})", "nl": "({count})" },
+      "angular": null,
+      "react": { "where": "CurveFilterCount", "change": "`children`, een functie van het aantal" }
+    },
+    "curve-filter.sheet-trigger": {
+      "component": "CurveFilter",
+      "kind": "zichtbaar",
+      "description": "Knop die de filters opent in een sheet, voor kleine schermen.",
+      "text": { "en": "Filters", "nl": "Filters" },
+      "angular": null,
+      "react": { "where": "CurveFilterSheetTrigger", "change": "`children`" }
+    },
     "curve-page-header.more-actions": {
       "component": "CurvePageHeader",
       "kind": "screenreader",
