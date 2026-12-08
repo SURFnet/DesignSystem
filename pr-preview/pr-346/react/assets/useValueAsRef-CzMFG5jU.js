@@ -1,1 +1,0 @@
-import{i as e}from"./preload-helper-xPQekRTU.js";import{i as t,r as n}from"./formatErrorMessage-Um6sMeni.js";import{v as r,y as i}from"./useRenderElement-BLRekOW_.js";function a(e){let n=i(o,e).current;return n.next=e,t(n.effect),n}function o(e){let t={current:e,next:e,effect:()=>{t.current=t.next}};return t}var s=e((()=>{n(),r()}));export{a as n,s as t};
