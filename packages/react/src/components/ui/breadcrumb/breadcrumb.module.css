@@ -6,7 +6,7 @@
   font-size: 0.875rem;
   line-height: 1.25rem;
   overflow-wrap: break-word;
-  color: var(--foreground-subtle);
+  color: var(--fg-subtle);
 }
 
 @media (min-width: 640px) {
@@ -26,12 +26,12 @@
 }
 
 .link:hover {
-  color: var(--foreground);
+  color: var(--fg);
 }
 
 .page {
   font-weight: 400;
-  color: var(--foreground);
+  color: var(--fg);
 }
 
 .separator svg {

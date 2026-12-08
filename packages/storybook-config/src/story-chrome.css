@@ -420,8 +420,8 @@
 .border-border-field {
   border-color: var(--border-field);
 }
-.border-theme-background-primary {
-  border-color: var(--theme-background-primary);
+.border-theme-bg-primary {
+  border-color: var(--theme-bg-primary);
 }
 .last\:border-b-0:last-child {
   border-bottom-width: 0;
@@ -445,10 +445,10 @@
   box-shadow: var(--shadow-md, 0 4px 6px -1px rgb(0 0 0 / 0.1));
 }
 .ring-1 {
-  box-shadow: 0 0 0 1px color-mix(in oklch, var(--foreground) 10%, transparent);
+  box-shadow: 0 0 0 1px color-mix(in oklch, var(--fg) 10%, transparent);
 }
-.ring-foreground\/10 {
-  box-shadow: 0 0 0 1px color-mix(in oklch, var(--foreground) 10%, transparent);
+.ring-fg\/10 {
+  box-shadow: 0 0 0 1px color-mix(in oklch, var(--fg) 10%, transparent);
 }
 
 /* -- size (square icons) -- */
@@ -534,11 +534,11 @@
 }
 
 /* -- semantic backgrounds (story-only modifiers) -- */
-.bg-background-base {
-  background-color: var(--background-base);
+.bg-bg-base {
+  background-color: var(--bg-base);
 }
 .bg-destructive\/90 {
-  background-color: color-mix(in oklch, var(--background-danger) 90%, transparent);
+  background-color: color-mix(in oklch, var(--bg-danger) 90%, transparent);
 }
 .bg-linear-to-b {
   background-image: linear-gradient(
@@ -547,11 +547,11 @@
     var(--gradient-to, transparent)
   );
 }
-.from-background-base\/50 {
-  --gradient-from: color-mix(in oklch, var(--background-base) 50%, transparent);
+.from-bg-base\/50 {
+  --gradient-from: color-mix(in oklch, var(--bg-base) 50%, transparent);
 }
-.to-background-base {
-  --gradient-to: var(--background-base);
+.to-bg-base {
+  --gradient-to: var(--bg-base);
 }
 
 .story-nav-featured {
@@ -563,8 +563,8 @@
   border-radius: var(--radius-md, calc(var(--radius, 0.625rem) * 0.8));
   background: linear-gradient(
     to bottom,
-    color-mix(in oklch, var(--background-base) 50%, transparent),
-    var(--background-base)
+    color-mix(in oklch, var(--bg-base) 50%, transparent),
+    var(--bg-base)
   );
   padding: calc(var(--spacing, 0.25rem) * 4);
   text-decoration: none;
@@ -616,8 +616,8 @@
   padding-left: calc(var(--spacing, 0.25rem) * 1) !important;
 }
 .bg-destructive\/90\! {
-  background-color: color-mix(in oklab, var(--background-danger) 90%, transparent) !important;
+  background-color: color-mix(in oklab, var(--bg-danger) 90%, transparent) !important;
 }
-.bg-background-section {
-  background-color: var(--background-section);
+.bg-bg-section {
+  background-color: var(--bg-section);
 }

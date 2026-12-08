@@ -57,7 +57,7 @@
 .curve-accordion-trigger [data-slot='accordion-trigger-icon'] {
   margin-inline-start: auto;
   font-size: calc(var(--spacing, 0.25rem) * 4);
-  color: var(--foreground-subtle) !important;
+  color: var(--fg-subtle) !important;
 }
 
 .curve-accordion-icon {
@@ -99,7 +99,7 @@
 }
 
 .curve-accordion-content-inner a:hover {
-  color: var(--foreground);
+  color: var(--fg);
 }
 
 .curve-accordion-content-inner p:not(:last-child) {

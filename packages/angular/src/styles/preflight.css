@@ -295,12 +295,12 @@ textarea,
 }
 
 /*
-  Set the default placeholder color to the Curve `--foreground-placeholder` token (replaces Tailwind's
+  Set the default placeholder color to the Curve `--fg-placeholder` token (replaces Tailwind's
   `color-mix(…)` with `currentcolor` default).
 */
 
 ::placeholder {
-  color: var(--foreground-placeholder);
+  color: var(--fg-placeholder);
 }
 
 /*

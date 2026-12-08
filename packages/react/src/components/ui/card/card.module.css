@@ -5,13 +5,13 @@
   gap: var(--card-spacing);
   overflow: hidden;
   border-radius: var(--radius-xl, calc(var(--radius, 0.625rem) * 1.4));
-  background-color: var(--background-raised);
+  background-color: var(--bg-raised);
   padding-block: var(--card-spacing);
   font-size: 0.875rem;
   line-height: 1.25rem;
-  color: var(--foreground);
+  color: var(--fg);
   box-shadow: var(--shadow-xs, 0 1px 2px 0 rgb(0 0 0 / 0.05));
-  outline: 1px solid color-mix(in oklch, var(--foreground) 10%, transparent);
+  outline: 1px solid color-mix(in oklch, var(--fg) 10%, transparent);
 }
 
 .card[data-size='sm'] {
@@ -67,7 +67,7 @@
 
 .description {
   font-size: 0.875rem;
-  color: var(--foreground-subtle);
+  color: var(--fg-subtle);
 }
 
 .action {

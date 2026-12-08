@@ -5,47 +5,47 @@
  */
 
 /* -- text-* -- */
-.text-background-panel {
-  color: var(--background-panel);
+.text-bg-panel {
+  color: var(--bg-panel);
 }
-.text-foreground {
-  color: var(--foreground);
+.text-fg {
+  color: var(--fg);
 }
-.text-background-raised {
-  color: var(--background-raised);
+.text-bg-raised {
+  color: var(--bg-raised);
 }
-.text-theme-background-primary {
-  color: var(--theme-background-primary);
+.text-theme-bg-primary {
+  color: var(--theme-bg-primary);
 }
-.text-theme-foreground-on-primary {
-  color: var(--theme-foreground-on-primary);
+.text-theme-fg-on-primary {
+  color: var(--theme-fg-on-primary);
 }
-.text-theme-foreground-primary {
-  color: var(--theme-foreground-primary);
+.text-theme-fg-primary {
+  color: var(--theme-fg-primary);
 }
-.text-theme-background-secondary {
-  color: var(--theme-background-secondary);
+.text-theme-bg-secondary {
+  color: var(--theme-bg-secondary);
 }
-.text-theme-foreground-on-secondary {
-  color: var(--theme-foreground-on-secondary);
+.text-theme-fg-on-secondary {
+  color: var(--theme-fg-on-secondary);
 }
-.text-background-base {
-  color: var(--background-base);
+.text-bg-base {
+  color: var(--bg-base);
 }
-.text-foreground-subtle {
-  color: var(--foreground-subtle);
+.text-fg-subtle {
+  color: var(--fg-subtle);
 }
-.text-background-selected {
-  color: var(--background-selected);
+.text-bg-selected {
+  color: var(--bg-selected);
 }
-.text-foreground-on-selected {
-  color: var(--foreground-on-selected);
+.text-fg-on-selected {
+  color: var(--fg-on-selected);
 }
 .text-destructive {
-  color: var(--foreground-danger);
+  color: var(--fg-danger);
 }
-.text-foreground-on-danger {
-  color: var(--foreground-on-danger);
+.text-fg-on-danger {
+  color: var(--fg-on-danger);
 }
 .text-border {
   color: var(--border);
@@ -72,141 +72,141 @@
   color: var(--chart-5);
 }
 
-.text-background-field {
-  color: var(--background-field);
+.text-bg-field {
+  color: var(--bg-field);
 }
-.text-background-inverse {
-  color: var(--background-inverse);
+.text-bg-inverse {
+  color: var(--bg-inverse);
 }
-.text-theme-background-primary-subtle {
-  color: var(--theme-background-primary-subtle);
+.text-theme-bg-primary-subtle {
+  color: var(--theme-bg-primary-subtle);
 }
-.text-theme-background-primary-hover {
-  color: var(--theme-background-primary-hover);
+.text-theme-bg-primary-hover {
+  color: var(--theme-bg-primary-hover);
 }
-.text-theme-background-primary-pressed {
-  color: var(--theme-background-primary-pressed);
+.text-theme-bg-primary-pressed {
+  color: var(--theme-bg-primary-pressed);
 }
-.text-theme-background-secondary-hover {
-  color: var(--theme-background-secondary-hover);
+.text-theme-bg-secondary-hover {
+  color: var(--theme-bg-secondary-hover);
 }
-.text-theme-background-secondary-pressed {
-  color: var(--theme-background-secondary-pressed);
+.text-theme-bg-secondary-pressed {
+  color: var(--theme-bg-secondary-pressed);
 }
-.text-background-info {
-  color: var(--background-info);
+.text-bg-info {
+  color: var(--bg-info);
 }
-.text-background-info-hover {
-  color: var(--background-info-hover);
+.text-bg-info-hover {
+  color: var(--bg-info-hover);
 }
-.text-background-info-subtle {
-  color: var(--background-info-subtle);
+.text-bg-info-subtle {
+  color: var(--bg-info-subtle);
 }
-.text-background-info-subtle-hover {
-  color: var(--background-info-subtle-hover);
+.text-bg-info-subtle-hover {
+  color: var(--bg-info-subtle-hover);
 }
-.text-background-success {
-  color: var(--background-success);
+.text-bg-success {
+  color: var(--bg-success);
 }
-.text-background-success-hover {
-  color: var(--background-success-hover);
+.text-bg-success-hover {
+  color: var(--bg-success-hover);
 }
-.text-background-success-subtle {
-  color: var(--background-success-subtle);
+.text-bg-success-subtle {
+  color: var(--bg-success-subtle);
 }
-.text-background-success-subtle-hover {
-  color: var(--background-success-subtle-hover);
+.text-bg-success-subtle-hover {
+  color: var(--bg-success-subtle-hover);
 }
-.text-background-warning {
-  color: var(--background-warning);
+.text-bg-warning {
+  color: var(--bg-warning);
 }
-.text-background-warning-hover {
-  color: var(--background-warning-hover);
+.text-bg-warning-hover {
+  color: var(--bg-warning-hover);
 }
-.text-background-warning-subtle {
-  color: var(--background-warning-subtle);
+.text-bg-warning-subtle {
+  color: var(--bg-warning-subtle);
 }
-.text-background-warning-subtle-hover {
-  color: var(--background-warning-subtle-hover);
+.text-bg-warning-subtle-hover {
+  color: var(--bg-warning-subtle-hover);
 }
-.text-background-danger {
-  color: var(--background-danger);
+.text-bg-danger {
+  color: var(--bg-danger);
 }
-.text-background-danger-hover {
-  color: var(--background-danger-hover);
+.text-bg-danger-hover {
+  color: var(--bg-danger-hover);
 }
-.text-background-danger-pressed {
-  color: var(--background-danger-pressed);
+.text-bg-danger-pressed {
+  color: var(--bg-danger-pressed);
 }
-.text-background-danger-subtle {
-  color: var(--background-danger-subtle);
+.text-bg-danger-subtle {
+  color: var(--bg-danger-subtle);
 }
-.text-background-danger-subtle-hover {
-  color: var(--background-danger-subtle-hover);
+.text-bg-danger-subtle-hover {
+  color: var(--bg-danger-subtle-hover);
 }
 .text-border-strong {
   color: var(--border-strong);
 }
-.text-foreground-placeholder {
-  color: var(--foreground-placeholder);
+.text-fg-placeholder {
+  color: var(--fg-placeholder);
 }
-.text-foreground-disabled {
-  color: var(--foreground-disabled);
+.text-fg-disabled {
+  color: var(--fg-disabled);
 }
-.text-foreground-on-inverse {
-  color: var(--foreground-on-inverse);
+.text-fg-on-inverse {
+  color: var(--fg-on-inverse);
 }
-.text-foreground-info {
-  color: var(--foreground-info);
+.text-fg-info {
+  color: var(--fg-info);
 }
-.text-foreground-on-info {
-  color: var(--foreground-on-info);
+.text-fg-on-info {
+  color: var(--fg-on-info);
 }
-.text-foreground-on-info-subtle {
-  color: var(--foreground-on-info-subtle);
+.text-fg-on-info-subtle {
+  color: var(--fg-on-info-subtle);
 }
-.text-foreground-success {
-  color: var(--foreground-success);
+.text-fg-success {
+  color: var(--fg-success);
 }
-.text-foreground-on-success {
-  color: var(--foreground-on-success);
+.text-fg-on-success {
+  color: var(--fg-on-success);
 }
-.text-foreground-on-success-subtle {
-  color: var(--foreground-on-success-subtle);
+.text-fg-on-success-subtle {
+  color: var(--fg-on-success-subtle);
 }
-.text-foreground-warning {
-  color: var(--foreground-warning);
+.text-fg-warning {
+  color: var(--fg-warning);
 }
-.text-foreground-on-warning {
-  color: var(--foreground-on-warning);
+.text-fg-on-warning {
+  color: var(--fg-on-warning);
 }
-.text-foreground-on-warning-subtle {
-  color: var(--foreground-on-warning-subtle);
+.text-fg-on-warning-subtle {
+  color: var(--fg-on-warning-subtle);
 }
-.text-foreground-danger {
-  color: var(--foreground-danger);
+.text-fg-danger {
+  color: var(--fg-danger);
 }
-.text-foreground-on-danger-subtle {
-  color: var(--foreground-on-danger-subtle);
+.text-fg-on-danger-subtle {
+  color: var(--fg-on-danger-subtle);
 }
 .text-ring-offset {
   color: var(--ring-offset);
 }
 
-.text-background-section {
-  color: var(--background-section);
+.text-bg-section {
+  color: var(--bg-section);
 }
-.text-background-element {
-  color: var(--background-element);
+.text-bg-element {
+  color: var(--bg-element);
 }
-.text-background-hover {
-  color: var(--background-hover);
+.text-bg-hover {
+  color: var(--bg-hover);
 }
-.text-background-pressed {
-  color: var(--background-pressed);
+.text-bg-pressed {
+  color: var(--bg-pressed);
 }
-.text-background-selected-hover {
-  color: var(--background-selected-hover);
+.text-bg-selected-hover {
+  color: var(--bg-selected-hover);
 }
 .text-border-strong-hover {
   color: var(--border-strong-hover);
@@ -222,47 +222,47 @@
 }
 
 /* -- bg-* -- */
-.bg-background-panel {
-  background-color: var(--background-panel);
+.bg-bg-panel {
+  background-color: var(--bg-panel);
 }
-.bg-foreground {
-  background-color: var(--foreground);
+.bg-fg {
+  background-color: var(--fg);
 }
-.bg-background-raised {
-  background-color: var(--background-raised);
+.bg-bg-raised {
+  background-color: var(--bg-raised);
 }
-.bg-theme-background-primary {
-  background-color: var(--theme-background-primary);
+.bg-theme-bg-primary {
+  background-color: var(--theme-bg-primary);
 }
-.bg-theme-foreground-on-primary {
-  background-color: var(--theme-foreground-on-primary);
+.bg-theme-fg-on-primary {
+  background-color: var(--theme-fg-on-primary);
 }
-.bg-theme-foreground-primary {
-  background-color: var(--theme-foreground-primary);
+.bg-theme-fg-primary {
+  background-color: var(--theme-fg-primary);
 }
-.bg-theme-background-secondary {
-  background-color: var(--theme-background-secondary);
+.bg-theme-bg-secondary {
+  background-color: var(--theme-bg-secondary);
 }
-.bg-theme-foreground-on-secondary {
-  background-color: var(--theme-foreground-on-secondary);
+.bg-theme-fg-on-secondary {
+  background-color: var(--theme-fg-on-secondary);
 }
-.bg-background-base {
-  background-color: var(--background-base);
+.bg-bg-base {
+  background-color: var(--bg-base);
 }
-.bg-foreground-subtle {
-  background-color: var(--foreground-subtle);
+.bg-fg-subtle {
+  background-color: var(--fg-subtle);
 }
-.bg-background-selected {
-  background-color: var(--background-selected);
+.bg-bg-selected {
+  background-color: var(--bg-selected);
 }
-.bg-foreground-on-selected {
-  background-color: var(--foreground-on-selected);
+.bg-fg-on-selected {
+  background-color: var(--fg-on-selected);
 }
 .bg-destructive {
-  background-color: var(--background-danger);
+  background-color: var(--bg-danger);
 }
-.bg-foreground-on-danger {
-  background-color: var(--foreground-on-danger);
+.bg-fg-on-danger {
+  background-color: var(--fg-on-danger);
 }
 .bg-border {
   background-color: var(--border);
@@ -289,141 +289,141 @@
   background-color: var(--chart-5);
 }
 
-.bg-background-field {
-  background-color: var(--background-field);
+.bg-bg-field {
+  background-color: var(--bg-field);
 }
-.bg-background-inverse {
-  background-color: var(--background-inverse);
+.bg-bg-inverse {
+  background-color: var(--bg-inverse);
 }
-.bg-theme-background-primary-subtle {
-  background-color: var(--theme-background-primary-subtle);
+.bg-theme-bg-primary-subtle {
+  background-color: var(--theme-bg-primary-subtle);
 }
-.bg-theme-background-primary-hover {
-  background-color: var(--theme-background-primary-hover);
+.bg-theme-bg-primary-hover {
+  background-color: var(--theme-bg-primary-hover);
 }
-.bg-theme-background-primary-pressed {
-  background-color: var(--theme-background-primary-pressed);
+.bg-theme-bg-primary-pressed {
+  background-color: var(--theme-bg-primary-pressed);
 }
-.bg-theme-background-secondary-hover {
-  background-color: var(--theme-background-secondary-hover);
+.bg-theme-bg-secondary-hover {
+  background-color: var(--theme-bg-secondary-hover);
 }
-.bg-theme-background-secondary-pressed {
-  background-color: var(--theme-background-secondary-pressed);
+.bg-theme-bg-secondary-pressed {
+  background-color: var(--theme-bg-secondary-pressed);
 }
-.bg-background-info {
-  background-color: var(--background-info);
+.bg-bg-info {
+  background-color: var(--bg-info);
 }
-.bg-background-info-hover {
-  background-color: var(--background-info-hover);
+.bg-bg-info-hover {
+  background-color: var(--bg-info-hover);
 }
-.bg-background-info-subtle {
-  background-color: var(--background-info-subtle);
+.bg-bg-info-subtle {
+  background-color: var(--bg-info-subtle);
 }
-.bg-background-info-subtle-hover {
-  background-color: var(--background-info-subtle-hover);
+.bg-bg-info-subtle-hover {
+  background-color: var(--bg-info-subtle-hover);
 }
-.bg-background-success {
-  background-color: var(--background-success);
+.bg-bg-success {
+  background-color: var(--bg-success);
 }
-.bg-background-success-hover {
-  background-color: var(--background-success-hover);
+.bg-bg-success-hover {
+  background-color: var(--bg-success-hover);
 }
-.bg-background-success-subtle {
-  background-color: var(--background-success-subtle);
+.bg-bg-success-subtle {
+  background-color: var(--bg-success-subtle);
 }
-.bg-background-success-subtle-hover {
-  background-color: var(--background-success-subtle-hover);
+.bg-bg-success-subtle-hover {
+  background-color: var(--bg-success-subtle-hover);
 }
-.bg-background-warning {
-  background-color: var(--background-warning);
+.bg-bg-warning {
+  background-color: var(--bg-warning);
 }
-.bg-background-warning-hover {
-  background-color: var(--background-warning-hover);
+.bg-bg-warning-hover {
+  background-color: var(--bg-warning-hover);
 }
-.bg-background-warning-subtle {
-  background-color: var(--background-warning-subtle);
+.bg-bg-warning-subtle {
+  background-color: var(--bg-warning-subtle);
 }
-.bg-background-warning-subtle-hover {
-  background-color: var(--background-warning-subtle-hover);
+.bg-bg-warning-subtle-hover {
+  background-color: var(--bg-warning-subtle-hover);
 }
-.bg-background-danger {
-  background-color: var(--background-danger);
+.bg-bg-danger {
+  background-color: var(--bg-danger);
 }
-.bg-background-danger-hover {
-  background-color: var(--background-danger-hover);
+.bg-bg-danger-hover {
+  background-color: var(--bg-danger-hover);
 }
-.bg-background-danger-pressed {
-  background-color: var(--background-danger-pressed);
+.bg-bg-danger-pressed {
+  background-color: var(--bg-danger-pressed);
 }
-.bg-background-danger-subtle {
-  background-color: var(--background-danger-subtle);
+.bg-bg-danger-subtle {
+  background-color: var(--bg-danger-subtle);
 }
-.bg-background-danger-subtle-hover {
-  background-color: var(--background-danger-subtle-hover);
+.bg-bg-danger-subtle-hover {
+  background-color: var(--bg-danger-subtle-hover);
 }
 .bg-border-strong {
   background-color: var(--border-strong);
 }
-.bg-foreground-placeholder {
-  background-color: var(--foreground-placeholder);
+.bg-fg-placeholder {
+  background-color: var(--fg-placeholder);
 }
-.bg-foreground-disabled {
-  background-color: var(--foreground-disabled);
+.bg-fg-disabled {
+  background-color: var(--fg-disabled);
 }
-.bg-foreground-on-inverse {
-  background-color: var(--foreground-on-inverse);
+.bg-fg-on-inverse {
+  background-color: var(--fg-on-inverse);
 }
-.bg-foreground-info {
-  background-color: var(--foreground-info);
+.bg-fg-info {
+  background-color: var(--fg-info);
 }
-.bg-foreground-on-info {
-  background-color: var(--foreground-on-info);
+.bg-fg-on-info {
+  background-color: var(--fg-on-info);
 }
-.bg-foreground-on-info-subtle {
-  background-color: var(--foreground-on-info-subtle);
+.bg-fg-on-info-subtle {
+  background-color: var(--fg-on-info-subtle);
 }
-.bg-foreground-success {
-  background-color: var(--foreground-success);
+.bg-fg-success {
+  background-color: var(--fg-success);
 }
-.bg-foreground-on-success {
-  background-color: var(--foreground-on-success);
+.bg-fg-on-success {
+  background-color: var(--fg-on-success);
 }
-.bg-foreground-on-success-subtle {
-  background-color: var(--foreground-on-success-subtle);
+.bg-fg-on-success-subtle {
+  background-color: var(--fg-on-success-subtle);
 }
-.bg-foreground-warning {
-  background-color: var(--foreground-warning);
+.bg-fg-warning {
+  background-color: var(--fg-warning);
 }
-.bg-foreground-on-warning {
-  background-color: var(--foreground-on-warning);
+.bg-fg-on-warning {
+  background-color: var(--fg-on-warning);
 }
-.bg-foreground-on-warning-subtle {
-  background-color: var(--foreground-on-warning-subtle);
+.bg-fg-on-warning-subtle {
+  background-color: var(--fg-on-warning-subtle);
 }
-.bg-foreground-danger {
-  background-color: var(--foreground-danger);
+.bg-fg-danger {
+  background-color: var(--fg-danger);
 }
-.bg-foreground-on-danger-subtle {
-  background-color: var(--foreground-on-danger-subtle);
+.bg-fg-on-danger-subtle {
+  background-color: var(--fg-on-danger-subtle);
 }
 .bg-ring-offset {
   background-color: var(--ring-offset);
 }
 
-.bg-background-section {
-  background-color: var(--background-section);
+.bg-bg-section {
+  background-color: var(--bg-section);
 }
-.bg-background-element {
-  background-color: var(--background-element);
+.bg-bg-element {
+  background-color: var(--bg-element);
 }
-.bg-background-hover {
-  background-color: var(--background-hover);
+.bg-bg-hover {
+  background-color: var(--bg-hover);
 }
-.bg-background-pressed {
-  background-color: var(--background-pressed);
+.bg-bg-pressed {
+  background-color: var(--bg-pressed);
 }
-.bg-background-selected-hover {
-  background-color: var(--background-selected-hover);
+.bg-bg-selected-hover {
+  background-color: var(--bg-selected-hover);
 }
 .bg-border-strong-hover {
   background-color: var(--border-strong-hover);
@@ -448,8 +448,8 @@
 .border-border-focus {
   border-color: var(--border-focus);
 }
-.border-theme-background-primary {
-  border-color: var(--theme-background-primary);
+.border-theme-bg-primary {
+  border-color: var(--theme-bg-primary);
 }
 .border-destructive {
   border-color: var(--border-danger);

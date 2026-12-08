@@ -36,7 +36,7 @@ type Story = StoryObj<typeof meta>;
 /** The default aspect ratio — tweak `ratio` via the controls. */
 export const Default: Story = {
   render: (args) => (
-    <AspectRatio {...args} className="w-80 overflow-hidden rounded-lg bg-background-base">
+    <AspectRatio {...args} className="w-80 overflow-hidden rounded-lg bg-bg-base">
       <img
         src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&q=80"
         alt="Mountain landscape"
@@ -60,16 +60,14 @@ export const Ratios: Story = {
         ] as const
       ).map(({ ratio, label }) => (
         <figure key={label} className="w-40">
-          <AspectRatio ratio={ratio} className="overflow-hidden rounded-lg bg-background-base">
+          <AspectRatio ratio={ratio} className="overflow-hidden rounded-lg bg-bg-base">
             <img
               src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&q=80"
               alt={label}
               className="size-full object-cover"
             />
           </AspectRatio>
-          <figcaption className="mt-1 text-center text-xs text-foreground-subtle">
-            {label}
-          </figcaption>
+          <figcaption className="mt-1 text-center text-xs text-fg-subtle">{label}</figcaption>
         </figure>
       ))}
     </div>
@@ -85,7 +83,7 @@ export const InCard: Story = {
         <CardDescription>A 16/9 image constrained by AspectRatio.</CardDescription>
       </CardHeader>
       <CardContent>
-        <AspectRatio {...args} className="overflow-hidden rounded-lg bg-background-base">
+        <AspectRatio {...args} className="overflow-hidden rounded-lg bg-bg-base">
           <img
             src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=800&q=80"
             alt="Mountain range at sunrise"

@@ -46,7 +46,7 @@ export const Sizes: Story = {
 /** Paired with text, inline, for a lightweight loading message. */
 export const WithLabel: Story = {
   render: () => (
-    <div className="flex items-center gap-2 text-sm text-foreground-subtle">
+    <div className="flex items-center gap-2 text-sm text-fg-subtle">
       <Spinner />
       Loading…
     </div>
@@ -73,7 +73,7 @@ export const CardLoading: Story = {
   render: () => (
     <Card className="w-64">
       <CardContent className="flex items-center justify-center py-10">
-        <Spinner className="size-6 text-foreground-subtle" />
+        <Spinner className="size-6 text-fg-subtle" />
       </CardContent>
     </Card>
   ),

@@ -11,7 +11,7 @@
 }
 
 .curve-field[data-matches-spartan-invalid='true'] {
-  color: var(--foreground-danger);
+  color: var(--fg-danger);
 }
 
 /* Vertical: controls stretch. */
@@ -106,18 +106,18 @@
   font-size: 0.875rem;
   line-height: 1;
   font-weight: 400;
-  color: var(--foreground-subtle);
+  color: var(--fg-subtle);
 }
 
 .curve-field-label:has(:is([data-state='checked'], [data-checked]:not([data-checked='false']))) {
-  border-color: color-mix(in oklab, var(--theme-background-primary) 30%, transparent);
-  background-color: var(--theme-background-primary-subtle);
+  border-color: color-mix(in oklab, var(--theme-bg-primary) 30%, transparent);
+  background-color: var(--theme-bg-primary-subtle);
 }
 
 .dark
   .curve-field-label:has(:is([data-state='checked'], [data-checked]:not([data-checked='false']))) {
-  border-color: color-mix(in oklab, var(--theme-background-primary) 20%, transparent);
-  background-color: var(--theme-background-primary-subtle);
+  border-color: color-mix(in oklab, var(--theme-bg-primary) 20%, transparent);
+  background-color: var(--theme-bg-primary-subtle);
 }
 
 /* A label wrapping a whole field becomes a selectable card. */
@@ -152,7 +152,7 @@
   font-size: 0.875rem;
   line-height: 1.5;
   font-weight: 400;
-  color: var(--foreground-subtle);
+  color: var(--fg-subtle);
 }
 
 .curve-field-description:nth-last-child(2) {
@@ -177,14 +177,14 @@
 }
 
 .curve-field-description > a:hover {
-  color: var(--theme-background-primary);
+  color: var(--theme-bg-primary);
 }
 
 .curve-field-error {
   font-size: 0.875rem;
   line-height: 1.25rem;
   font-weight: 400;
-  color: var(--foreground-danger);
+  color: var(--fg-danger);
 }
 
 .curve-field-error:not([hidden]) {
@@ -281,9 +281,9 @@
   display: block;
   width: fit-content;
   margin-inline: auto;
-  background-color: var(--background-panel);
+  background-color: var(--bg-panel);
   padding-inline: calc(var(--spacing, 0.25rem) * 2);
-  color: var(--foreground-subtle);
+  color: var(--fg-subtle);
 }
 
 /* CURVE: the legend isn't a flex row like the label, so the suffix needs its own 4px gap (issue #144). */

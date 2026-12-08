@@ -53,11 +53,11 @@ export const Horizontal: Story = {
       <div className="flex w-max gap-4 p-4">
         {['Ornella Binni', 'Tom Byrom', 'Vladimir Malyavko'].map((artist) => (
           <figure key={artist} className="shrink-0">
-            <div className="flex aspect-[3/4] h-40 items-center justify-center rounded-md bg-background-base text-xs text-foreground-subtle">
+            <div className="flex aspect-[3/4] h-40 items-center justify-center rounded-md bg-bg-base text-xs text-fg-subtle">
               Artwork
             </div>
-            <figcaption className="pt-2 text-xs text-foreground-subtle">
-              Photo by <span className="font-semibold text-foreground">{artist}</span>
+            <figcaption className="pt-2 text-xs text-fg-subtle">
+              Photo by <span className="font-semibold text-fg">{artist}</span>
             </figcaption>
           </figure>
         ))}

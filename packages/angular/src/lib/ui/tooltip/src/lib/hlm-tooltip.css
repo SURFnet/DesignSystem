@@ -7,12 +7,12 @@
   width: fit-content;
   transform-origin: var(--radix-tooltip-content-transform-origin);
   border-radius: var(--radius-md, calc(var(--radius, 0.625rem) * 0.8));
-  background-color: var(--background-inverse);
+  background-color: var(--bg-inverse);
   padding: calc(var(--spacing, 0.25rem) * 1.5) calc(var(--spacing, 0.25rem) * 3);
   font-size: 0.75rem;
   line-height: 1rem;
   text-wrap: balance;
-  color: var(--foreground-on-inverse);
+  color: var(--fg-on-inverse);
 }
 
 .curve-tooltip-arrow {
@@ -62,8 +62,8 @@
   translate: 0 calc(-50% - 2px);
   rotate: 45deg;
   border-radius: 2px;
-  background-color: var(--background-inverse);
-  fill: var(--background-inverse);
+  background-color: var(--bg-inverse);
+  fill: var(--bg-inverse);
 }
 
 /*

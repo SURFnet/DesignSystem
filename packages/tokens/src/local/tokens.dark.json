@@ -1,8 +1,8 @@
 {
   "$description": "Dark-mode values for the local tokens in tokens.json.",
   "border": { "$type": "color", "$value": "rgba(255, 255, 255, 0.1)" },
-  "background-section": { "$type": "color", "$value": "rgba(255, 255, 255, 0.05)" },
-  "background-element": { "$type": "color", "$value": "rgba(255, 255, 255, 0.18)" },
-  "background-hover": { "$type": "color", "$value": "rgba(255, 255, 255, 0.08)" },
-  "background-pressed": { "$type": "color", "$value": "rgba(255, 255, 255, 0.14)" }
+  "bg-section": { "$type": "color", "$value": "rgba(255, 255, 255, 0.05)" },
+  "bg-element": { "$type": "color", "$value": "rgba(255, 255, 255, 0.18)" },
+  "bg-hover": { "$type": "color", "$value": "rgba(255, 255, 255, 0.08)" },
+  "bg-pressed": { "$type": "color", "$value": "rgba(255, 255, 255, 0.14)" }
 }

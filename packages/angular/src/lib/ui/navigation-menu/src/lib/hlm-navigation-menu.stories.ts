@@ -77,7 +77,7 @@ export const Default: Story = {
                     class="story-nav-featured"
                   >
                     <div class="mb-2 text-lg font-medium">Curve</div>
-                    <p class="text-sm leading-tight text-foreground-subtle">
+                    <p class="text-sm leading-tight text-fg-subtle">
                       SURF's design system, built on Spartan's Brain and Helm layers.
                     </p>
                   </a>
@@ -85,7 +85,7 @@ export const Default: Story = {
                 <li>
                   <a hlmNavigationMenuLink href="#alert-dialog">
                     <div class="text-sm leading-none font-medium">Alert Dialog</div>
-                    <p class="line-clamp-2 text-sm leading-snug text-foreground-subtle">
+                    <p class="line-clamp-2 text-sm leading-snug text-fg-subtle">
                       A modal dialog that interrupts the user with important content and expects a response.
                     </p>
                   </a>
@@ -93,7 +93,7 @@ export const Default: Story = {
                 <li>
                   <a hlmNavigationMenuLink href="#hover-card">
                     <div class="text-sm leading-none font-medium">Hover Card</div>
-                    <p class="line-clamp-2 text-sm leading-snug text-foreground-subtle">
+                    <p class="line-clamp-2 text-sm leading-snug text-fg-subtle">
                       For sighted users to preview content available behind a link.
                     </p>
                   </a>
@@ -101,7 +101,7 @@ export const Default: Story = {
                 <li>
                   <a hlmNavigationMenuLink href="#progress">
                     <div class="text-sm leading-none font-medium">Progress</div>
-                    <p class="line-clamp-2 text-sm leading-snug text-foreground-subtle">
+                    <p class="line-clamp-2 text-sm leading-snug text-fg-subtle">
                       Displays an indicator showing the completion progress of a task.
                     </p>
                   </a>
@@ -109,7 +109,7 @@ export const Default: Story = {
                 <li>
                   <a hlmNavigationMenuLink href="#tabs">
                     <div class="text-sm leading-none font-medium">Tabs</div>
-                    <p class="line-clamp-2 text-sm leading-snug text-foreground-subtle">
+                    <p class="line-clamp-2 text-sm leading-snug text-fg-subtle">
                       A set of layered sections of content displayed one at a time.
                     </p>
                   </a>
@@ -125,11 +125,11 @@ export const Default: Story = {
                 <li>
                   <a hlmNavigationMenuLink href="#">
                     <div class="font-medium">Components</div>
-                    <div class="text-foreground-subtle">Browse all components in the library.</div>
+                    <div class="text-fg-subtle">Browse all components in the library.</div>
                   </a>
                   <a hlmNavigationMenuLink href="#">
                     <div class="font-medium">Documentation</div>
-                    <div class="text-foreground-subtle">Learn how to use the library.</div>
+                    <div class="text-fg-subtle">Learn how to use the library.</div>
                   </a>
                 </li>
               </ul>

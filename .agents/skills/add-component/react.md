@@ -8,7 +8,7 @@ Never hand-write a primitive or switch `components.json` `style` to a Radix valu
 
 ## 1. Move Tailwind into `<name>.module.css`
 
-Library components use **co-located CSS Modules** and Curve tokens (`var(--theme-background-primary)`,
+Library components use **co-located CSS Modules** and Curve tokens (`var(--theme-bg-primary)`,
 `var(--border)`, …). The shadcn CLI emits Tailwind utility strings — migrate them to the
 module stub. Pattern, migration table and gaps (e.g. overlay motion not ported):
 [`packages/react/docs/css-modules-pilot.md`](../../packages/react/docs/css-modules-pilot.md).

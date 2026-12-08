@@ -56,7 +56,7 @@ export const Groups: Story = {
 export const InText: Story = {
   parameters: { controls: { disable: true } },
   render: () => (
-    <p className="max-w-xs text-sm text-foreground-subtle">
+    <p className="max-w-xs text-sm text-fg-subtle">
       Use{' '}
       <KbdGroup>
         <Kbd>Ctrl + B</Kbd>

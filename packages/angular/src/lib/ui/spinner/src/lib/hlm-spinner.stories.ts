@@ -54,7 +54,7 @@ export const Sizes: Story = {
 export const WithLabel: Story = {
   render: () => ({
     template: `
-      <div class="flex items-center gap-2 text-sm text-foreground-subtle">
+      <div class="flex items-center gap-2 text-sm text-fg-subtle">
         <hlm-spinner />
         Loading…
       </div>
@@ -85,7 +85,7 @@ export const CardLoading: Story = {
     template: `
       <hlm-card class="w-64">
         <div hlmCardContent class="flex items-center justify-center py-10">
-          <hlm-spinner class="text-[calc(var(--spacing)*6)] text-foreground-subtle" />
+          <hlm-spinner class="text-[calc(var(--spacing)*6)] text-fg-subtle" />
         </div>
       </hlm-card>
     `,

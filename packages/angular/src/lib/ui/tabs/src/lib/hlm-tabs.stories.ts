@@ -127,7 +127,7 @@ export const DefaultVariant: Story = {
           <button hlmTabsTrigger="tab-2">Second tab</button>
           <button hlmTabsTrigger="tab-3">Third tab</button>
         </hlm-tabs-list>
-        <div hlmTabsContent="tab-1" class="text-foreground-subtle">
+        <div hlmTabsContent="tab-1" class="text-fg-subtle">
           ${tabsContract.docs.variants.default}
         </div>
       </hlm-tabs>
@@ -147,7 +147,7 @@ export const Line: Story = {
           <button hlmTabsTrigger="tab-2">Second tab</button>
           <button hlmTabsTrigger="tab-3">Third tab</button>
         </hlm-tabs-list>
-        <div hlmTabsContent="tab-1" class="text-foreground-subtle">
+        <div hlmTabsContent="tab-1" class="text-fg-subtle">
           ${tabsContract.docs.variants.line}
         </div>
       </hlm-tabs>

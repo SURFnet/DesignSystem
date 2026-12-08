@@ -7,13 +7,13 @@
   z-index: 50;
   width: 16rem;
   border-radius: var(--radius-lg, var(--radius, 0.625rem));
-  background-color: var(--background-raised);
+  background-color: var(--bg-raised);
   padding: calc(var(--spacing, 0.25rem) * 4);
   font-size: 0.875rem;
   line-height: 1.25rem;
-  color: var(--foreground);
+  color: var(--fg);
   box-shadow: var(--shadow-md, 0 4px 6px -1px rgb(0 0 0 / 0.1));
-  outline: 1px solid color-mix(in oklch, var(--foreground) 10%, transparent);
+  outline: 1px solid color-mix(in oklch, var(--fg) 10%, transparent);
 }
 
 /*

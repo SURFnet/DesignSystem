@@ -5,7 +5,7 @@
   width: 100%;
   border: 1px solid var(--border-field);
   border-radius: var(--radius-md, calc(var(--radius, 0.625rem) * 0.8));
-  background-color: var(--background-field);
+  background-color: var(--bg-field);
   padding: calc(var(--spacing, 0.25rem) * 2) calc(var(--spacing, 0.25rem) * 2.5);
   font-size: 1rem;
   line-height: 1.5rem;
@@ -17,7 +17,7 @@
 }
 
 .textarea::placeholder {
-  color: var(--foreground-placeholder);
+  color: var(--fg-placeholder);
 }
 
 .textarea:hover:where(:not(:disabled)) {
@@ -40,7 +40,7 @@
 }
 
 :global(.dark) .textarea {
-  background-color: var(--background-field);
+  background-color: var(--bg-field);
 }
 
 :global(.dark) .textarea[aria-invalid='true'] {

@@ -4,7 +4,7 @@
   width: 100%;
   gap: 0.125rem;
   /* A see-through border lies over the background colour, like an inside stroke in Figma. */
-  border: 1px solid color-mix(in oklab, var(--foreground) 12%, transparent);
+  border: 1px solid color-mix(in oklab, var(--fg) 12%, transparent);
   border-radius: var(--radius-lg, var(--radius, 0.625rem));
   padding: 0.75rem 1rem;
   text-align: left;
@@ -30,35 +30,35 @@
 }
 
 .variantDefault {
-  background-color: var(--background-raised);
-  color: var(--foreground);
+  background-color: var(--bg-raised);
+  color: var(--fg);
 }
 
 .variantInfo {
-  background-color: var(--background-info-subtle);
-  color: var(--foreground-on-info-subtle);
+  background-color: var(--bg-info-subtle);
+  color: var(--fg-on-info-subtle);
 }
 
 .variantSuccess {
-  background-color: var(--background-success-subtle);
-  color: var(--foreground-on-success-subtle);
+  background-color: var(--bg-success-subtle);
+  color: var(--fg-on-success-subtle);
 }
 
 .variantWarning {
-  background-color: var(--background-warning-subtle);
-  color: var(--foreground-on-warning-subtle);
+  background-color: var(--bg-warning-subtle);
+  color: var(--fg-on-warning-subtle);
 }
 
 .variantDanger {
-  background-color: var(--background-danger-subtle);
-  color: var(--foreground-on-danger-subtle);
+  background-color: var(--bg-danger-subtle);
+  color: var(--fg-on-danger-subtle);
 }
 
 .variantInfo > .title,
 .variantSuccess > .title,
 .variantWarning > .title,
 .variantDanger > .title {
-  color: var(--foreground);
+  color: var(--fg);
 }
 
 .title {
@@ -75,14 +75,14 @@
 }
 
 .title a:hover {
-  color: var(--foreground);
+  color: var(--fg);
 }
 
 .description {
   font-size: 0.875rem;
   line-height: 1.5;
   text-wrap: balance;
-  color: var(--foreground-subtle);
+  color: var(--fg-subtle);
 }
 
 @media (min-width: 768px) {
@@ -97,7 +97,7 @@
 }
 
 .description a:hover {
-  color: var(--foreground);
+  color: var(--fg);
 }
 
 /* Links listed on their own lines (e.g. an error summary) aren't inline in a

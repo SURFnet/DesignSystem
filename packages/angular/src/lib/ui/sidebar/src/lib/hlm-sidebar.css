@@ -6,7 +6,7 @@
  */
 .curve-sidebar {
   display: none;
-  color: var(--foreground);
+  color: var(--fg);
 }
 
 @media (min-width: 48rem) {
@@ -21,8 +21,8 @@
   height: 100svh;
   width: var(--sidebar-width);
   flex-direction: column;
-  background-color: var(--background-panel);
-  color: var(--foreground);
+  background-color: var(--bg-panel);
+  color: var(--fg);
 }
 
 /* Mobile: inside the sheet. Width/height stay the sheet's (per side), as before. */
@@ -32,9 +32,9 @@
 }
 
 .curve-sheet-content.curve-sidebar-mobile {
-  background-color: var(--background-panel);
+  background-color: var(--bg-panel);
   padding: 0;
-  color: var(--foreground);
+  color: var(--fg);
 }
 
 .curve-sidebar-mobile > button {
@@ -133,7 +133,7 @@
   width: 100%;
   height: 100%;
   flex-direction: column;
-  background-color: var(--background-panel);
+  background-color: var(--bg-panel);
 }
 
 .curve-sidebar[data-variant='floating'] .curve-sidebar-inner {
@@ -152,7 +152,7 @@
 }
 
 .curve-sidebar-wrapper:has([data-variant='inset']) {
-  background-color: var(--background-panel);
+  background-color: var(--bg-panel);
 }
 
 .curve-sidebar-inset {
@@ -161,7 +161,7 @@
   width: 100%;
   flex: 1 1 0%;
   flex-direction: column;
-  background-color: var(--background-panel);
+  background-color: var(--bg-panel);
 }
 
 @media (min-width: 48rem) {
@@ -237,7 +237,7 @@
 }
 
 .curve-sidebar[data-collapsible='offcanvas'] .curve-sidebar-rail:hover {
-  background-color: var(--background-panel);
+  background-color: var(--bg-panel);
 }
 
 .curve-sidebar[data-collapsible='offcanvas'] .curve-sidebar-rail::after {
@@ -289,7 +289,7 @@
 .curve-input.curve-sidebar-input {
   height: calc(var(--spacing, 0.25rem) * 8);
   width: 100%;
-  background-color: var(--background-panel);
+  background-color: var(--bg-panel);
   box-shadow: none;
 }
 
@@ -329,7 +329,7 @@
   font-size: 0.75rem;
   line-height: 1rem;
   font-weight: 500;
-  color: color-mix(in oklab, var(--foreground) 70%, transparent);
+  color: color-mix(in oklab, var(--fg) 70%, transparent);
   transition-property: margin, opacity;
   transition-duration: 200ms;
   transition-timing-function: linear;
@@ -376,7 +376,7 @@
   justify-content: center;
   border-radius: var(--radius-md, calc(var(--radius, 0.625rem) * 0.8));
   padding: 0;
-  color: var(--foreground);
+  color: var(--fg);
   transition-property: transform, translate, scale, rotate;
   transition-duration: 150ms;
   transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
@@ -394,8 +394,8 @@
 }
 
 .curve-sidebar-action:hover {
-  background-color: var(--background-hover);
-  color: var(--foreground);
+  background-color: var(--bg-hover);
+  color: var(--fg);
 }
 
 .curve-sidebar-action:focus-visible {
@@ -447,13 +447,13 @@
 }
 
 [data-sidebar='menu-button']:hover ~ .curve-sidebar-menu-action {
-  color: var(--foreground);
+  color: var(--fg);
 }
 
 /* showOnHover: hidden on desktop until the item is hovered/focused. */
 [data-sidebar='menu-button']:is([data-state='active'], [data-active]:not([data-active='false']))
   ~ .curve-sidebar-menu-action--show-on-hover {
-  color: var(--foreground-on-selected);
+  color: var(--fg-on-selected);
 }
 
 @media (min-width: 48rem) {
@@ -525,19 +525,19 @@
 }
 
 .curve-sidebar-menu-button--variant-outline {
-  background-color: var(--background-panel);
+  background-color: var(--bg-panel);
   box-shadow: 0 0 0 1px var(--border);
 }
 
 .curve-sidebar-menu-button:hover,
 .curve-sidebar-menu-button:is([data-state='open'], [data-open]:not([data-open='false'])):hover {
-  background-color: var(--background-hover);
-  color: var(--foreground);
+  background-color: var(--bg-hover);
+  color: var(--fg);
 }
 
 .curve-sidebar-menu-button:active {
-  background-color: var(--background-pressed);
-  color: var(--foreground);
+  background-color: var(--bg-pressed);
+  color: var(--fg);
 }
 
 .curve-sidebar-menu-button--variant-outline:hover {
@@ -545,9 +545,9 @@
 }
 
 .curve-sidebar-menu-button:is([data-state='active'], [data-active]:not([data-active='false'])) {
-  background-color: var(--background-selected);
+  background-color: var(--bg-selected);
   font-weight: 500;
-  color: var(--foreground-on-selected);
+  color: var(--fg-on-selected);
 }
 
 .curve-sidebar-menu-button:focus-visible {
@@ -610,14 +610,14 @@
   line-height: 1rem;
   font-weight: 500;
   font-variant-numeric: tabular-nums;
-  color: var(--foreground);
+  color: var(--fg);
   user-select: none;
 }
 
 [data-sidebar='menu-button']:hover ~ .curve-sidebar-menu-badge,
 [data-sidebar='menu-button']:is([data-state='active'], [data-active]:not([data-active='false']))
   ~ .curve-sidebar-menu-badge {
-  color: var(--foreground);
+  color: var(--fg);
 }
 
 [data-sidebar='menu-button'][data-size='default'] ~ .curve-sidebar-menu-badge {
@@ -687,7 +687,7 @@
   overflow: hidden;
   border-radius: var(--radius-md, calc(var(--radius, 0.625rem) * 0.8));
   padding-inline: calc(var(--spacing, 0.25rem) * 2);
-  color: var(--foreground);
+  color: var(--fg);
   translate: -1px 0;
 }
 
@@ -703,7 +703,7 @@
 }
 
 .curve-sidebar-menu-sub-button > svg {
-  color: var(--foreground);
+  color: var(--fg);
 }
 
 .curve-sidebar-menu-sub-button > ng-icon {
@@ -718,18 +718,18 @@
 }
 
 .curve-sidebar-menu-sub-button:hover {
-  background-color: var(--background-hover);
-  color: var(--foreground);
+  background-color: var(--bg-hover);
+  color: var(--fg);
 }
 
 .curve-sidebar-menu-sub-button:active {
-  background-color: var(--background-pressed);
-  color: var(--foreground);
+  background-color: var(--bg-pressed);
+  color: var(--fg);
 }
 
 .curve-sidebar-menu-sub-button:is([data-state='active'], [data-active]:not([data-active='false'])) {
-  background-color: var(--background-selected);
-  color: var(--foreground-on-selected);
+  background-color: var(--bg-selected);
+  color: var(--fg-on-selected);
 }
 
 .curve-sidebar-menu-sub-button:focus-visible {

@@ -12,12 +12,12 @@
   overflow-x: hidden;
   overflow-y: auto;
   border-radius: var(--radius-md, calc(var(--radius, 0.625rem) * 0.8));
-  background-color: var(--background-raised);
+  background-color: var(--bg-raised);
   padding: calc(var(--spacing, 0.25rem) * 1);
   font-size: 0.875rem;
-  color: var(--foreground);
+  color: var(--fg);
   box-shadow: var(--shadow-md, 0 4px 6px -1px rgb(0 0 0 / 0.1));
-  outline: 1px solid color-mix(in oklch, var(--foreground) 10%, transparent);
+  outline: 1px solid color-mix(in oklch, var(--fg) 10%, transparent);
 }
 
 .subContent {
@@ -30,7 +30,7 @@
   padding: calc(var(--spacing, 0.25rem) * 1.5) calc(var(--spacing, 0.25rem) * 2);
   font-size: 0.75rem;
   font-weight: 500;
-  color: var(--foreground-subtle);
+  color: var(--fg-subtle);
 }
 
 .label[data-inset] {
@@ -51,8 +51,8 @@
 }
 
 .item:focus {
-  background-color: var(--background-hover);
-  color: var(--foreground);
+  background-color: var(--bg-hover);
+  color: var(--fg);
 }
 
 .item[data-inset] {
@@ -60,20 +60,20 @@
 }
 
 .item[data-variant='destructive'] {
-  color: var(--foreground-danger);
+  color: var(--fg-danger);
 }
 
 .item[data-variant='destructive']:focus {
-  background-color: var(--background-danger-subtle);
-  color: var(--foreground-danger);
+  background-color: var(--bg-danger-subtle);
+  color: var(--fg-danger);
 }
 
 :global(.dark) .item[data-variant='destructive']:focus {
-  background-color: var(--background-danger-subtle);
+  background-color: var(--bg-danger-subtle);
 }
 
 .item[data-variant='destructive'] svg {
-  color: var(--foreground-danger);
+  color: var(--fg-danger);
 }
 
 .item[data-disabled] {
@@ -101,8 +101,8 @@
 }
 
 .subTrigger:focus {
-  background-color: var(--background-hover);
-  color: var(--foreground);
+  background-color: var(--bg-hover);
+  color: var(--fg);
 }
 
 .subTrigger[data-inset] {
@@ -111,8 +111,8 @@
 
 .subTrigger[data-open],
 .subTrigger[data-popup-open] {
-  background-color: var(--background-selected);
-  color: var(--foreground-on-selected);
+  background-color: var(--bg-selected);
+  color: var(--fg-on-selected);
 }
 
 .subTrigger svg {
@@ -141,13 +141,13 @@
 }
 
 .checkItem:focus {
-  background-color: var(--background-hover);
-  color: var(--foreground);
+  background-color: var(--bg-hover);
+  color: var(--fg);
 }
 
 .checkItem[data-checked] {
-  background-color: var(--background-selected);
-  color: var(--foreground-on-selected);
+  background-color: var(--bg-selected);
+  color: var(--fg-on-selected);
 }
 
 .checkItem[data-inset] {
@@ -186,11 +186,11 @@
   margin-left: auto;
   font-size: 0.75rem;
   letter-spacing: 0.1em;
-  color: var(--foreground-subtle);
+  color: var(--fg-subtle);
 }
 
 .item:focus .shortcut {
-  color: var(--foreground);
+  color: var(--fg);
 }
 
 /*

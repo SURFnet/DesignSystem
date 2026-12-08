@@ -5,7 +5,7 @@
 }
 
 .wrapper:has([data-variant='inset']) {
-  background-color: var(--background-panel);
+  background-color: var(--bg-panel);
 }
 
 .sidebarStatic {
@@ -13,13 +13,13 @@
   height: 100%;
   width: var(--sidebar-width, 16rem);
   flex-direction: column;
-  background-color: var(--background-panel);
-  color: var(--foreground);
+  background-color: var(--bg-panel);
+  color: var(--fg);
 }
 
 .peer {
   display: none;
-  color: var(--foreground);
+  color: var(--fg);
 }
 
 @media (min-width: 768px) {
@@ -114,7 +114,7 @@
   width: 100%;
   height: 100%;
   flex-direction: column;
-  background-color: var(--background-panel);
+  background-color: var(--bg-panel);
 }
 
 .peer[data-variant='floating'] .inner {
@@ -125,9 +125,9 @@
 
 .mobileSheet {
   width: var(--sidebar-width, 18rem);
-  background-color: var(--background-panel);
+  background-color: var(--bg-panel);
   padding: 0;
-  color: var(--foreground);
+  color: var(--fg);
 }
 
 .mobileSheet > button {
@@ -207,7 +207,7 @@
 }
 
 .peer[data-collapsible='offcanvas'] .rail:hover {
-  background-color: var(--background-panel);
+  background-color: var(--bg-panel);
 }
 
 .peer[data-side='left'][data-collapsible='offcanvas'] .rail {
@@ -224,7 +224,7 @@
   width: 100%;
   flex: 1;
   flex-direction: column;
-  background-color: var(--background-panel);
+  background-color: var(--bg-panel);
 }
 
 @media (min-width: 768px) {
@@ -243,7 +243,7 @@
 .input {
   height: calc(var(--spacing, 0.25rem) * 8);
   width: 100%;
-  background-color: var(--background-panel);
+  background-color: var(--bg-panel);
   box-shadow: none;
 }
 
@@ -297,7 +297,7 @@
   padding-inline: calc(var(--spacing, 0.25rem) * 2);
   font-size: 0.75rem;
   font-weight: 500;
-  color: color-mix(in oklch, var(--foreground) 70%, transparent);
+  color: color-mix(in oklch, var(--fg) 70%, transparent);
   outline: none;
   transition:
     margin 200ms linear,
@@ -330,14 +330,14 @@
   justify-content: center;
   border-radius: var(--radius-md, calc(var(--radius, 0.625rem) * 0.8));
   padding: 0;
-  color: var(--foreground);
+  color: var(--fg);
   outline: none;
   transition: transform 150ms ease;
 }
 
 .groupAction:hover {
-  background-color: var(--background-hover);
-  color: var(--foreground);
+  background-color: var(--bg-hover);
+  color: var(--fg);
 }
 
 .groupAction:focus-visible {
@@ -400,8 +400,8 @@
 
 .menuButton:hover,
 .menuButton[data-open]:hover {
-  background-color: var(--background-hover);
-  color: var(--foreground);
+  background-color: var(--bg-hover);
+  color: var(--fg);
 }
 
 .menuButton:focus-visible {
@@ -409,8 +409,8 @@
 }
 
 .menuButton:active {
-  background-color: var(--background-pressed);
-  color: var(--foreground);
+  background-color: var(--bg-pressed);
+  color: var(--fg);
 }
 
 .menuButton:disabled,
@@ -421,9 +421,9 @@
 
 .menuButton[data-active='true'],
 .menuButtonActive {
-  background-color: var(--background-selected);
+  background-color: var(--bg-selected);
   font-weight: 500;
-  color: var(--foreground-on-selected);
+  color: var(--fg-on-selected);
 }
 
 .menuButton svg {
@@ -439,13 +439,13 @@
 }
 
 .menuButtonVariantOutline {
-  background-color: var(--background-panel);
+  background-color: var(--bg-panel);
   box-shadow: 0 0 0 1px var(--border);
 }
 
 .menuButtonVariantOutline:hover {
-  background-color: var(--background-hover);
-  color: var(--foreground);
+  background-color: var(--bg-hover);
+  color: var(--fg);
   box-shadow: 0 0 0 1px var(--border);
 }
 
@@ -479,14 +479,14 @@
   justify-content: center;
   border-radius: var(--radius-md, calc(var(--radius, 0.625rem) * 0.8));
   padding: 0;
-  color: var(--foreground);
+  color: var(--fg);
   outline: none;
   transition: transform 150ms ease;
 }
 
 .menuAction:hover {
-  background-color: var(--background-hover);
-  color: var(--foreground);
+  background-color: var(--bg-hover);
+  color: var(--fg);
 }
 
 .menuAction:focus-visible {
@@ -528,7 +528,7 @@
   padding-inline: 0.25rem;
   font-size: 0.75rem;
   font-weight: 500;
-  color: var(--foreground);
+  color: var(--fg);
   font-variant-numeric: tabular-nums;
   user-select: none;
 }
@@ -588,18 +588,18 @@
   overflow: hidden;
   border-radius: var(--radius-md, calc(var(--radius, 0.625rem) * 0.8));
   padding-inline: calc(var(--spacing, 0.25rem) * 2);
-  color: var(--foreground);
+  color: var(--fg);
   outline: none;
 }
 
 .menuSubButton:hover {
-  background-color: var(--background-hover);
-  color: var(--foreground);
+  background-color: var(--bg-hover);
+  color: var(--fg);
 }
 
 .menuSubButton:active {
-  background-color: var(--background-pressed);
-  color: var(--foreground);
+  background-color: var(--bg-pressed);
+  color: var(--fg);
 }
 
 .menuSubButton:focus-visible {
@@ -614,8 +614,8 @@
 
 .menuSubButton[data-active='true'],
 .menuSubButtonActive {
-  background-color: var(--background-selected);
-  color: var(--foreground-on-selected);
+  background-color: var(--bg-selected);
+  color: var(--fg-on-selected);
 }
 
 .menuSubButtonSizeMd {
@@ -640,5 +640,5 @@
   width: 1rem;
   height: 1rem;
   flex-shrink: 0;
-  color: var(--foreground);
+  color: var(--fg);
 }

@@ -3,13 +3,13 @@
   z-index: 50;
   width: calc(var(--spacing, 0.25rem) * 64);
   border-radius: var(--radius-lg, var(--radius, 0.625rem));
-  background-color: var(--background-raised);
+  background-color: var(--bg-raised);
   padding: calc(var(--spacing, 0.25rem) * 4);
   font-size: 0.875rem;
   line-height: 1.25rem;
-  color: var(--foreground);
+  color: var(--fg);
   box-shadow:
-    0 0 0 1px color-mix(in oklab, var(--foreground) 10%, transparent),
+    0 0 0 1px color-mix(in oklab, var(--fg) 10%, transparent),
     0 4px 6px -1px rgb(0 0 0 / 0.1),
     0 2px 4px -2px rgb(0 0 0 / 0.1);
   outline: none;

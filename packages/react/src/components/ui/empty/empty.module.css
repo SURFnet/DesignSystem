@@ -23,11 +23,11 @@
 }
 
 .appearanceFilled {
-  background-color: var(--background-panel);
+  background-color: var(--bg-panel);
 }
 
 .appearanceMuted {
-  background-color: var(--background-section);
+  background-color: var(--bg-section);
 }
 
 .header {
@@ -62,8 +62,8 @@
   align-items: center;
   justify-content: center;
   border-radius: var(--radius-lg, var(--radius, 0.625rem));
-  background-color: var(--background-element);
-  color: var(--foreground);
+  background-color: var(--bg-element);
+  color: var(--fg);
 }
 
 .media[data-variant='icon'] svg {
@@ -82,7 +82,7 @@
 .description {
   font-size: var(--text-sm-font-size, 1rem);
   line-height: var(--text-sm-line-height, 1.5rem);
-  color: var(--foreground-subtle);
+  color: var(--fg-subtle);
 }
 
 .description a {
@@ -91,7 +91,7 @@
 }
 
 .description a:hover {
-  color: var(--theme-background-primary);
+  color: var(--theme-bg-primary);
 }
 
 .content {

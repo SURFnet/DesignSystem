@@ -22,7 +22,7 @@
 
 .curve-table-footer {
   border-top-width: 1px;
-  background-color: var(--background-section);
+  background-color: var(--bg-section);
   font-weight: 500;
 }
 
@@ -40,12 +40,12 @@
 
 .curve-table-row:hover,
 .curve-table-row:has([aria-expanded='true']) {
-  background-color: var(--background-hover);
+  background-color: var(--bg-hover);
 }
 
 .curve-table-row[data-state='selected'] {
-  background-color: var(--background-selected);
-  color: var(--foreground-on-selected);
+  background-color: var(--bg-selected);
+  color: var(--fg-on-selected);
 }
 
 .curve-table-head {
@@ -55,7 +55,7 @@
   vertical-align: middle;
   font-weight: 500;
   white-space: nowrap;
-  color: var(--foreground);
+  color: var(--fg);
 }
 
 .curve-table-cell {
@@ -73,5 +73,5 @@
   margin-top: calc(var(--spacing, 0.25rem) * 4);
   font-size: 0.875rem;
   line-height: 1.25rem;
-  color: var(--foreground-subtle);
+  color: var(--fg-subtle);
 }

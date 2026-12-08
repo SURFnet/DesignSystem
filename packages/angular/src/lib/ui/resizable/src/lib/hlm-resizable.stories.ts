@@ -110,7 +110,7 @@ export const ComposedLayout: Story = {
 				<div hlmResizablePanel [defaultSize]="20" [minSize]="15">
 					<div class="flex h-full flex-col gap-1 p-4">
 						<span class="text-sm font-medium">Sidebar</span>
-						<span class="text-xs text-foreground-subtle">Navigation</span>
+						<span class="text-xs text-fg-subtle">Navigation</span>
 					</div>
 				</div>
 				<hlm-resizable-handle withHandle />
@@ -124,7 +124,7 @@ export const ComposedLayout: Story = {
 						<hlm-resizable-handle withHandle />
 						<div hlmResizablePanel [defaultSize]="30">
 							<div class="flex h-full items-center justify-center p-4">
-								<span class="text-xs text-foreground-subtle">Console</span>
+								<span class="text-xs text-fg-subtle">Console</span>
 							</div>
 						</div>
 					</div>
@@ -133,7 +133,7 @@ export const ComposedLayout: Story = {
 				<div hlmResizablePanel [defaultSize]="25" [minSize]="15">
 					<div class="flex h-full flex-col gap-1 p-4">
 						<span class="text-sm font-medium">Inspector</span>
-						<span class="text-xs text-foreground-subtle">Properties</span>
+						<span class="text-xs text-fg-subtle">Properties</span>
 					</div>
 				</div>
 				</div>

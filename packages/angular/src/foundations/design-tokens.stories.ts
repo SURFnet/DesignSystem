@@ -18,11 +18,11 @@ import {
   selector: 'surf-design-tokens',
   standalone: true,
   template: `
-    <div class="max-w-5xl text-foreground">
+    <div class="max-w-5xl text-fg">
       @for (entry of groups; track entry.group.id) {
         <section class="mb-12">
-          <h3 class="text-lg font-semibold text-foreground">{{ entry.group.title }}</h3>
-          <p class="mb-5 max-w-prose text-sm text-foreground-subtle">
+          <h3 class="text-lg font-semibold text-fg">{{ entry.group.title }}</h3>
+          <p class="mb-5 max-w-prose text-sm text-fg-subtle">
             {{ entry.group.description }}
           </p>
 
@@ -40,11 +40,11 @@ import {
                     </div>
                     <div class="min-w-0">
                       <div class="truncate font-mono text-sm">{{ t.name }}</div>
-                      <div class="truncate font-mono text-xs text-foreground-subtle">
+                      <div class="truncate font-mono text-xs text-fg-subtle">
                         {{ val(t.name) || '—' }}
                       </div>
                       @if (t.description; as text) {
-                        <p class="mt-1 text-xs text-foreground-subtle">{{ text }}</p>
+                        <p class="mt-1 text-xs text-fg-subtle">{{ text }}</p>
                       }
                     </div>
                   </div>
@@ -56,13 +56,13 @@ import {
                 @for (t of entry.tokens; track t.name) {
                   <div class="flex max-w-xs flex-col items-center gap-2 text-center">
                     <div
-                      class="size-16 border-2 border-theme-background-primary bg-background-base"
+                      class="size-16 border-2 border-theme-bg-primary bg-bg-base"
                       [style.border-radius]="cssVar(t.name)"
                     ></div>
                     <div class="font-mono text-xs">{{ t.name }}</div>
-                    <div class="font-mono text-xs text-foreground-subtle">{{ val(t.name) }}</div>
+                    <div class="font-mono text-xs text-fg-subtle">{{ val(t.name) }}</div>
                     @if (t.description; as text) {
-                      <p class="mt-1 text-xs text-foreground-subtle">{{ text }}</p>
+                      <p class="mt-1 text-xs text-fg-subtle">{{ text }}</p>
                     }
                   </div>
                 }
@@ -73,15 +73,13 @@ import {
                 <div class="border-b border-border py-3 last:border-b-0">
                   <div class="flex items-baseline justify-between gap-6">
                     <span class="font-mono text-sm">{{ t.name }}</span>
-                    <span class="shrink-0 font-mono text-xs text-foreground-subtle">{{
-                      val(t.name)
-                    }}</span>
+                    <span class="shrink-0 font-mono text-xs text-fg-subtle">{{ val(t.name) }}</span>
                   </div>
                   <p class="mt-1 text-xl" [style.font-family]="cssVar(t.name)">
                     The quick brown fox jumps over the lazy dog
                   </p>
                   @if (t.description; as text) {
-                    <p class="mt-1 text-xs text-foreground-subtle">{{ text }}</p>
+                    <p class="mt-1 text-xs text-fg-subtle">{{ text }}</p>
                   }
                 </div>
               }
@@ -93,12 +91,10 @@ import {
                     <span class="text-lg" [style.font-weight]="val(t.name)">{{
                       weightLabel(t.name)
                     }}</span>
-                    <span class="shrink-0 font-mono text-xs text-foreground-subtle">{{
-                      val(t.name)
-                    }}</span>
+                    <span class="shrink-0 font-mono text-xs text-fg-subtle">{{ val(t.name) }}</span>
                   </div>
                   @if (t.description; as text) {
-                    <p class="mt-1 text-xs text-foreground-subtle">{{ text }}</p>
+                    <p class="mt-1 text-xs text-fg-subtle">{{ text }}</p>
                   }
                 </div>
               }
@@ -113,12 +109,12 @@ import {
                       [style.line-height]="cssVar(s.lineHeightName)"
                       >{{ s.id }} — Almost before we knew it</span
                     >
-                    <span class="shrink-0 font-mono text-xs text-foreground-subtle"
+                    <span class="shrink-0 font-mono text-xs text-fg-subtle"
                       >{{ val(s.fontSizeName) }} / {{ val(s.lineHeightName) }}</span
                     >
                   </div>
                   @if (describe(s.fontSizeName); as text) {
-                    <p class="mt-1 text-xs text-foreground-subtle">{{ text }}</p>
+                    <p class="mt-1 text-xs text-fg-subtle">{{ text }}</p>
                   }
                 </div>
               }
@@ -128,12 +124,12 @@ import {
                 <div class="border-b border-border py-1.5 last:border-b-0">
                   <div class="flex items-center justify-between gap-6">
                     <span class="font-mono text-sm">{{ t.name }}</span>
-                    <span class="shrink-0 font-mono text-xs text-foreground-subtle">{{
+                    <span class="shrink-0 font-mono text-xs text-fg-subtle">{{
                       val(t.name) || '—'
                     }}</span>
                   </div>
                   @if (t.description; as text) {
-                    <p class="mt-1 text-xs text-foreground-subtle">{{ text }}</p>
+                    <p class="mt-1 text-xs text-fg-subtle">{{ text }}</p>
                   }
                 </div>
               }

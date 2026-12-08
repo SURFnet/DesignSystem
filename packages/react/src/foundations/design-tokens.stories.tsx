@@ -33,7 +33,7 @@ function useTokenValue(name: string): string {
 /** The token's Figma description, or nothing when it has none. */
 function Description({ text }: { text: string }) {
   if (!text) return null;
-  return <p className="mt-1 text-xs text-foreground-subtle">{text}</p>;
+  return <p className="mt-1 text-xs text-fg-subtle">{text}</p>;
 }
 
 function ColorSwatch({ name, cssVar, description }: TokenEntry) {
@@ -48,7 +48,7 @@ function ColorSwatch({ name, cssVar, description }: TokenEntry) {
       </div>
       <div className="min-w-0">
         <div className="truncate font-mono text-sm">{name}</div>
-        <div className="truncate font-mono text-xs text-foreground-subtle">{value || '—'}</div>
+        <div className="truncate font-mono text-xs text-fg-subtle">{value || '—'}</div>
         <Description text={description} />
       </div>
     </div>
@@ -60,11 +60,11 @@ function RadiusSwatch({ name, cssVar, description }: TokenEntry) {
   return (
     <div className="flex max-w-xs flex-col items-center gap-2 text-center">
       <div
-        className="size-16 border-2 border-theme-background-primary bg-background-base"
+        className="size-16 border-2 border-theme-bg-primary bg-bg-base"
         style={{ borderRadius: cssVar }}
       />
       <div className="font-mono text-xs">{name}</div>
-      <div className="font-mono text-xs text-foreground-subtle">{value}</div>
+      <div className="font-mono text-xs text-fg-subtle">{value}</div>
       <Description text={description} />
     </div>
   );
@@ -76,7 +76,7 @@ function RawRow({ name, description }: TokenEntry) {
     <div className="border-b border-border py-1.5 last:border-b-0">
       <div className="flex items-center justify-between gap-6">
         <span className="font-mono text-sm">{name}</span>
-        <span className="shrink-0 font-mono text-xs text-foreground-subtle">{value || '—'}</span>
+        <span className="shrink-0 font-mono text-xs text-fg-subtle">{value || '—'}</span>
       </div>
       <Description text={description} />
     </div>
@@ -89,7 +89,7 @@ function FontFamilyRow({ name, cssVar, description }: TokenEntry) {
     <div className="border-b border-border py-3 last:border-b-0">
       <div className="flex items-baseline justify-between gap-6">
         <span className="font-mono text-sm">{name}</span>
-        <span className="shrink-0 font-mono text-xs text-foreground-subtle">{value}</span>
+        <span className="shrink-0 font-mono text-xs text-fg-subtle">{value}</span>
       </div>
       <p className="mt-1 text-xl" style={{ fontFamily: cssVar }}>
         The quick brown fox jumps over the lazy dog
@@ -107,7 +107,7 @@ function FontWeightRow({ name, cssVar, description }: TokenEntry) {
         <span className="text-lg" style={{ fontWeight: cssVar }}>
           {name.replace('font-weight-', '')}
         </span>
-        <span className="shrink-0 font-mono text-xs text-foreground-subtle">{value}</span>
+        <span className="shrink-0 font-mono text-xs text-fg-subtle">{value}</span>
       </div>
       <Description text={description} />
     </div>
@@ -145,7 +145,7 @@ function TypeRow({
         >
           {id} — Almost before we knew it
         </span>
-        <span className="shrink-0 font-mono text-xs text-foreground-subtle">
+        <span className="shrink-0 font-mono text-xs text-fg-subtle">
           {fontSize} / {lineHeight}
         </span>
       </div>
@@ -205,8 +205,8 @@ function GroupBody({ group, tokens }: TokenGroupWithTokens) {
 function GroupSection(entry: TokenGroupWithTokens) {
   return (
     <section className="mb-12">
-      <h3 className="text-lg font-semibold text-foreground">{entry.group.title}</h3>
-      <p className="mb-5 max-w-prose text-sm text-foreground-subtle">{entry.group.description}</p>
+      <h3 className="text-lg font-semibold text-fg">{entry.group.title}</h3>
+      <p className="mb-5 max-w-prose text-sm text-fg-subtle">{entry.group.description}</p>
       <GroupBody {...entry} />
     </section>
   );
@@ -216,7 +216,7 @@ function GroupSection(entry: TokenGroupWithTokens) {
 function Sections({ ids }: { ids: string[] }) {
   const byId = new Map(getTokenGroups().map((g) => [g.group.id, g]));
   return (
-    <div className="max-w-5xl text-foreground">
+    <div className="max-w-5xl text-fg">
       {ids
         .map((id) => byId.get(id))
         .filter((g): g is TokenGroupWithTokens => Boolean(g))

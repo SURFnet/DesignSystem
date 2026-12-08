@@ -58,7 +58,7 @@ export const Shapes: Story = {
 export const CardLoading: Story = {
   render: () => ({
     template: `
-      <div class="flex w-80 flex-col gap-4 rounded-xl p-6 shadow-xs ring-1 ring-foreground/10">
+      <div class="flex w-80 flex-col gap-4 rounded-xl p-6 shadow-xs ring-1 ring-fg/10">
         <hlm-skeleton class="h-32 w-full rounded-lg" />
         <div class="flex flex-col gap-2">
           <hlm-skeleton class="h-4 w-3/4" />

@@ -28,8 +28,8 @@
   overflow: visible;
   clip-path: none;
   border-radius: var(--radius-md, calc(var(--radius, 0.625rem) * 0.8));
-  background-color: var(--theme-background-primary);
-  color: var(--theme-foreground-on-primary);
+  background-color: var(--theme-bg-primary);
+  color: var(--theme-fg-on-primary);
   font-size: 0.875rem;
   font-weight: 500;
   line-height: 1.25rem;
@@ -37,5 +37,5 @@
   text-underline-offset: 2px;
   outline: 2px solid var(--border-focus);
   outline-offset: 2px;
-  box-shadow: 0 0 0 4px var(--background-panel);
+  box-shadow: 0 0 0 4px var(--bg-panel);
 }

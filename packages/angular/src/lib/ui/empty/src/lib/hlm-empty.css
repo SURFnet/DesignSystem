@@ -24,11 +24,11 @@
 }
 
 .curve-empty--appearance-filled {
-  background-color: var(--background-panel);
+  background-color: var(--bg-panel);
 }
 
 .curve-empty--appearance-muted {
-  background-color: var(--background-section);
+  background-color: var(--bg-section);
 }
 
 .curve-empty-header {
@@ -60,8 +60,8 @@
   width: calc(var(--spacing, 0.25rem) * 10);
   height: calc(var(--spacing, 0.25rem) * 10);
   border-radius: var(--radius-lg, var(--radius, 0.625rem));
-  background-color: var(--background-element);
-  color: var(--foreground);
+  background-color: var(--bg-element);
+  color: var(--fg);
 }
 
 .curve-empty-media--variant-icon ng-icon:not([class*='text-']) {
@@ -78,7 +78,7 @@
 .curve-empty-description {
   font-size: var(--text-sm-font-size, 1rem);
   line-height: var(--text-sm-line-height, 1.5rem);
-  color: var(--foreground-subtle);
+  color: var(--fg-subtle);
 }
 
 .curve-empty-description > a {
@@ -87,7 +87,7 @@
 }
 
 .curve-empty-description > a:hover {
-  color: var(--theme-foreground-primary);
+  color: var(--theme-fg-primary);
 }
 
 .curve-empty-content {

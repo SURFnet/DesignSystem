@@ -52,7 +52,7 @@ export const Default: Story = {
         <CardDescription>A short description of what this card is about.</CardDescription>
       </CardHeader>
       <CardContent>
-        <p className="text-foreground-subtle">Card body content goes here.</p>
+        <p className="text-fg-subtle">Card body content goes here.</p>
       </CardContent>
       <CardFooter className="justify-end gap-2">
         <Button variant="outline">Cancel</Button>
@@ -72,7 +72,7 @@ export const Small: Story = {
         <CardDescription>Compact spacing variant.</CardDescription>
       </CardHeader>
       <CardContent>
-        <p className="text-foreground-subtle">Less padding all round.</p>
+        <p className="text-fg-subtle">Less padding all round.</p>
       </CardContent>
     </Card>
   ),
@@ -92,7 +92,7 @@ export const WithHeaderAction: Story = {
         </CardAction>
       </CardHeader>
       <CardContent>
-        <p className="text-foreground-subtle">Content area.</p>
+        <p className="text-fg-subtle">Content area.</p>
       </CardContent>
     </Card>
   ),

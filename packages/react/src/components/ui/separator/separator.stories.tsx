@@ -65,7 +65,7 @@ export const Horizontal: Story = {
     <div className="w-72">
       <p className="text-sm">Curve</p>
       <Separator {...args} className="my-3" />
-      <p className="text-sm text-foreground-subtle">Components for React and Angular.</p>
+      <p className="text-sm text-fg-subtle">Components for React and Angular.</p>
     </div>
   ),
 };

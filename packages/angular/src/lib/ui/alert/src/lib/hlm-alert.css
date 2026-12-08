@@ -5,7 +5,7 @@
   width: 100%;
   gap: calc(var(--spacing, 0.25rem) * 0.5);
   /* A see-through border lies over the background colour, like an inside stroke in Figma. */
-  border: 1px solid color-mix(in oklab, var(--foreground) 12%, transparent);
+  border: 1px solid color-mix(in oklab, var(--fg) 12%, transparent);
   border-radius: var(--radius-lg, var(--radius, 0.625rem));
   padding: calc(var(--spacing, 0.25rem) * 3) calc(var(--spacing, 0.25rem) * 4);
   text-align: start;
@@ -33,35 +33,35 @@
 }
 
 .curve-alert--variant-default {
-  background-color: var(--background-raised);
-  color: var(--foreground);
+  background-color: var(--bg-raised);
+  color: var(--fg);
 }
 
 .curve-alert--variant-info {
-  background-color: var(--background-info-subtle);
-  color: var(--foreground-on-info-subtle);
+  background-color: var(--bg-info-subtle);
+  color: var(--fg-on-info-subtle);
 }
 
 .curve-alert--variant-success {
-  background-color: var(--background-success-subtle);
-  color: var(--foreground-on-success-subtle);
+  background-color: var(--bg-success-subtle);
+  color: var(--fg-on-success-subtle);
 }
 
 .curve-alert--variant-warning {
-  background-color: var(--background-warning-subtle);
-  color: var(--foreground-on-warning-subtle);
+  background-color: var(--bg-warning-subtle);
+  color: var(--fg-on-warning-subtle);
 }
 
 .curve-alert--variant-danger {
-  background-color: var(--background-danger-subtle);
-  color: var(--foreground-on-danger-subtle);
+  background-color: var(--bg-danger-subtle);
+  color: var(--fg-on-danger-subtle);
 }
 
 .curve-alert--variant-info > .curve-alert-title,
 .curve-alert--variant-success > .curve-alert-title,
 .curve-alert--variant-warning > .curve-alert-title,
 .curve-alert--variant-danger > .curve-alert-title {
-  color: var(--foreground);
+  color: var(--fg);
 }
 
 .curve-alert-title {
@@ -76,7 +76,7 @@
   font-size: 0.875rem;
   line-height: 1.25rem;
   text-wrap: balance;
-  color: var(--foreground-subtle);
+  color: var(--fg-subtle);
 }
 
 @media (min-width: 48rem) {
@@ -97,7 +97,7 @@
 
 .curve-alert-title a:hover,
 .curve-alert-description a:hover {
-  color: var(--foreground);
+  color: var(--fg);
 }
 
 /* Links listed on their own lines (e.g. an error summary) aren't inline in a

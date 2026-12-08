@@ -13,7 +13,7 @@ shows up as a visual difference). Replace the class strings in the helm directiv
 - Name classes `curve-<component>[-part]` with BEM modifiers (`curve-card--size-sm`), set
   via `classes(() => 'curve-card')`. Keep Tailwind `group/*` / `peer/*` marker classes the
   helm code had — consumers' Tailwind may use them.
-- Use Curve tokens (`var(--theme-background-primary)`, `calc(var(--spacing, 0.25rem) * 4)`,
+- Use Curve tokens (`var(--theme-bg-primary)`, `calc(var(--spacing, 0.25rem) * 4)`,
   `var(--radius-md, …)`) and Spartan's state attributes (`[data-state='open']`,
   `[data-disabled]`, `[data-matches-spartan-invalid='true']`).
 - Translate faithfully — pitfalls (`ng-icon` host styles, runtime CSS layers, class strings

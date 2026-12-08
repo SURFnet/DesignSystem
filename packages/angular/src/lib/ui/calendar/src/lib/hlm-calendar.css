@@ -80,7 +80,7 @@
   line-height: 1.25rem;
   font-weight: 500;
   white-space: nowrap;
-  color: var(--foreground);
+  color: var(--fg);
   transition-property:
     color, background-color, border-color, outline-color, text-decoration-color, fill, stroke;
   transition-duration: 150ms;
@@ -104,8 +104,8 @@
 }
 
 .curve-calendar-nav:hover {
-  background-color: var(--background-hover);
-  color: var(--foreground);
+  background-color: var(--bg-hover);
+  color: var(--fg);
   opacity: 1;
 }
 
@@ -119,7 +119,7 @@
 
 .curve-calendar-nav--outline:focus-visible {
   box-shadow:
-    0 0 0 2px var(--background-panel),
+    0 0 0 2px var(--bg-panel),
     0 0 0 4px var(--border-focus);
 }
 
@@ -147,7 +147,7 @@
   border-radius: var(--radius-md, calc(var(--radius, 0.625rem) * 0.8));
   font-size: 0.8rem;
   font-weight: 400;
-  color: var(--foreground-subtle);
+  color: var(--fg-subtle);
 }
 
 .curve-calendar-week {
@@ -172,7 +172,7 @@
 }
 
 .curve-calendar-cell[data-selected] {
-  background-color: var(--background-element);
+  background-color: var(--bg-element);
 }
 
 .curve-calendar-cell:not(.curve-calendar-cell--range):first-child[data-selected] {
@@ -186,7 +186,7 @@
 }
 
 .curve-calendar-cell[data-selected][data-outside] {
-  background-color: color-mix(in oklab, var(--background-element) 50%, transparent);
+  background-color: color-mix(in oklab, var(--bg-element) 50%, transparent);
 }
 
 .curve-calendar-cell:not(.curve-calendar-cell--range):has([aria-selected].day-range-end) {
@@ -201,7 +201,7 @@
   position: absolute;
   inset-block: 0;
   width: calc(var(--spacing, 0.25rem) * 4);
-  background-color: var(--background-element);
+  background-color: var(--bg-element);
 }
 
 .curve-calendar-cell--range:has([data-range-end])::after {
@@ -241,12 +241,12 @@
 }
 
 .curve-button.curve-calendar-day[data-disabled] {
-  color: var(--foreground-subtle);
+  color: var(--fg-subtle);
   opacity: 0.5;
 }
 
 .curve-button.curve-calendar-day[data-outside] {
-  color: var(--foreground-subtle);
+  color: var(--fg-subtle);
 }
 
 .curve-button.curve-calendar-day--single[data-outside],
@@ -256,46 +256,46 @@
 
 .curve-button.curve-calendar-day--single[data-outside][aria-selected='true'],
 .curve-button.curve-calendar-day--multi[data-outside][aria-selected='true'] {
-  background-color: color-mix(in oklab, var(--background-element) 50%, transparent);
+  background-color: color-mix(in oklab, var(--bg-element) 50%, transparent);
   opacity: 0.3;
 }
 
 .curve-button.curve-calendar-day[data-outside][aria-selected='true'] {
-  color: var(--foreground-subtle);
+  color: var(--fg-subtle);
 }
 
 .curve-button.curve-calendar-day--range[data-range-between] {
   border-radius: 0;
-  background-color: var(--background-element);
-  color: var(--foreground);
+  background-color: var(--bg-element);
+  color: var(--fg);
 }
 
 .curve-button.curve-calendar-day[data-selected] {
-  background-color: var(--theme-background-primary);
-  color: var(--theme-foreground-on-primary);
+  background-color: var(--theme-bg-primary);
+  color: var(--theme-fg-on-primary);
 }
 
 .curve-button.curve-calendar-day--single[data-selected]:hover,
 .curve-button.curve-calendar-day--multi[data-selected]:hover {
-  background-color: var(--theme-background-primary);
+  background-color: var(--theme-bg-primary);
 }
 
 .curve-button.curve-calendar-day--multi[data-selected]:hover {
-  color: var(--theme-foreground-on-primary);
+  color: var(--theme-fg-on-primary);
 }
 
 .curve-button.curve-calendar-day[data-selected]:focus {
-  background-color: var(--theme-background-primary);
-  color: var(--theme-foreground-on-primary);
+  background-color: var(--theme-bg-primary);
+  color: var(--theme-fg-on-primary);
 }
 
 .curve-button.curve-calendar-day[data-today] {
-  background-color: var(--background-element);
-  color: var(--foreground);
+  background-color: var(--bg-element);
+  color: var(--fg);
 }
 
 .dark .curve-button.curve-calendar-day:hover {
-  color: var(--foreground);
+  color: var(--fg);
 }
 
 /* Highlighted days get a small dot. */
@@ -308,5 +308,5 @@
   height: calc(var(--spacing, 0.25rem) * 1);
   translate: -50% 0;
   border-radius: calc(infinity * 1px);
-  background-color: var(--background-danger);
+  background-color: var(--bg-danger);
 }

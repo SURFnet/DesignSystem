@@ -4,7 +4,7 @@
   min-width: 0;
   border: 1px solid var(--border-field);
   border-radius: var(--radius-md, calc(var(--radius, 0.625rem) * 0.8));
-  background-color: var(--background-field);
+  background-color: var(--bg-field);
   padding: 0.25rem calc(var(--spacing, 0.25rem) * 2.5);
   font-size: 1rem;
   line-height: 1.5rem;
@@ -16,7 +16,7 @@
 }
 
 .input::placeholder {
-  color: var(--foreground-placeholder);
+  color: var(--fg-placeholder);
 }
 
 .input:hover:where(:not(:disabled)) {
@@ -40,7 +40,7 @@
 }
 
 :global(.dark) .input {
-  background-color: var(--background-field);
+  background-color: var(--bg-field);
 }
 
 :global(.dark) .input[aria-invalid='true'] {
@@ -62,5 +62,5 @@
   background-color: transparent;
   font-size: 0.875rem;
   font-weight: 500;
-  color: var(--foreground);
+  color: var(--fg);
 }

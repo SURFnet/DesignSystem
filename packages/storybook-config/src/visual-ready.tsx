@@ -19,7 +19,7 @@ function waitForPreviewStyles(timeoutMs = 20_000): Promise<boolean> {
     const deadline = performance.now() + timeoutMs;
     const tick = () => {
       const root = document.documentElement;
-      const bg = getComputedStyle(root).getPropertyValue('--background-panel').trim();
+      const bg = getComputedStyle(root).getPropertyValue('--bg-panel').trim();
       const font = getComputedStyle(root).fontFamily.toLowerCase();
       if (!bg || font.includes('times new roman')) {
         if (performance.now() >= deadline) {

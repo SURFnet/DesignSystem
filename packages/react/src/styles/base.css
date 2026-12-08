@@ -9,6 +9,6 @@ html {
 }
 
 body {
-  background-color: var(--background-panel);
-  color: var(--foreground);
+  background-color: var(--bg-panel);
+  color: var(--fg);
 }
