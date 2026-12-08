@@ -1,8 +1,4 @@
 {
-  "foreground": {
-    "$type": "color",
-    "$value": "rgba(250, 250, 250, 1)"
-  },
   "chart-1": {
     "$type": "color",
     "$value": "rgba(29, 78, 216, 1)"
@@ -31,123 +27,123 @@
     "$type": "fontFamily",
     "$value": "\"Geist Mono\", monospace"
   },
-  "theme-background-primary": {
+  "theme-bg-primary": {
     "$type": "color",
     "$value": "rgba(233, 119, 47, 1)"
   },
-  "theme-background-primary-hover": {
+  "theme-bg-primary-hover": {
     "$type": "color",
     "$value": "rgba(255, 136, 63, 1)"
   },
-  "theme-background-primary-pressed": {
+  "theme-bg-primary-pressed": {
     "$type": "color",
     "$value": "rgba(255, 153, 89, 1)"
   },
-  "theme-background-primary-subtle": {
+  "theme-bg-primary-subtle": {
     "$type": "color",
     "$value": "rgba(159, 74, 26, 1)"
   },
-  "theme-background-secondary": {
+  "theme-bg-secondary": {
     "$type": "color",
     "$value": "rgba(3, 37, 97, 1)"
   },
-  "theme-background-secondary-hover": {
+  "theme-bg-secondary-hover": {
     "$type": "color",
     "$value": "rgba(4, 50, 134, 1)"
   },
-  "theme-background-secondary-pressed": {
+  "theme-bg-secondary-pressed": {
     "$type": "color",
     "$value": "rgba(5, 62, 170, 1)"
   },
-  "background-base": {
+  "bg-base": {
     "$type": "color",
     "$value": "rgba(10, 10, 10, 1)"
   },
-  "background-panel": {
+  "bg-panel": {
     "$type": "color",
     "$value": "rgba(23, 23, 23, 1)"
   },
-  "background-raised": {
+  "bg-raised": {
     "$type": "color",
     "$value": "rgba(38, 38, 38, 1)"
   },
-  "background-selected": {
+  "bg-selected": {
     "$type": "color",
     "$value": "rgba(2, 24, 61, 1)"
   },
-  "background-field": {
+  "bg-field": {
     "$type": "color",
     "$value": "rgba(10, 10, 10, 1)"
   },
-  "background-inverse": {
+  "bg-inverse": {
     "$type": "color",
     "$value": "rgba(64, 64, 64, 1)"
   },
-  "background-info": {
+  "bg-info": {
     "$type": "color",
     "$value": "rgba(110, 154, 232, 1)"
   },
-  "background-info-hover": {
+  "bg-info-hover": {
     "$type": "color",
     "$value": "rgba(6, 75, 203, 1)"
   },
-  "background-info-subtle": {
+  "bg-info-subtle": {
     "$type": "color",
     "$value": "rgba(4, 50, 134, 1)"
   },
-  "background-info-subtle-hover": {
+  "bg-info-subtle-hover": {
     "$type": "color",
     "$value": "rgba(5, 62, 170, 1)"
   },
-  "background-success": {
+  "bg-success": {
     "$type": "color",
     "$value": "rgba(0, 211, 127, 1)"
   },
-  "background-success-hover": {
+  "bg-success-hover": {
     "$type": "color",
     "$value": "rgba(3, 171, 104, 1)"
   },
-  "background-success-subtle": {
+  "bg-success-subtle": {
     "$type": "color",
     "$value": "rgba(1, 101, 61, 1)"
   },
-  "background-success-subtle-hover": {
+  "bg-success-subtle-hover": {
     "$type": "color",
     "$value": "rgba(2, 135, 82, 1)"
   },
-  "background-warning": {
+  "bg-warning": {
     "$type": "color",
     "$value": "rgba(255, 177, 128, 1)"
   },
-  "background-warning-hover": {
+  "bg-warning-hover": {
     "$type": "color",
     "$value": "rgba(255, 153, 89, 1)"
   },
-  "background-warning-subtle": {
+  "bg-warning-subtle": {
     "$type": "color",
     "$value": "rgba(115, 52, 18, 1)"
   },
-  "background-warning-subtle-hover": {
+  "bg-warning-subtle-hover": {
     "$type": "color",
     "$value": "rgba(66, 28, 8, 1)"
   },
-  "background-danger": {
+  "bg-danger": {
     "$type": "color",
     "$value": "rgba(237, 130, 124, 1)"
   },
-  "background-danger-hover": {
+  "bg-danger-hover": {
     "$type": "color",
     "$value": "rgba(246, 167, 163, 1)"
   },
-  "background-danger-pressed": {
+  "bg-danger-pressed": {
     "$type": "color",
     "$value": "rgba(255, 224, 222, 1)"
   },
-  "background-danger-subtle": {
+  "bg-danger-subtle": {
     "$type": "color",
     "$value": "rgba(114, 28, 24, 1)"
   },
-  "background-danger-subtle-hover": {
+  "bg-danger-subtle-hover": {
     "$type": "color",
     "$value": "rgba(131, 32, 27, 1)"
   },
@@ -179,83 +175,87 @@
     "$type": "color",
     "$value": "rgba(237, 130, 124, 1)"
   },
-  "foreground-subtle": {
+  "fg": {
+    "$type": "color",
+    "$value": "rgba(250, 250, 250, 1)"
+  },
+  "fg-subtle": {
     "$type": "color",
     "$value": "rgba(212, 212, 212, 1)"
   },
-  "foreground-placeholder": {
+  "fg-placeholder": {
     "$type": "color",
     "$value": "rgba(163, 163, 163, 1)"
   },
-  "foreground-disabled": {
+  "fg-disabled": {
     "$type": "color",
     "$value": "rgba(115, 115, 115, 1)"
   },
-  "foreground-on-inverse": {
+  "fg-on-inverse": {
     "$type": "color",
     "$value": "rgba(255, 255, 255, 1)"
   },
-  "foreground-on-selected": {
+  "fg-on-selected": {
     "$type": "color",
     "$value": "rgba(255, 255, 255, 1)"
   },
-  "theme-foreground-primary": {
+  "theme-fg-primary": {
     "$type": "color",
     "$value": "rgba(255, 136, 63, 1)"
   },
-  "theme-foreground-on-primary": {
+  "theme-fg-on-primary": {
     "$type": "color",
     "$value": "rgba(0, 0, 0, 1)"
   },
-  "theme-foreground-on-secondary": {
+  "theme-fg-on-secondary": {
     "$type": "color",
     "$value": "rgba(255, 255, 255, 1)"
   },
-  "foreground-info": {
+  "fg-info": {
     "$type": "color",
     "$value": "rgba(110, 154, 232, 1)"
   },
-  "foreground-on-info": {
+  "fg-on-info": {
     "$type": "color",
     "$value": "rgba(0, 0, 0, 1)"
   },
-  "foreground-on-info-subtle": {
+  "fg-on-info-subtle": {
     "$type": "color",
     "$value": "rgba(234, 240, 252, 1)"
   },
-  "foreground-success": {
+  "fg-success": {
     "$type": "color",
     "$value": "rgba(0, 211, 127, 1)"
   },
-  "foreground-on-success": {
+  "fg-on-success": {
     "$type": "color",
     "$value": "rgba(0, 0, 0, 1)"
   },
-  "foreground-on-success-subtle": {
+  "fg-on-success-subtle": {
     "$type": "color",
     "$value": "rgba(221, 253, 240, 1)"
   },
-  "foreground-warning": {
+  "fg-warning": {
     "$type": "color",
     "$value": "rgba(255, 177, 128, 1)"
   },
-  "foreground-on-warning": {
+  "fg-on-warning": {
     "$type": "color",
     "$value": "rgba(0, 0, 0, 1)"
   },
-  "foreground-on-warning-subtle": {
+  "fg-on-warning-subtle": {
     "$type": "color",
     "$value": "rgba(255, 233, 217, 1)"
   },
-  "foreground-danger": {
+  "fg-danger": {
     "$type": "color",
     "$value": "rgba(237, 130, 124, 1)"
   },
-  "foreground-on-danger": {
+  "fg-on-danger": {
     "$type": "color",
     "$value": "rgba(0, 0, 0, 1)"
   },
-  "foreground-on-danger-subtle": {
+  "fg-on-danger-subtle": {
     "$type": "color",
     "$value": "rgba(255, 224, 222, 1)"
   },
@@ -311,45 +311,17 @@
     "$type": "color",
     "$value": "rgba(255, 255, 255, 0.05)"
   },
-  "custom-accent-dark-calendar50": {
-    "$type": "color",
-    "$value": "rgba(255, 255, 255, 0.08)"
-  },
-  "custom-input50-dark-input80": {
-    "$type": "color",
-    "$value": "rgba(255, 255, 255, 0.15)"
-  },
-  "custom-input30-dark-transparent": {
-    "$type": "color",
-    "$value": "rgba(255, 255, 255, 0)"
-  },
-  "custom-input30-dark-input30": {
-    "$type": "color",
-    "$value": "rgba(255, 255, 255, 0.15)"
-  },
-  "custom-muted-dark-input50": {
-    "$type": "color",
-    "$value": "rgba(255, 255, 255, 0.08)"
-  },
   "custom-destructive20-dark-destructive40": {
     "$type": "color",
     "$value": "rgba(248, 113, 113, 0.4)"
   },
-  "custom-destructive40-dark-destructive40": {
-    "$type": "color",
-    "$value": "rgba(248, 113, 113, 0.4)"
-  },
-  "custom-amber900-dark-amber50": {
-    "$type": "color",
-    "$value": "rgba(255, 251, 235, 1)"
-  },
-  "custom-amber50-dark-amber950": {
-    "$type": "color",
-    "$value": "rgba(69, 26, 3, 1)"
-  },
-  "custom-dark-input": {
+  "custom-dark-border-field": {
     "$type": "color",
     "$value": "rgba(115, 115, 115, 1)"
+  },
+  "custom-foreground10": {
+    "$type": "color",
+    "$value": "rgba(250, 250, 250, 0.1)"
   },
   "custom-kbd-inverted": {
     "$type": "color",
