@@ -383,6 +383,9 @@ export const Sheet: Story = {
 /** The sheet, open. */
 export const SheetOpen: Story = {
   tags: ['visual-fullpage'],
+  parameters: {
+    docs: { story: { inline: false, height: 640 } },
+  },
   render: () => (
     <CurveFilter defaultValue={{ language: ['nl'] }} resultsId="results" formatCount={formatCount}>
       <SheetExample defaultOpen />
