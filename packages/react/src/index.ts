@@ -18,6 +18,7 @@ export * from '@/components/ui/command';
 export * from '@/components/ui/context-menu';
 export * from '@/components/ui/curve-data-table';
 export * from '@/components/ui/curve-page-footer';
+export * from '@/components/ui/curve-filter';
 export * from '@/components/ui/curve-page-header';
 export * from '@/components/ui/curve-stepper';
 export * from '@/components/ui/data-table';

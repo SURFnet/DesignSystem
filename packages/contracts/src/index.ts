@@ -29,6 +29,7 @@ export {
   curvePageFooterContract,
   type CurvePageFooterAppearanceName,
 } from './curve-page-footer.js';
+export { curveFilterContract } from './curve-filter.js';
 export { dataTableContract } from './data-table.js';
 export { curveDataTableContract } from './curve-data-table.js';
 export { datePickerContract } from './date-picker.js';
