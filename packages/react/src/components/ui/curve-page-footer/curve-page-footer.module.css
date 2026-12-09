@@ -1,0 +1,85 @@
+.root {
+  display: flex;
+  container-type: inline-size;
+  justify-content: space-between;
+  gap: calc(var(--spacing, 0.25rem) * 6);
+  padding: calc(var(--spacing, 0.25rem) * 4) calc(var(--spacing, 0.25rem) * 6);
+  color: var(--foreground-subtle);
+  font-size: var(--text-xs-font-size, 0.75rem);
+  line-height: var(--text-xs-line-height, 1rem);
+}
+
+.appearanceTransparent,
+.appearanceFilled,
+.appearanceMuted {
+  border-top: 1px solid color-mix(in oklch, var(--foreground) 16%, transparent);
+}
+
+.appearanceFilled {
+  background-color: var(--background-panel);
+}
+
+.appearanceMuted {
+  background-color: var(--background-base);
+}
+
+.appearancePrimary {
+  background-color: var(--theme-background-primary);
+  color: var(--theme-foreground-on-primary);
+}
+
+.appearancePrimaryStrong {
+  background-color: var(--theme-background-primary-hover);
+  color: var(--theme-foreground-on-primary);
+}
+
+.appearanceInverse {
+  background-color: var(--background-inverse);
+  color: var(--foreground-on-inverse);
+}
+
+.start,
+.end {
+  display: flex;
+  flex-wrap: wrap;
+  align-self: flex-start;
+}
+
+/* Stacked on narrow containers */
+.start {
+  flex-direction: column;
+  gap: calc(var(--spacing, 0.25rem) * 2);
+}
+
+.end {
+  align-items: center;
+  gap: calc(var(--spacing, 0.25rem) * 6);
+}
+
+/* Zero specificity, so a class on the link wins. */
+.root :where(a) {
+  border-radius: var(--radius-md, calc(var(--radius, 0.625rem) * 0.8));
+  outline: none;
+}
+
+.root :where(a):hover {
+  text-decoration: underline;
+}
+
+.root :where(a):focus-visible {
+  box-shadow: 0 0 0 3px color-mix(in oklch, var(--border-focus) 32%, transparent);
+}
+
+/* A container can't query itself, so the parts align themselves. */
+@container (min-width: 48rem) {
+  .start,
+  .end {
+    align-self: center;
+  }
+
+  .start {
+    flex-direction: row;
+    align-items: center;
+    gap: calc(var(--spacing, 0.25rem) * 4);
+  }
+}
