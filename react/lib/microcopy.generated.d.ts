@@ -47,6 +47,13 @@ declare const en: {
     readonly "curve-data-table.search": "Search {column}";
     readonly "curve-data-table.search-placeholder": "Search {column}...";
     readonly "curve-data-table.columns": "Columns";
+    readonly "curve-filter.show-more": "Show more";
+    readonly "curve-filter.show-less": "Show less";
+    readonly "curve-filter.clear": "Clear filters";
+    readonly "curve-filter.skip-to-results": "Skip to results";
+    readonly "curve-filter.chip-remove": "Remove filter";
+    readonly "curve-filter.count": "({count})";
+    readonly "curve-filter.sheet-trigger": "Filters";
     readonly "curve-page-header.more-actions": "More actions";
     readonly "curve-page-header.tabs-label": "Page navigation";
     readonly "curve-stepper.label": "Progress";
