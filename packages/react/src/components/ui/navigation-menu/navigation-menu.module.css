@@ -26,42 +26,74 @@
   position: relative;
 }
 
-.trigger {
+.root[data-orientation='horizontal'] .list,
+.root[data-orientation='horizontal'] .item {
+  height: 100%;
+}
+
+/* The menu button: a trigger, or a link at the top level of the list */
+.trigger,
+.list > .item > .link {
+  --menu-button-current: 0 0 transparent;
+
   display: inline-flex;
-  height: calc(var(--spacing, 0.25rem) * 9);
+  flex-direction: row;
+  gap: calc(var(--spacing, 0.25rem) * 1);
+  height: 100%;
+  min-height: calc(var(--spacing, 0.25rem) * 18);
   width: max-content;
   align-items: center;
   justify-content: center;
-  border-radius: var(--radius-md, calc(var(--radius, 0.625rem) * 0.8));
-  padding: calc(var(--spacing, 0.25rem) * 2) calc(var(--spacing, 0.25rem) * 4);
-  font-size: 0.875rem;
+  border-radius: 0;
+  padding: calc(var(--spacing, 0.25rem) * 1.5) calc(var(--spacing, 0.25rem) * 4);
+  background-color: transparent;
+  color: var(--foreground);
+  font-size: var(--text-sm-font-size);
   font-weight: 500;
+  line-height: var(--text-sm-line-height);
+  box-shadow: var(--menu-button-current);
   transition: all 150ms ease;
   outline: none;
 }
 
-.trigger:hover {
-  background-color: var(--background-hover);
+.root[data-orientation='vertical'] .trigger,
+.root[data-orientation='vertical'] .list > .item > .link {
+  min-height: calc(var(--spacing, 0.25rem) * 10);
+  width: 100%;
+  justify-content: space-between;
+  padding-block: calc(var(--spacing, 0.25rem) * 2);
 }
 
-.trigger:focus {
-  background-color: var(--background-hover);
+.root[data-orientation='horizontal'] .list > .item > .link[data-active] {
+  --menu-button-current: inset 0 -4px 0 var(--theme-background-primary);
 }
 
-.trigger:focus-visible {
-  box-shadow: 0 0 0 3px color-mix(in oklch, var(--border-focus) 32%, transparent);
+.root[data-orientation='vertical'] .list > .item > .link[data-active] {
+  background-color: var(--background-selected);
+  color: var(--foreground-on-selected);
+}
+
+.trigger:hover,
+.trigger[data-popup-open],
+.list > .item > .link:hover {
+  background-color: var(--background-hover);
+  box-shadow:
+    var(--menu-button-current),
+    inset 0 -1px 0 color-mix(in oklch, var(--foreground) 16%, transparent);
+}
+
+.trigger:focus-visible,
+.list > .item > .link:focus-visible {
+  background-color: var(--background-hover);
+  box-shadow:
+    var(--menu-button-current),
+    0 0 0 3px color-mix(in oklch, var(--border-focus) 32%, transparent);
   outline: 1px solid transparent;
 }
 
 .trigger:disabled {
   pointer-events: none;
   opacity: 0.5;
-}
-
-.trigger[data-open],
-.trigger[data-popup-open] {
-  background-color: var(--background-selected);
-  color: var(--foreground-on-selected);
 }
 
 .triggerCaret {
