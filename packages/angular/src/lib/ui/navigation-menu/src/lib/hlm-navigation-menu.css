@@ -131,8 +131,8 @@
   gap: calc(var(--spacing, 0.25rem) * 1);
   border-radius: var(--radius-sm, calc(var(--radius, 0.625rem) * 0.6));
   padding: calc(var(--spacing, 0.25rem) * 2);
-  font-size: 0.875rem;
-  line-height: 1.25rem;
+  font-size: var(--text-sm-font-size);
+  line-height: var(--text-sm-line-height);
   outline: none;
   transition: all 150ms cubic-bezier(0.4, 0, 0.2, 1);
 }
@@ -192,7 +192,7 @@
 }
 
 .curve-navigation-menu-content[data-orientation='horizontal'] {
-  margin-top: calc(var(--spacing, 0.25rem) * 1.5);
+  margin-top: calc(var(--spacing, 0.25rem) * 1);
 }
 
 .curve-navigation-menu-content[data-orientation='vertical'] {

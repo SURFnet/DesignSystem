@@ -142,7 +142,7 @@
   position: relative;
   height: var(--popup-height, auto);
   width: var(--popup-width, auto);
-  border-radius: var(--radius-lg, calc(var(--radius, 0.625rem) * 1));
+  border-radius: var(--radius-md, calc(var(--radius, 0.625rem) * 0.8));
   background-color: var(--background-raised);
   color: var(--foreground);
   box-shadow: var(--shadow-md, 0 4px 6px -1px rgb(0 0 0 / 0.1));
@@ -162,7 +162,8 @@
   gap: calc(var(--spacing, 0.25rem) * 1);
   border-radius: var(--radius-md, calc(var(--radius, 0.625rem) * 0.8));
   padding: calc(var(--spacing, 0.25rem) * 2);
-  font-size: 0.875rem;
+  font-size: var(--text-sm-font-size);
+  line-height: var(--text-sm-line-height);
   transition: all 150ms ease;
   outline: none;
 }
