@@ -1,5 +1,17 @@
 # @surfnet/curve-react-app
 
+## 6.0.0
+
+### Patch Changes
+
+- Updated dependencies [f793e45]
+- Updated dependencies [e766ab4]
+- Updated dependencies [6d2cc8d]
+- Updated dependencies [945f0a8]
+- Updated dependencies [7eb6d65]
+  - @surfnet/curve-react@6.0.0
+  - @surfnet/curve-tokens@6.0.0
+
 ## 5.0.0
 
 ### Patch Changes

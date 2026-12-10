@@ -1,5 +1,36 @@
 # @surfnet/curve-react
 
+## 6.0.0
+
+### Major Changes
+
+- 7eb6d65: Colour tokens get shorter names, synced from Figma (week 50). Values stay the same. Rename them in your own CSS and classes:
+
+  | Old                    | New            |
+  | ---------------------- | -------------- |
+  | `--background-*`       | `--bg-*`       |
+  | `--foreground`         | `--fg`         |
+  | `--foreground-*`       | `--fg-*`       |
+  | `--theme-background-*` | `--theme-bg-*` |
+  | `--theme-foreground-*` | `--theme-fg-*` |
+
+  The colour utilities follow the same names, for example `text-foreground-subtle` → `text-fg-subtle` and `bg-background-raised` → `bg-bg-raised`.
+
+  Removed, without a replacement: `--custom-accent-dark-calendar50`, `--custom-input50-dark-input80`, `--custom-input30-dark-transparent`, `--custom-input30-dark-input30`, `--custom-muted-dark-input50`, `--custom-destructive40-dark-destructive40`, `--custom-amber900-dark-amber50`, `--custom-amber50-dark-amber950`. `--custom-dark-input` is now `--custom-dark-border-field`.
+
+### Minor Changes
+
+- f793e45: Add `CurveFilter`: filters a list of results with groups of checkboxes, including nested ones, and shows the selected filters as chips. Groups can collapse and show a few options with a "Show more" button. It also has a clear button, a sheet for small screens and a searchable group for long lists. React only for now.
+
+  `Checkbox` now shows a dash when it's `indeterminate`.
+
+- e766ab4: Add `CurvePageFooter`: the footer at the bottom of a page, with links at the start and a logo or other content at the end.
+
+### Patch Changes
+
+- 6d2cc8d: Make Navigation menu match the design in Figma.
+- 945f0a8: Server Components: `tabsListVariants`, `toggleVariants`, `badgeVariants` and `buttonGroupVariants` can now be called from React Server Components. Components that don't need the browser (such as Alert, Badge, ButtonGroup, Table, Kbd, Skeleton and Label) no longer carry `'use client'`, so they render on the server without sending extra JavaScript.
+
 ## 5.0.0
 
 ### Major Changes
