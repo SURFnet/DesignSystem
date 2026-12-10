@@ -1,6 +1,6 @@
 {
   "name": "@surfnet/curve-typescript-config",
-  "version": "5.0.0",
+  "version": "6.0.0",
   "private": true,
   "files": [
     "base.json",
