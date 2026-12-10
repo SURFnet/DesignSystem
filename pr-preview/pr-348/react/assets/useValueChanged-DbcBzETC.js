@@ -1,1 +1,0 @@
-import{i as e,s as t}from"./preload-helper-xPQekRTU.js";import{R as n}from"./iframe-DQ0e1sSk.js";import{i as r,r as i}from"./formatErrorMessage-CE3Z_0RQ.js";import{n as a,t as o}from"./useStableCallback-Dv9hHjcH.js";function s(e,t){let n=c.useRef(e),i=a(t);r(()=>{n.current!==e&&i(n.current),n.current=e},[e,i])}var c,l=e((()=>{c=t(n(),1),i(),o()}));export{s as n,l as t};
