@@ -1,6 +1,9 @@
 import { Component, Input, type OnInit } from '@angular/core';
 import { type Meta, moduleMetadata, type StoryObj } from '@storybook/angular';
 import {
+  CONTRAST_THRESHOLDS,
+  type ContrastMatrix,
+  getContrastMatrix,
   getTokenDescription,
   getTokenGroups,
   getTokenValue,
@@ -18,7 +21,7 @@ import {
   selector: 'surf-design-tokens',
   standalone: true,
   template: `
-    <div class="max-w-5xl text-fg">
+    <div class="text-foreground">
       @for (entry of groups; track entry.group.id) {
         <section class="mb-12">
           <h3 class="text-lg font-semibold text-fg">{{ entry.group.title }}</h3>
@@ -176,10 +179,150 @@ export class DesignTokensComponent implements OnInit {
   }
 }
 
+/**
+ * Every background token (rows) against every foreground and border token
+ * (columns). Styled by the `contrast-matrix` classes in story-chrome.css. Each
+ * table shows the colours of its own `mode`, whatever the toolbar's mode is, so
+ * those colours come from the token map as CSS variables on the wrapper.
+ */
+@Component({
+  selector: 'surf-contrast-matrix',
+  standalone: true,
+  template: `
+    <div class="contrast-matrix" [class.contrast-matrix--dark]="mode === 'dark'" [style]="colors">
+      <p class="contrast-matrix__legend">
+        <span class="contrast-matrix__pass">Green</span> meets the threshold: foreground ≥
+        {{ fgThreshold }}, border ≥ {{ borderThreshold }}.
+        <span class="contrast-matrix__fail">Red with an asterisk*</span> is below it. – = not
+        applicable to this token pairing (an <code>fg-on-*</code> token on another background, or
+        <code>fg-disabled</code>, which WCAG exempts). Ratios are rounded to two decimals; pass/fail
+        uses the unrounded value. Translucent backgrounds sit over <code>bg-panel</code>;
+        translucent foregrounds and borders sit over the row background.
+      </p>
+      <div
+        role="region"
+        [attr.aria-label]="'Contrast matrix, ' + mode + ' mode'"
+        tabindex="0"
+        class="contrast-matrix__scroll"
+      >
+        <table class="contrast-matrix__table">
+          <caption class="contrast-matrix__caption">
+            {{
+              label
+            }}
+            mode
+          </caption>
+          <thead>
+            <tr>
+              <td rowspan="2" class="contrast-matrix__corner"></td>
+              <th scope="colgroup" [attr.colspan]="fgCount" class="contrast-matrix__group">
+                Foreground (≥ {{ fgThreshold }})
+              </th>
+              <th
+                scope="colgroup"
+                [attr.colspan]="matrix.columns.length - fgCount"
+                class="contrast-matrix__group contrast-matrix__group-start"
+              >
+                Border (≥ {{ borderThreshold }})
+              </th>
+            </tr>
+            <tr>
+              @for (col of matrix.columns; track col.name; let i = $index) {
+                <th
+                  scope="col"
+                  class="contrast-matrix__col"
+                  [class.contrast-matrix__group-start]="i === fgCount"
+                  [class.contrast-matrix__stripe]="isOdd(i)"
+                >
+                  <span class="contrast-matrix__col-label">
+                    <span
+                      aria-hidden="true"
+                      class="contrast-matrix__swatch"
+                      [style.background-color]="col.value"
+                    ></span>
+                    {{ col.name }}
+                  </span>
+                </th>
+              }
+            </tr>
+          </thead>
+          <tbody>
+            @for (row of matrix.rows; track row.name; let r = $index) {
+              <tr>
+                <th
+                  scope="row"
+                  class="contrast-matrix__row"
+                  [class.contrast-matrix__stripe]="isOdd(r)"
+                >
+                  <span class="contrast-matrix__row-label">
+                    <span
+                      aria-hidden="true"
+                      class="contrast-matrix__swatch"
+                      [style.background-color]="row.value"
+                    ></span>
+                    {{ row.name }}
+                  </span>
+                </th>
+                @for (cell of matrix.cells[r]; track $index; let c = $index) {
+                  <td
+                    class="contrast-matrix__cell"
+                    [class.contrast-matrix__na]="cell.pass === null"
+                    [class.contrast-matrix__pass]="cell.pass === true"
+                    [class.contrast-matrix__fail]="cell.pass === false"
+                    [class.contrast-matrix__group-start]="c === fgCount"
+                    [class.contrast-matrix__stripe]="isOdd(r) || isOdd(c)"
+                  >
+                    {{ cell.label }}{{ cell.pass === false ? '*' : '' }}
+                  </td>
+                }
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `,
+})
+export class ContrastMatrixComponent implements OnInit {
+  @Input({ required: true }) mode: 'light' | 'dark' = 'light';
+  @Input() theme = 'default';
+
+  protected matrix: ContrastMatrix = { rows: [], columns: [], cells: [] };
+  protected fgCount = 0;
+  protected label = '';
+  protected colors: Record<string, string> = {};
+  protected readonly fgThreshold = `${CONTRAST_THRESHOLDS.foreground.toFixed(2)}:1`;
+  protected readonly borderThreshold = `${CONTRAST_THRESHOLDS.border.toFixed(2)}:1`;
+
+  ngOnInit(): void {
+    this.matrix = getContrastMatrix(this.theme, this.mode);
+    this.fgCount = this.matrix.columns.filter((c) => c.kind === 'foreground').length;
+    this.label = this.mode === 'light' ? 'Light' : 'Dark';
+    this.colors = {
+      '--contrast-panel': this.color('bg-panel'),
+      '--contrast-fg': this.color('fg'),
+      '--contrast-line': this.color('border'),
+      '--contrast-edge': this.color('border-strong'),
+      '--contrast-pass': this.color('fg-success'),
+      '--contrast-fail': this.color('fg-danger'),
+      '--contrast-na': this.color('fg-subtle'),
+    };
+  }
+
+  /** Odd = 1st, 3rd, … (counting from 1), so even indexes. */
+  protected isOdd(index: number): boolean {
+    return index % 2 === 0;
+  }
+
+  private color(name: string): string {
+    return getTokenValue(this.theme, this.mode, name);
+  }
+}
+
 const meta: Meta<DesignTokensComponent> = {
   title: 'Foundations/Design Tokens',
   component: DesignTokensComponent,
-  decorators: [moduleMetadata({ imports: [DesignTokensComponent] })],
+  decorators: [moduleMetadata({ imports: [DesignTokensComponent, ContrastMatrixComponent] })],
   parameters: {
     layout: 'padded',
     docs: {
@@ -221,3 +364,33 @@ export const RadiusAndSpacing: Story = story(['radius', 'container', 'breakpoint
 
 /** Shadow primitives and blur radii. */
 export const ShadowsAndEffects: Story = story(['shadow', 'blur']);
+
+// `name` and `tags` sit on each story below, not in here: Storybook reads them from
+// the source without running it, so it can't see values returned by a function.
+const contrastStory = (mode: 'light' | 'dark'): Story => ({
+  render: (_args, { globals }) => ({
+    props: { mode, theme: globals['theme'] ?? 'default' },
+    template: `<surf-contrast-matrix [mode]="mode" [theme]="theme"></surf-contrast-matrix>`,
+  }),
+});
+
+/**
+ * Contrast of every background against every foreground and border token, in light
+ * mode. Follows the **Theme** toolbar selector.
+ */
+export const ContrastLight: Story = {
+  ...contrastStory('light'),
+  name: 'Contrast (light)',
+  // Documentation, not a component: no visual-regression screenshot.
+  tags: ['skip-visual'],
+};
+
+/**
+ * Contrast of every background against every foreground and border token, in dark
+ * mode. Follows the **Theme** toolbar selector.
+ */
+export const ContrastDark: Story = {
+  ...contrastStory('dark'),
+  name: 'Contrast (dark)',
+  tags: ['skip-visual'],
+};

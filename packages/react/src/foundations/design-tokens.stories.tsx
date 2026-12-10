@@ -1,5 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import {
+  CONTRAST_THRESHOLDS,
+  getContrastMatrix,
   getTokenDescription,
   getTokenGroups,
   getTokenValue,
@@ -216,13 +218,146 @@ function GroupSection(entry: TokenGroupWithTokens) {
 function Sections({ ids }: { ids: string[] }) {
   const byId = new Map(getTokenGroups().map((g) => [g.group.id, g]));
   return (
-    <div className="max-w-5xl text-fg">
+    <div className="text-foreground">
       {ids
         .map((id) => byId.get(id))
         .filter((g): g is TokenGroupWithTokens => Boolean(g))
         .map((g) => (
           <GroupSection key={g.group.id} {...g} />
         ))}
+    </div>
+  );
+}
+
+function Swatch({ color }: { color: string }) {
+  return (
+    <span
+      aria-hidden="true"
+      className="contrast-matrix__swatch"
+      style={{ backgroundColor: color }}
+    />
+  );
+}
+
+/** Joins the class names that are set, skipping `false` / `undefined`. */
+const classes = (...names: (string | false | undefined)[]) => names.filter(Boolean).join(' ');
+
+/**
+ * Every background token (rows) against every foreground and border token
+ * (columns). Styled by the `contrast-matrix` classes in story-chrome.css. Each
+ * table shows the colours of its own `mode`, whatever the toolbar's mode is, so
+ * those colours come from the token map as CSS variables on the wrapper.
+ */
+function ContrastMatrix({ mode }: { mode: 'light' | 'dark' }) {
+  const { theme } = useContext(ThemeContext);
+  const { rows, columns, cells } = getContrastMatrix(theme, mode);
+  const color = (name: string) => getTokenValue(theme, mode, name);
+  const colors = {
+    '--contrast-panel': color('bg-panel'),
+    '--contrast-fg': color('fg'),
+    '--contrast-line': color('border'),
+    '--contrast-edge': color('border-strong'),
+    '--contrast-pass': color('fg-success'),
+    '--contrast-fail': color('fg-danger'),
+    '--contrast-na': color('fg-subtle'),
+  } as React.CSSProperties;
+  const fgCount = columns.filter((c) => c.kind === 'foreground').length;
+  const threshold = (n: number) => `${n.toFixed(2)}:1`;
+  const label = mode === 'light' ? 'Light' : 'Dark';
+  // Odd = 1st, 3rd, … (counting from 1), so even indexes.
+  const isOdd = (index: number) => index % 2 === 0;
+
+  return (
+    <div
+      className={classes('contrast-matrix', mode === 'dark' && 'contrast-matrix--dark')}
+      style={colors}
+    >
+      <p className="contrast-matrix__legend">
+        <span className="contrast-matrix__pass">Green</span> meets the threshold: foreground ≥{' '}
+        {threshold(CONTRAST_THRESHOLDS.foreground)}, border ≥{' '}
+        {threshold(CONTRAST_THRESHOLDS.border)}.{' '}
+        <span className="contrast-matrix__fail">Red with an asterisk*</span> is below it. – = not
+        applicable to this token pairing (an <code>fg-on-*</code> token on another background, or{' '}
+        <code>fg-disabled</code>, which WCAG exempts). Ratios are rounded to two decimals; pass/fail
+        uses the unrounded value. Translucent backgrounds sit over <code>bg-panel</code>;
+        translucent foregrounds and borders sit over the row background.
+      </p>
+      <div
+        role="region"
+        aria-label={`Contrast matrix, ${label.toLowerCase()} mode`}
+        tabIndex={0}
+        className="contrast-matrix__scroll"
+      >
+        <table className="contrast-matrix__table">
+          <caption className="contrast-matrix__caption">{label} mode</caption>
+          <thead>
+            <tr>
+              <td rowSpan={2} className="contrast-matrix__corner" />
+              <th scope="colgroup" colSpan={fgCount} className="contrast-matrix__group">
+                Foreground (≥ {threshold(CONTRAST_THRESHOLDS.foreground)})
+              </th>
+              <th
+                scope="colgroup"
+                colSpan={columns.length - fgCount}
+                className="contrast-matrix__group contrast-matrix__group-start"
+              >
+                Border (≥ {threshold(CONTRAST_THRESHOLDS.border)})
+              </th>
+            </tr>
+            <tr>
+              {columns.map((col, i) => (
+                <th
+                  key={col.name}
+                  scope="col"
+                  className={classes(
+                    'contrast-matrix__col',
+                    i === fgCount && 'contrast-matrix__group-start',
+                    isOdd(i) && 'contrast-matrix__stripe',
+                  )}
+                >
+                  <span className="contrast-matrix__col-label">
+                    <Swatch color={col.value} />
+                    {col.name}
+                  </span>
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((row, r) => (
+              <tr key={row.name}>
+                <th
+                  scope="row"
+                  className={classes('contrast-matrix__row', isOdd(r) && 'contrast-matrix__stripe')}
+                >
+                  <span className="contrast-matrix__row-label">
+                    <Swatch color={row.value} />
+                    {row.name}
+                  </span>
+                </th>
+                {cells[r]!.map((cell, c) => (
+                  <td
+                    key={columns[c]!.name}
+                    className={classes(
+                      'contrast-matrix__cell',
+                      cell.pass === null
+                        ? 'contrast-matrix__na'
+                        : cell.pass
+                          ? 'contrast-matrix__pass'
+                          : 'contrast-matrix__fail',
+                      c === fgCount && 'contrast-matrix__group-start',
+                      (isOdd(r) || isOdd(c)) && 'contrast-matrix__stripe',
+                    )}
+                  >
+                    {cell.label}
+                    {cell.pass === false ? '*' : ''}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </div>
   );
 }
@@ -274,4 +409,25 @@ export const RadiusAndSpacing: Story = {
 /** Shadow primitives and blur radii. */
 export const ShadowsAndEffects: Story = {
   render: () => <Sections ids={['shadow', 'blur']} />,
+};
+
+/**
+ * Contrast of every background against every foreground and border token, in light
+ * mode. Follows the **Theme** toolbar selector.
+ */
+export const ContrastLight: Story = {
+  name: 'Contrast (light)',
+  // Documentation, not a component: no visual-regression screenshot.
+  tags: ['skip-visual'],
+  render: () => <ContrastMatrix mode="light" />,
+};
+
+/**
+ * Contrast of every background against every foreground and border token, in dark
+ * mode. Follows the **Theme** toolbar selector.
+ */
+export const ContrastDark: Story = {
+  name: 'Contrast (dark)',
+  tags: ['skip-visual'],
+  render: () => <ContrastMatrix mode="dark" />,
 };
