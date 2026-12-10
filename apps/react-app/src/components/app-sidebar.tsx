@@ -67,12 +67,12 @@ export function AppSidebar({ user }: { user: SessionUser }) {
         <SidebarMenu>
           <SidebarMenuItem>
             <SidebarMenuButton size="lg">
-              <div className="flex aspect-square size-8 items-center justify-center rounded-lg bg-theme-background-primary text-theme-foreground-on-primary">
+              <div className="flex aspect-square size-8 items-center justify-center rounded-lg bg-theme-bg-primary text-theme-fg-on-primary">
                 <TerminalWindowIcon className="size-4" />
               </div>
               <div className="flex flex-col gap-0.5 leading-none">
                 <span className="font-semibold">SURF Access</span>
-                <span className="text-xs text-foreground-subtle">v1.0.1</span>
+                <span className="text-xs text-fg-subtle">v1.0.1</span>
               </div>
               <CaretUpDownIcon className="ml-auto" />
             </SidebarMenuButton>
@@ -113,7 +113,7 @@ export function AppSidebar({ user }: { user: SessionUser }) {
                     </Avatar>
                     <div className="flex flex-col gap-0.5 leading-none">
                       <span className="font-semibold">{user.name}</span>
-                      <span className="text-xs text-foreground-subtle">{user.organisation}</span>
+                      <span className="text-xs text-fg-subtle">{user.organisation}</span>
                     </div>
                     <CaretUpDownIcon className="ml-auto" />
                   </SidebarMenuButton>
@@ -124,9 +124,7 @@ export function AppSidebar({ user }: { user: SessionUser }) {
                   <DropdownMenuLabel>
                     <div className="flex flex-col">
                       <span className="font-medium">{user.name}</span>
-                      <span className="text-xs font-normal text-foreground-subtle">
-                        {user.email}
-                      </span>
+                      <span className="text-xs font-normal text-fg-subtle">{user.email}</span>
                     </div>
                   </DropdownMenuLabel>
                 </DropdownMenuGroup>

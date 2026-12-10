@@ -4,7 +4,7 @@
   justify-content: space-between;
   gap: calc(var(--spacing, 0.25rem) * 6);
   padding: calc(var(--spacing, 0.25rem) * 4) calc(var(--spacing, 0.25rem) * 6);
-  color: var(--foreground-subtle);
+  color: var(--fg-subtle);
   font-size: var(--text-xs-font-size, 0.75rem);
   line-height: var(--text-xs-line-height, 1rem);
 }
@@ -12,30 +12,30 @@
 .appearanceTransparent,
 .appearanceFilled,
 .appearanceMuted {
-  border-top: 1px solid color-mix(in oklch, var(--foreground) 16%, transparent);
+  border-top: 1px solid color-mix(in oklch, var(--fg) 16%, transparent);
 }
 
 .appearanceFilled {
-  background-color: var(--background-panel);
+  background-color: var(--bg-panel);
 }
 
 .appearanceMuted {
-  background-color: var(--background-base);
+  background-color: var(--bg-base);
 }
 
 .appearancePrimary {
-  background-color: var(--theme-background-primary);
-  color: var(--theme-foreground-on-primary);
+  background-color: var(--theme-bg-primary);
+  color: var(--theme-fg-on-primary);
 }
 
 .appearancePrimaryStrong {
-  background-color: var(--theme-background-primary-hover);
-  color: var(--theme-foreground-on-primary);
+  background-color: var(--theme-bg-primary-hover);
+  color: var(--theme-fg-on-primary);
 }
 
 .appearanceInverse {
-  background-color: var(--background-inverse);
-  color: var(--foreground-on-inverse);
+  background-color: var(--bg-inverse);
+  color: var(--fg-on-inverse);
 }
 
 .start,
