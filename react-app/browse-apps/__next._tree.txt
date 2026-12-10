@@ -1,3 +1,3 @@
-:HL["/DesignSystem/react-app/_next/static/chunks/30ugezehktupz.css","style"]
+:HL["/DesignSystem/react-app/_next/static/chunks/02k0r85bpq3lx.css","style"]
 :HL["/DesignSystem/react-app/_next/static/chunks/0o12ntowpbqi8.css","style"]
-0:{"tree":{"name":"","param":null,"prefetchHints":16,"slots":{"children":{"name":"browse-apps","param":null,"prefetchHints":0,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":0,"slots":null}}}}},"staleTime":300,"buildId":"j7JiGe6SoQVVH7tWH5naC"}
+0:{"tree":{"name":"","param":null,"prefetchHints":16,"slots":{"children":{"name":"browse-apps","param":null,"prefetchHints":0,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":0,"slots":null}}}}},"staleTime":300,"buildId":"89cGw0-NDoAvGeiWenSEg"}
