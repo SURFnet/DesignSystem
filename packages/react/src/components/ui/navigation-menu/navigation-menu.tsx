@@ -90,7 +90,7 @@ function NavigationMenuContent({ className, ...props }: NavigationMenuPrimitive.
 function NavigationMenuPositioner({
   className,
   side = 'bottom',
-  sideOffset = 8,
+  sideOffset = 4,
   align = 'start',
   alignOffset = 0,
   ...props

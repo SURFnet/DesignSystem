@@ -27,42 +27,79 @@
   position: relative;
 }
 
-/* Trigger */
-.curve-navigation-menu-trigger {
+/* The menu button: a trigger, or a link at the top level of the list */
+.curve-navigation-menu-list[data-orientation='horizontal'],
+.curve-navigation-menu-list[data-orientation='horizontal'] > .curve-navigation-menu-item {
+  height: 100%;
+}
+
+.curve-navigation-menu-trigger,
+.curve-navigation-menu-list > .curve-navigation-menu-item > .curve-navigation-menu-link {
+  --menu-button-current: 0 0 transparent;
+
   display: inline-flex;
-  height: calc(var(--spacing, 0.25rem) * 9);
+  flex-direction: row;
+  gap: calc(var(--spacing, 0.25rem) * 1);
+  height: 100%;
+  min-height: calc(var(--spacing, 0.25rem) * 18);
   width: max-content;
   align-items: center;
   justify-content: center;
-  border-radius: var(--radius-md, calc(var(--radius, 0.625rem) * 0.8));
-  background-color: var(--background-panel);
-  padding: calc(var(--spacing, 0.25rem) * 2) calc(var(--spacing, 0.25rem) * 4);
-  font-size: 0.875rem;
-  line-height: 1.25rem;
+  border-radius: 0;
+  background-color: transparent;
+  padding: calc(var(--spacing, 0.25rem) * 1.5) calc(var(--spacing, 0.25rem) * 4);
+  color: var(--foreground);
+  font-size: var(--text-sm-font-size);
+  line-height: var(--text-sm-line-height);
   font-weight: 500;
+  box-shadow: var(--menu-button-current);
   outline: none;
-  transition-property: color, box-shadow;
+  transition-property: background-color, color, box-shadow;
   transition-duration: 150ms;
   transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.curve-navigation-menu-trigger:hover,
-.curve-navigation-menu-trigger:focus {
-  background-color: var(--background-hover);
-  color: var(--foreground);
+.curve-navigation-menu-list[data-orientation='vertical'] .curve-navigation-menu-trigger,
+.curve-navigation-menu-list[data-orientation='vertical']
+  > .curve-navigation-menu-item
+  > .curve-navigation-menu-link {
+  min-height: calc(var(--spacing, 0.25rem) * 10);
+  width: 100%;
+  justify-content: space-between;
+  padding-block: calc(var(--spacing, 0.25rem) * 2);
 }
 
-.curve-navigation-menu-trigger[data-state='open'],
-.curve-navigation-menu-trigger[data-state='open']:hover,
-.curve-navigation-menu-trigger[data-state='open']:focus {
+.curve-navigation-menu-list[data-orientation='horizontal']
+  > .curve-navigation-menu-item
+  > .curve-navigation-menu-link[data-current='true'] {
+  --menu-button-current: inset 0 -4px 0 var(--theme-background-primary);
+}
+
+.curve-navigation-menu-list[data-orientation='vertical']
+  > .curve-navigation-menu-item
+  > .curve-navigation-menu-link[data-current='true'] {
   background-color: var(--background-selected);
   color: var(--foreground-on-selected);
 }
 
-.curve-navigation-menu-trigger:focus-visible {
-  outline-style: solid;
-  outline-width: 1px;
-  box-shadow: 0 0 0 3px color-mix(in oklab, var(--border-focus) 32%, transparent);
+.curve-navigation-menu-trigger:hover,
+.curve-navigation-menu-trigger[data-state='open'],
+.curve-navigation-menu-list > .curve-navigation-menu-item > .curve-navigation-menu-link:hover {
+  background-color: var(--background-hover);
+  box-shadow:
+    var(--menu-button-current),
+    inset 0 -1px 0 color-mix(in oklab, var(--foreground) 16%, transparent);
+}
+
+.curve-navigation-menu-trigger:focus-visible,
+.curve-navigation-menu-list
+  > .curve-navigation-menu-item
+  > .curve-navigation-menu-link:focus-visible {
+  background-color: var(--background-hover);
+  box-shadow:
+    var(--menu-button-current),
+    0 0 0 3px color-mix(in oklab, var(--border-focus) 32%, transparent);
+  outline: 1px solid transparent;
 }
 
 .curve-navigation-menu-trigger:disabled {
@@ -71,6 +108,8 @@
 }
 
 .curve-navigation-menu-trigger-icon {
+  --ng-icon__size: 0.75rem;
+
   position: relative;
   top: 1px;
   margin-left: calc(var(--spacing, 0.25rem) * 1);
@@ -92,8 +131,8 @@
   gap: calc(var(--spacing, 0.25rem) * 1);
   border-radius: var(--radius-sm, calc(var(--radius, 0.625rem) * 0.6));
   padding: calc(var(--spacing, 0.25rem) * 2);
-  font-size: 0.875rem;
-  line-height: 1.25rem;
+  font-size: var(--text-sm-font-size);
+  line-height: var(--text-sm-line-height);
   outline: none;
   transition: all 150ms cubic-bezier(0.4, 0, 0.2, 1);
 }
@@ -153,7 +192,7 @@
 }
 
 .curve-navigation-menu-content[data-orientation='horizontal'] {
-  margin-top: calc(var(--spacing, 0.25rem) * 1.5);
+  margin-top: calc(var(--spacing, 0.25rem) * 1);
 }
 
 .curve-navigation-menu-content[data-orientation='vertical'] {
