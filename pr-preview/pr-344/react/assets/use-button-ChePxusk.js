@@ -1,0 +1,1 @@
+import{i as e}from"./preload-helper-xPQekRTU.js";import{t}from"./useButton-W3cj3muT.js";var n=e((()=>{t()}));export{n as t};
