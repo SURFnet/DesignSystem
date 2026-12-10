@@ -21,7 +21,7 @@ import {
   selector: 'surf-design-tokens',
   standalone: true,
   template: `
-    <div class="text-foreground">
+    <div class="text-fg">
       @for (entry of groups; track entry.group.id) {
         <section class="mb-12">
           <h3 class="text-lg font-semibold text-fg">{{ entry.group.title }}</h3>

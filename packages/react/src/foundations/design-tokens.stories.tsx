@@ -218,7 +218,7 @@ function GroupSection(entry: TokenGroupWithTokens) {
 function Sections({ ids }: { ids: string[] }) {
   const byId = new Map(getTokenGroups().map((g) => [g.group.id, g]));
   return (
-    <div className="text-foreground">
+    <div className="text-fg">
       {ids
         .map((id) => byId.get(id))
         .filter((g): g is TokenGroupWithTokens => Boolean(g))
