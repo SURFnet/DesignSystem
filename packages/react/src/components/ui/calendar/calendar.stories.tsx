@@ -63,7 +63,7 @@ export const Single: Story = {
         mode="single"
         selected={date}
         onSelect={setDate}
-        className="rounded-md ring-1 ring-foreground/10"
+        className="rounded-md ring-1 ring-fg/10"
       />
     );
   },
@@ -79,7 +79,7 @@ export const Multiple: Story = {
         mode="multiple"
         selected={dates}
         onSelect={setDates}
-        className="rounded-md ring-1 ring-foreground/10"
+        className="rounded-md ring-1 ring-fg/10"
       />
     );
   },
@@ -95,7 +95,7 @@ export const Range: Story = {
         mode="range"
         selected={range}
         onSelect={setRange}
-        className="rounded-md ring-1 ring-foreground/10"
+        className="rounded-md ring-1 ring-fg/10"
       />
     );
   },
@@ -112,7 +112,7 @@ export const TwoMonths: Story = {
         numberOfMonths={2}
         selected={range}
         onSelect={setRange}
-        className="rounded-md ring-1 ring-foreground/10"
+        className="rounded-md ring-1 ring-fg/10"
       />
     );
   },
@@ -129,7 +129,7 @@ export const DropdownCaption: Story = {
         mode="single"
         selected={date}
         onSelect={setDate}
-        className="rounded-md ring-1 ring-foreground/10"
+        className="rounded-md ring-1 ring-fg/10"
       />
     );
   },
@@ -146,7 +146,7 @@ export const DisabledDates: Story = {
         selected={date}
         onSelect={setDate}
         disabled={{ dayOfWeek: [0, 6] }}
-        className="rounded-md ring-1 ring-foreground/10"
+        className="rounded-md ring-1 ring-fg/10"
       />
     );
   },
@@ -163,7 +163,7 @@ export const WithFooter: Story = {
         selected={date}
         onSelect={setDate}
         footer={date ? `Selected: ${date.toLocaleDateString()}` : 'Pick a day.'}
-        className="rounded-md ring-1 ring-foreground/10"
+        className="rounded-md ring-1 ring-fg/10"
       />
     );
   },

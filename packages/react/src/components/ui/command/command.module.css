@@ -5,9 +5,9 @@
   flex-direction: column;
   overflow: hidden;
   border-radius: var(--radius-xl, calc(var(--radius, 0.625rem) * 1.2));
-  background-color: var(--background-raised);
+  background-color: var(--bg-raised);
   padding: calc(var(--spacing, 0.25rem) * 1);
-  color: var(--foreground);
+  color: var(--fg);
 }
 
 .dialogContent {
@@ -87,14 +87,14 @@
 .group {
   overflow: hidden;
   padding: calc(var(--spacing, 0.25rem) * 1);
-  color: var(--foreground);
+  color: var(--fg);
 }
 
 .group :global([cmdk-group-heading]) {
   padding: calc(var(--spacing, 0.25rem) * 1.5) calc(var(--spacing, 0.25rem) * 2);
   font-size: 0.75rem;
   font-weight: 500;
-  color: var(--foreground-subtle);
+  color: var(--fg-subtle);
 }
 
 .separator {
@@ -123,8 +123,8 @@
 }
 
 .item[data-selected='true'] {
-  background-color: var(--background-hover);
-  color: var(--foreground);
+  background-color: var(--bg-hover);
+  color: var(--fg);
 }
 
 .item svg {
@@ -135,7 +135,7 @@
 }
 
 .item[data-selected='true'] svg {
-  color: var(--foreground);
+  color: var(--fg);
 }
 
 .itemCheck {
@@ -155,9 +155,9 @@
   margin-left: auto;
   font-size: 0.75rem;
   letter-spacing: 0.1em;
-  color: var(--foreground-subtle);
+  color: var(--fg-subtle);
 }
 
 .item[data-selected='true'] .shortcut {
-  color: var(--foreground);
+  color: var(--fg);
 }

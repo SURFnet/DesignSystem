@@ -18,8 +18,8 @@ export const emptyContract = defineContract({
     appearances: {
       transparent: 'No border and no background — blends into the surface it sits on.',
       boxed: 'Dashed border, no background.',
-      filled: 'Panel background (`--background-panel`), no border.',
-      muted: 'Subtle section background (`--background-section`), no border.',
+      filled: 'Panel background (`--bg-panel`), no border.',
+      muted: 'Subtle section background (`--bg-section`), no border.',
     },
   },
 });

@@ -12,11 +12,11 @@ export const curvePageFooterContract = defineContract({
       "The footer at the bottom of a page, with links at the start and a logo or other content at the end. They're side by side on wide containers and stacked on narrow ones.",
     appearances: {
       transparent: 'No background, with a border on top — blends into the page.',
-      filled: 'Panel background (`--background-panel`), with a border on top.',
-      muted: 'Base background (`--background-base`), with a border on top.',
-      primary: 'Primary background (`--theme-background-primary`).',
-      'primary-strong': 'Darker primary background (`--theme-background-primary-hover`).',
-      inverse: 'Inverse background (`--background-inverse`) with light text.',
+      filled: 'Panel background (`--bg-panel`), with a border on top.',
+      muted: 'Base background (`--bg-base`), with a border on top.',
+      primary: 'Primary background (`--theme-bg-primary`).',
+      'primary-strong': 'Darker primary background (`--theme-bg-primary-hover`).',
+      inverse: 'Inverse background (`--bg-inverse`) with light text.',
     },
   },
 });

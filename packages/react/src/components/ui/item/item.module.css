@@ -41,7 +41,7 @@
 }
 
 .item a:hover {
-  background-color: var(--background-hover);
+  background-color: var(--bg-hover);
 }
 
 .variantDefault {
@@ -54,7 +54,7 @@
 
 .variantMuted {
   border-color: transparent;
-  background-color: var(--background-section);
+  background-color: var(--bg-section);
 }
 
 .sizeDefault {
@@ -155,7 +155,7 @@
   font-size: 0.875rem;
   line-height: 1.5;
   font-weight: 400;
-  color: var(--foreground-subtle);
+  color: var(--fg-subtle);
 }
 
 .sizeXs .description {
@@ -168,7 +168,7 @@
 }
 
 .description a:hover {
-  color: var(--theme-background-primary);
+  color: var(--theme-bg-primary);
 }
 
 .actions {

@@ -11,6 +11,6 @@
 
 .skeleton {
   border-radius: var(--radius-md, calc(var(--radius, 0.625rem) * 0.8));
-  background-color: var(--background-element);
+  background-color: var(--bg-element);
   animation: skeletonPulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
 }

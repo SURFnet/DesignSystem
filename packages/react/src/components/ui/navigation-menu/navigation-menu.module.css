@@ -47,7 +47,7 @@
   border-radius: 0;
   padding: calc(var(--spacing, 0.25rem) * 1.5) calc(var(--spacing, 0.25rem) * 4);
   background-color: transparent;
-  color: var(--foreground);
+  color: var(--fg);
   font-size: var(--text-sm-font-size);
   font-weight: 500;
   line-height: var(--text-sm-line-height);
@@ -65,26 +65,26 @@
 }
 
 .root[data-orientation='horizontal'] .list > .item > .link[data-active] {
-  --menu-button-current: inset 0 -4px 0 var(--theme-background-primary);
+  --menu-button-current: inset 0 -4px 0 var(--theme-bg-primary);
 }
 
 .root[data-orientation='vertical'] .list > .item > .link[data-active] {
-  background-color: var(--background-selected);
-  color: var(--foreground-on-selected);
+  background-color: var(--bg-selected);
+  color: var(--fg-on-selected);
 }
 
 .trigger:hover,
 .trigger[data-popup-open],
 .list > .item > .link:hover {
-  background-color: var(--background-hover);
+  background-color: var(--bg-hover);
   box-shadow:
     var(--menu-button-current),
-    inset 0 -1px 0 color-mix(in oklch, var(--foreground) 16%, transparent);
+    inset 0 -1px 0 color-mix(in oklch, var(--fg) 16%, transparent);
 }
 
 .trigger:focus-visible,
 .list > .item > .link:focus-visible {
-  background-color: var(--background-hover);
+  background-color: var(--bg-hover);
   box-shadow:
     var(--menu-button-current),
     0 0 0 3px color-mix(in oklch, var(--border-focus) 32%, transparent);
@@ -119,10 +119,10 @@
 
 .root[data-viewport='false'] .content {
   border-radius: var(--radius-md, calc(var(--radius, 0.625rem) * 0.8));
-  background-color: var(--background-raised);
-  color: var(--foreground);
+  background-color: var(--bg-raised);
+  color: var(--fg);
   box-shadow: var(--shadow-md, 0 4px 6px -1px rgb(0 0 0 / 0.1));
-  outline: 1px solid color-mix(in oklch, var(--foreground) 10%, transparent);
+  outline: 1px solid color-mix(in oklch, var(--fg) 10%, transparent);
 }
 
 .content :global([data-slot='navigation-menu-link']:focus) {
@@ -143,10 +143,10 @@
   height: var(--popup-height, auto);
   width: var(--popup-width, auto);
   border-radius: var(--radius-md, calc(var(--radius, 0.625rem) * 0.8));
-  background-color: var(--background-raised);
-  color: var(--foreground);
+  background-color: var(--bg-raised);
+  color: var(--fg);
   box-shadow: var(--shadow-md, 0 4px 6px -1px rgb(0 0 0 / 0.1));
-  outline: 1px solid color-mix(in oklch, var(--foreground) 10%, transparent);
+  outline: 1px solid color-mix(in oklch, var(--fg) 10%, transparent);
 }
 
 .viewport {
@@ -169,11 +169,11 @@
 }
 
 .link:hover {
-  background-color: var(--background-hover);
+  background-color: var(--bg-hover);
 }
 
 .link:focus {
-  background-color: var(--background-hover);
+  background-color: var(--bg-hover);
 }
 
 .link:focus-visible {
@@ -182,13 +182,13 @@
 }
 
 .link[data-active='true'] {
-  background-color: var(--background-selected);
-  color: var(--foreground-on-selected);
+  background-color: var(--bg-selected);
+  color: var(--fg-on-selected);
 }
 
 .link[data-active='true']:hover,
 .link[data-active='true']:focus {
-  background-color: var(--background-selected);
+  background-color: var(--bg-selected);
 }
 
 .link svg {

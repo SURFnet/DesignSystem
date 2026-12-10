@@ -17,11 +17,11 @@
   display: flex;
   flex-direction: column;
   gap: calc(var(--spacing, 0.25rem) * 4);
-  background-color: var(--background-raised);
+  background-color: var(--bg-raised);
   background-clip: padding-box;
   font-size: 0.875rem;
   line-height: 1.25rem;
-  color: var(--foreground);
+  color: var(--fg);
   box-shadow: var(--shadow-lg, 0 10px 15px -3px rgb(0 0 0 / 0.1));
 }
 
@@ -87,13 +87,13 @@
 .title {
   font-family: var(--font-heading, inherit);
   font-weight: 500;
-  color: var(--foreground);
+  color: var(--fg);
 }
 
 .description {
   font-size: 0.875rem;
   line-height: 1.25rem;
-  color: var(--foreground-subtle);
+  color: var(--fg-subtle);
 }
 
 .srOnly {

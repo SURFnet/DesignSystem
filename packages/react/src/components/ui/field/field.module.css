@@ -43,7 +43,7 @@
 }
 
 .field[data-invalid='true'] {
-  color: var(--foreground-danger);
+  color: var(--fg-danger);
 }
 
 .field[data-orientation='vertical'] {
@@ -84,14 +84,14 @@
 }
 
 .fieldLabel:has(:is([data-state='checked'], [data-checked]:not([data-checked='false']))) {
-  border-color: color-mix(in oklab, var(--theme-background-primary) 30%, transparent);
-  background-color: var(--theme-background-primary-subtle);
+  border-color: color-mix(in oklab, var(--theme-bg-primary) 30%, transparent);
+  background-color: var(--theme-bg-primary-subtle);
 }
 
 :global(.dark)
   .fieldLabel:has(:is([data-state='checked'], [data-checked]:not([data-checked='false']))) {
-  border-color: color-mix(in oklab, var(--theme-background-primary) 20%, transparent);
-  background-color: var(--theme-background-primary-subtle);
+  border-color: color-mix(in oklab, var(--theme-bg-primary) 20%, transparent);
+  background-color: var(--theme-bg-primary-subtle);
 }
 
 /* A label wrapping a whole field becomes a selectable card. */
@@ -111,7 +111,7 @@
   font-size: 0.875rem;
   line-height: 1;
   font-weight: 400;
-  color: var(--foreground-subtle);
+  color: var(--fg-subtle);
 }
 
 .fieldTitle {
@@ -128,7 +128,7 @@
   font-size: 0.875rem;
   line-height: 1.5;
   font-weight: 400;
-  color: var(--foreground-subtle);
+  color: var(--fg-subtle);
 }
 
 .description a {
@@ -137,7 +137,7 @@
 }
 
 .description a:hover {
-  color: var(--theme-background-primary);
+  color: var(--theme-bg-primary);
 }
 
 .separator {
@@ -158,9 +158,9 @@
   display: block;
   width: fit-content;
   margin-inline: auto;
-  background-color: var(--background-panel);
+  background-color: var(--bg-panel);
   padding-inline: calc(var(--spacing, 0.25rem) * 2);
-  color: var(--foreground-subtle);
+  color: var(--fg-subtle);
 }
 
 .error {
@@ -170,7 +170,7 @@
   font-size: 0.875rem;
   line-height: 1.25rem;
   font-weight: 400;
-  color: var(--foreground-danger);
+  color: var(--fg-danger);
 }
 
 .errorIcon {

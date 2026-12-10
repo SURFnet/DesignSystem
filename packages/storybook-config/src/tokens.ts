@@ -138,8 +138,7 @@ export const TOKEN_GROUPS: TokenGroup[] = [
   {
     id: 'semantic',
     title: 'Semantic colours',
-    description:
-      'The core role-based colours (background, foreground, primary, border, …) you reach for first.',
+    description: 'The core role-based colours (bg, fg, primary, border, …) you reach for first.',
     kind: 'color',
     // Catch-all: any token not claimed above is a semantic colour.
     match: () => true,

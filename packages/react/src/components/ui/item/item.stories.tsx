@@ -295,7 +295,7 @@ export const WithHeaderAndFooter: Story = {
     <Item {...args} className="w-full max-w-md">
       <ItemHeader>
         <ItemTitle>Storage plan</ItemTitle>
-        <span className="text-sm text-foreground-subtle">80% used</span>
+        <span className="text-sm text-fg-subtle">80% used</span>
       </ItemHeader>
       <ItemContent>
         <ItemDescription>You&apos;re approaching your storage limit.</ItemDescription>

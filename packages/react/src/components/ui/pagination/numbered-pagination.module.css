@@ -12,7 +12,7 @@
   gap: calc(var(--spacing, 0.25rem) * 1);
   font-size: 0.875rem;
   white-space: nowrap;
-  color: var(--foreground-subtle);
+  color: var(--fg-subtle);
 }
 
 .controls {

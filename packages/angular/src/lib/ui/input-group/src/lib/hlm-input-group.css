@@ -21,7 +21,7 @@
 }
 
 .dark .curve-input-group {
-  background-color: var(--background-field);
+  background-color: var(--bg-field);
 }
 
 .curve-input-group:hover:where(:not(:has(:disabled))) {
@@ -112,7 +112,7 @@
   font-size: 0.875rem;
   line-height: 1.25rem;
   font-weight: 500;
-  color: var(--foreground-subtle);
+  color: var(--fg-subtle);
   user-select: none;
 }
 
@@ -185,7 +185,7 @@
   gap: calc(var(--spacing, 0.25rem) * 2);
   font-size: 0.875rem;
   line-height: 1.25rem;
-  color: var(--foreground-subtle);
+  color: var(--fg-subtle);
 }
 
 .curve-input-group-text ng-icon {

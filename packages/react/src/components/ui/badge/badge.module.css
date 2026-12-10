@@ -46,118 +46,118 @@
 }
 
 .variantDefault {
-  background-color: var(--theme-background-primary);
-  color: var(--theme-foreground-on-primary);
+  background-color: var(--theme-bg-primary);
+  color: var(--theme-fg-on-primary);
 }
 
 a.variantDefault:hover {
-  background-color: var(--theme-background-primary-hover);
+  background-color: var(--theme-bg-primary-hover);
 }
 
 .variantSecondary {
-  background-color: var(--theme-background-secondary);
-  color: var(--theme-foreground-on-secondary);
+  background-color: var(--theme-bg-secondary);
+  color: var(--theme-fg-on-secondary);
 }
 
 a.variantSecondary:hover {
-  background-color: var(--theme-background-secondary-hover);
+  background-color: var(--theme-bg-secondary-hover);
 }
 
 .variantInfo {
-  background-color: var(--background-info-subtle);
-  color: var(--foreground-on-info-subtle);
+  background-color: var(--bg-info-subtle);
+  color: var(--fg-on-info-subtle);
 }
 
 .variantInfo:focus-visible {
-  box-shadow: 0 0 0 3px color-mix(in oklch, var(--background-info) 20%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in oklch, var(--bg-info) 20%, transparent);
 }
 
 :global(.dark) .variantInfo:focus-visible {
-  box-shadow: 0 0 0 3px color-mix(in oklch, var(--background-info) 40%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in oklch, var(--bg-info) 40%, transparent);
 }
 
 a.variantInfo:hover {
-  background-color: var(--background-info-subtle-hover);
+  background-color: var(--bg-info-subtle-hover);
 }
 
 .variantSuccess {
-  background-color: var(--background-success-subtle);
-  color: var(--foreground-on-success-subtle);
+  background-color: var(--bg-success-subtle);
+  color: var(--fg-on-success-subtle);
 }
 
 .variantSuccess:focus-visible {
-  box-shadow: 0 0 0 3px color-mix(in oklch, var(--background-success) 20%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in oklch, var(--bg-success) 20%, transparent);
 }
 
 :global(.dark) .variantSuccess:focus-visible {
-  box-shadow: 0 0 0 3px color-mix(in oklch, var(--background-success) 40%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in oklch, var(--bg-success) 40%, transparent);
 }
 
 a.variantSuccess:hover {
-  background-color: var(--background-success-subtle-hover);
+  background-color: var(--bg-success-subtle-hover);
 }
 
 .variantWarning {
-  background-color: var(--background-warning-subtle);
-  color: var(--foreground-on-warning-subtle);
+  background-color: var(--bg-warning-subtle);
+  color: var(--fg-on-warning-subtle);
 }
 
 .variantWarning:focus-visible {
-  box-shadow: 0 0 0 3px color-mix(in oklch, var(--background-warning) 20%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in oklch, var(--bg-warning) 20%, transparent);
 }
 
 :global(.dark) .variantWarning:focus-visible {
-  box-shadow: 0 0 0 3px color-mix(in oklch, var(--background-warning) 40%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in oklch, var(--bg-warning) 40%, transparent);
 }
 
 a.variantWarning:hover {
-  background-color: var(--background-warning-subtle-hover);
+  background-color: var(--bg-warning-subtle-hover);
 }
 
 .variantDanger {
-  background-color: var(--background-danger-subtle);
-  color: var(--foreground-on-danger-subtle);
+  background-color: var(--bg-danger-subtle);
+  color: var(--fg-on-danger-subtle);
 }
 
 .variantDanger:focus-visible {
-  box-shadow: 0 0 0 3px color-mix(in oklch, var(--background-danger) 20%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in oklch, var(--bg-danger) 20%, transparent);
 }
 
 :global(.dark) .variantDanger:focus-visible {
-  box-shadow: 0 0 0 3px color-mix(in oklch, var(--background-danger) 40%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in oklch, var(--bg-danger) 40%, transparent);
 }
 
 a.variantDanger:hover {
-  background-color: var(--background-danger-subtle-hover);
+  background-color: var(--bg-danger-subtle-hover);
 }
 
 .variantOutline {
   border-color: var(--border);
-  color: var(--foreground);
+  color: var(--fg);
 }
 
 a.variantOutline:hover {
-  background-color: var(--background-hover);
-  color: var(--foreground-subtle);
+  background-color: var(--bg-hover);
+  color: var(--fg-subtle);
 }
 
 .variantGhost {
   background-color: transparent;
-  color: var(--foreground);
+  color: var(--fg);
 }
 
 .variantGhost:hover {
-  background-color: var(--background-hover);
-  color: var(--foreground-subtle);
+  background-color: var(--bg-hover);
+  color: var(--fg-subtle);
 }
 
 :global(.dark) .variantGhost:hover {
-  background-color: var(--background-hover);
+  background-color: var(--bg-hover);
 }
 
 .variantLink {
   background-color: transparent;
-  color: var(--theme-foreground-primary);
+  color: var(--theme-fg-primary);
   text-underline-offset: 4px;
 }
 

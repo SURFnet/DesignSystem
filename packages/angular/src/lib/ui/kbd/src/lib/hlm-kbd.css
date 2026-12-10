@@ -9,13 +9,13 @@
   justify-content: center;
   gap: calc(var(--spacing, 0.25rem) * 1);
   border-radius: var(--radius-sm, calc(var(--radius, 0.625rem) * 0.6));
-  background-color: var(--background-element);
+  background-color: var(--bg-element);
   padding-inline: calc(var(--spacing, 0.25rem) * 1);
   font-family: var(--font-sans);
   font-size: 0.75rem;
   line-height: 1rem;
   font-weight: 500;
-  color: var(--foreground-subtle);
+  color: var(--fg-subtle);
   user-select: none;
 }
 
@@ -24,12 +24,12 @@
 }
 
 [data-slot='tooltip-content'] .curve-kbd {
-  background-color: color-mix(in oklab, var(--background-panel) 20%, transparent);
-  color: var(--background-panel);
+  background-color: color-mix(in oklab, var(--bg-panel) 20%, transparent);
+  color: var(--bg-panel);
 }
 
 .dark [data-slot='tooltip-content'] .curve-kbd {
-  background-color: color-mix(in oklab, var(--background-panel) 10%, transparent);
+  background-color: color-mix(in oklab, var(--bg-panel) 10%, transparent);
 }
 
 .curve-kbd-group {

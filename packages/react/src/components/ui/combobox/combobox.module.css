@@ -7,7 +7,7 @@
   pointer-events: none;
   width: 1rem;
   height: 1rem;
-  color: var(--foreground-subtle);
+  color: var(--fg-subtle);
 }
 
 .inputGroupWide {
@@ -31,10 +31,10 @@
   min-width: calc(var(--anchor-width, 12rem) + calc(var(--spacing, 0.25rem) * 7));
   overflow: hidden;
   border-radius: var(--radius-md, calc(var(--radius, 0.625rem) * 0.8));
-  background-color: var(--background-raised);
-  color: var(--foreground);
+  background-color: var(--bg-raised);
+  color: var(--fg);
   box-shadow: var(--shadow-md, 0 4px 6px -1px rgb(0 0 0 / 0.1));
-  outline: 1px solid color-mix(in oklch, var(--foreground) 10%, transparent);
+  outline: 1px solid color-mix(in oklch, var(--fg) 10%, transparent);
 }
 
 .content[data-chips='true'] {
@@ -86,8 +86,8 @@
 }
 
 .item[data-highlighted] {
-  background-color: var(--background-hover);
-  color: var(--foreground);
+  background-color: var(--bg-hover);
+  color: var(--fg);
 }
 
 .item[data-disabled] {
@@ -116,7 +116,7 @@
 .label {
   padding: calc(var(--spacing, 0.25rem) * 1.5) calc(var(--spacing, 0.25rem) * 2);
   font-size: 0.75rem;
-  color: var(--foreground-subtle);
+  color: var(--fg-subtle);
 }
 
 .empty {
@@ -126,7 +126,7 @@
   padding-block: calc(var(--spacing, 0.25rem) * 2);
   text-align: center;
   font-size: 0.875rem;
-  color: var(--foreground-subtle);
+  color: var(--fg-subtle);
 }
 
 .content[data-empty] .empty {
@@ -148,7 +148,7 @@
   gap: calc(var(--spacing, 0.25rem) * 1.5);
   border: 1px solid var(--border-field);
   border-radius: var(--radius-md, calc(var(--radius, 0.625rem) * 0.8));
-  background-color: var(--background-field);
+  background-color: var(--bg-field);
   background-clip: padding-box;
   padding: calc(var(--spacing, 0.25rem) * 1.5) calc(var(--spacing, 0.25rem) * 2.5);
   font-size: 0.875rem;
@@ -173,7 +173,7 @@
 }
 
 :global(.dark) .chips {
-  background-color: var(--background-field);
+  background-color: var(--bg-field);
 }
 
 .chips:has([data-slot='combobox-chip']) {
@@ -188,12 +188,12 @@
   justify-content: center;
   gap: calc(var(--spacing, 0.25rem) * 1);
   border-radius: var(--radius-sm, calc(var(--radius, 0.625rem) * 0.6));
-  background-color: var(--background-element);
+  background-color: var(--bg-element);
   padding-inline: calc(var(--spacing, 0.25rem) * 1.5);
   font-size: 0.75rem;
   font-weight: 500;
   white-space: nowrap;
-  color: var(--foreground);
+  color: var(--fg);
 }
 
 .chip:has([data-slot='combobox-chip-remove']) {
@@ -216,7 +216,7 @@
 }
 
 .chipsInput::placeholder {
-  color: var(--foreground-placeholder);
+  color: var(--fg-placeholder);
 }
 
 .group:has([data-slot='combobox-clear']) .comboboxTriggerButton {

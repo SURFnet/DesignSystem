@@ -48,7 +48,7 @@
   height: 1rem;
   flex-shrink: 0;
   pointer-events: none;
-  color: var(--foreground-subtle);
+  color: var(--fg-subtle);
 }
 
 .iconCollapsed {
@@ -85,7 +85,7 @@
 }
 
 .panelInner a:hover {
-  color: var(--foreground);
+  color: var(--fg);
 }
 
 .panelInner p:not(:last-child) {

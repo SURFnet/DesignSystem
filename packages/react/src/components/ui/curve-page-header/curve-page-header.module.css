@@ -41,8 +41,8 @@
 }
 
 .mediaIcon {
-  background-color: var(--background-element);
-  color: var(--foreground);
+  background-color: var(--bg-element);
+  color: var(--fg);
 }
 
 .mediaIcon svg {
@@ -76,7 +76,7 @@
   line-height: var(--text-2xl-line-height, 2rem);
   font-weight: var(--font-weight-semibold, 600);
   overflow-wrap: anywhere;
-  color: var(--foreground);
+  color: var(--fg);
 }
 
 .badges {
@@ -90,7 +90,7 @@
   margin: 0;
   font-size: var(--text-sm-font-size, 0.875rem);
   line-height: var(--text-sm-line-height, 1.25rem);
-  color: var(--foreground-subtle);
+  color: var(--fg-subtle);
 }
 
 /* Actions */
@@ -151,13 +151,13 @@
   line-height: var(--text-sm-line-height, 1.25rem);
   font-weight: var(--font-weight-medium, 500);
   white-space: nowrap;
-  color: var(--foreground-subtle);
+  color: var(--fg-subtle);
   text-decoration: none;
   transition: color 150ms ease;
 }
 
 .tab:hover {
-  color: var(--foreground);
+  color: var(--fg);
 }
 
 .tab:focus-visible {
@@ -167,6 +167,6 @@
 }
 
 .tab[aria-current='page'] {
-  border-bottom-color: var(--foreground);
-  color: var(--foreground);
+  border-bottom-color: var(--fg);
+  color: var(--fg);
 }

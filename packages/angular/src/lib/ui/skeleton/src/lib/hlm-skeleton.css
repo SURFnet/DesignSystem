@@ -2,7 +2,7 @@
 .curve-skeleton {
   display: block;
   border-radius: var(--radius-md, calc(var(--radius, 0.625rem) * 0.8));
-  background-color: var(--background-element);
+  background-color: var(--bg-element);
 }
 
 @media (prefers-reduced-motion: no-preference) {

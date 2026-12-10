@@ -7,7 +7,7 @@
   overflow-wrap: break-word;
   font-size: 0.875rem;
   line-height: 1.25rem;
-  color: var(--foreground-subtle);
+  color: var(--fg-subtle);
 }
 
 @media (min-width: 40rem) {
@@ -30,12 +30,12 @@
 }
 
 .curve-breadcrumb-link:hover {
-  color: var(--foreground);
+  color: var(--fg);
 }
 
 .curve-breadcrumb-page {
   font-weight: 400;
-  color: var(--foreground);
+  color: var(--fg);
 }
 
 /*

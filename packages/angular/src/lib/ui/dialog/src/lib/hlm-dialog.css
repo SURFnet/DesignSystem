@@ -28,13 +28,13 @@
   margin-inline: auto;
   gap: calc(var(--spacing, 0.25rem) * 6);
   border-radius: var(--radius-xl, calc(var(--radius, 0.625rem) * 1.4));
-  background-color: var(--background-raised);
+  background-color: var(--bg-raised);
   padding: var(--curve-dialog-padding);
   font-size: 0.875rem;
   line-height: 1.25rem;
-  color: var(--foreground);
+  color: var(--fg);
   outline: none;
-  box-shadow: 0 0 0 1px color-mix(in oklch, var(--foreground) 10%, transparent);
+  box-shadow: 0 0 0 1px color-mix(in oklch, var(--fg) 10%, transparent);
 }
 
 @media (min-width: 640px) {
@@ -81,7 +81,7 @@
 .curve-dialog-description {
   font-size: 0.875rem;
   line-height: 1.25rem;
-  color: var(--foreground-subtle);
+  color: var(--fg-subtle);
 }
 
 .curve-dialog-description > a {
@@ -90,7 +90,7 @@
 }
 
 .curve-dialog-description > a:hover {
-  color: var(--foreground);
+  color: var(--fg);
 }
 
 /*

@@ -39,7 +39,7 @@
 }
 
 :global(.dark) .checkbox {
-  background-color: var(--background-field);
+  background-color: var(--bg-field);
 }
 
 :global(.dark) .checkbox[aria-invalid='true'] {
@@ -50,21 +50,21 @@
 .checkbox[data-checked],
 .checkbox[data-indeterminate],
 .checkbox[aria-checked='true'] {
-  border-color: var(--theme-background-primary);
-  background-color: var(--theme-background-primary);
-  color: var(--theme-foreground-on-primary);
+  border-color: var(--theme-bg-primary);
+  background-color: var(--theme-bg-primary);
+  color: var(--theme-fg-on-primary);
 }
 
 :global(.dark) .checkbox[data-checked],
 :global(.dark) .checkbox[data-indeterminate],
 :global(.dark) .checkbox[aria-checked='true'] {
-  background-color: var(--theme-background-primary);
+  background-color: var(--theme-bg-primary);
 }
 
 .checkbox[aria-invalid='true'][data-checked],
 .checkbox[aria-invalid='true'][data-indeterminate],
 .checkbox[aria-invalid='true'][aria-checked='true'] {
-  border-color: var(--theme-background-primary);
+  border-color: var(--theme-bg-primary);
 }
 
 .indicator {

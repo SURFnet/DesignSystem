@@ -56,7 +56,7 @@ export const Default: Story = {
         <hlm-popover-content class="grid w-72 gap-4" *hlmPopoverPortal="let ctx">
           <div class="space-y-2">
             <h4 class="leading-none font-medium">Dimensions</h4>
-            <p class="text-foreground-subtle text-sm">Set the dimensions for the layer.</p>
+            <p class="text-fg-subtle text-sm">Set the dimensions for the layer.</p>
           </div>
           <div class="grid gap-2">
             <div class="grid grid-cols-3 items-center gap-4">

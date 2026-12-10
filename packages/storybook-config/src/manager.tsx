@@ -25,6 +25,11 @@ const brandMarkup = (framework: Framework) => `
   </span>
 `;
 
+// Stories with this tag open without the addon panel (Controls, Accessibility, …),
+// e.g. documentation pages that have nothing to control. Set it in the story's
+// own `tags` array: Storybook reads tags from the source, so it must be a literal.
+export const NO_PANEL_TAG = 'no-panel';
+
 // Shared manager (chrome/sidebar) theme so every framework's Storybook is
 // branded identically, save for the framework name in the title.
 export function registerManager(framework: Framework): void {
@@ -35,7 +40,16 @@ export function registerManager(framework: Framework): void {
     barBg: '#f5f5f5',
   });
 
-  addons.setConfig({ theme });
+  addons.setConfig({
+    theme,
+    layoutCustomisations: {
+      // Decided per story, so the panel comes back on stories without the tag.
+      showPanel(state, defaultValue) {
+        const entry = state.storyId ? state.index?.[state.storyId] : undefined;
+        return entry?.tags?.includes(NO_PANEL_TAG) ? false : defaultValue;
+      },
+    },
+  });
 
   registerA11yStatus();
 

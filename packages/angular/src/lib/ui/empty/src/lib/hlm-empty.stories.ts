@@ -221,7 +221,7 @@ export const Filled: Story = {
   args: { variant: 'icon', appearance: 'filled' },
   render: (args) => ({
     props: args,
-    template: `<div class="bg-background-section p-6 rounded-xl">${appearanceTemplate}</div>`,
+    template: `<div class="bg-bg-section p-6 rounded-xl">${appearanceTemplate}</div>`,
   }),
 };
 

@@ -15,7 +15,7 @@
   appearance: none;
   border: 1px solid var(--border-field);
   border-radius: var(--radius-md, calc(var(--radius, 0.625rem) * 0.8));
-  background-color: var(--background-field);
+  background-color: var(--bg-field);
   padding-block: calc(var(--spacing, 0.25rem) * 1);
   padding-inline-start: calc(var(--spacing, 0.25rem) * 2.5);
   padding-inline-end: calc(var(--spacing, 0.25rem) * 8);
@@ -34,17 +34,17 @@
 }
 
 .curve-native-select::placeholder {
-  color: var(--foreground-placeholder);
+  color: var(--fg-placeholder);
 }
 
 .curve-native-select::selection,
 .curve-native-select *::selection {
-  background-color: var(--theme-background-primary);
-  color: var(--theme-foreground-on-primary);
+  background-color: var(--theme-bg-primary);
+  color: var(--theme-fg-on-primary);
 }
 
 .dark .curve-native-select {
-  background-color: var(--background-field);
+  background-color: var(--bg-field);
 }
 
 .dark .curve-native-select:hover {
@@ -84,7 +84,7 @@
   inset-inline-end: calc(var(--spacing, 0.25rem) * 2.5);
   translate: 0 -50%;
   font-size: calc(var(--spacing, 0.25rem) * 4);
-  color: var(--foreground-subtle);
+  color: var(--fg-subtle);
   user-select: none;
 }
 

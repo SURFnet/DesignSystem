@@ -41,7 +41,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 const triggerAreaClassName =
-  'flex h-32 w-64 items-center justify-center rounded-md border border-dashed text-sm text-foreground-subtle select-none';
+  'flex h-32 w-64 items-center justify-center rounded-md border border-dashed text-sm text-fg-subtle select-none';
 
 /** Right-click the area to reveal a menu with a label, grouped items, and a destructive action. */
 export const Default: Story = {

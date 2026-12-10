@@ -21,7 +21,7 @@
 }
 
 .dark .curve-checkbox {
-  background-color: var(--background-field);
+  background-color: var(--bg-field);
 }
 
 .curve-checkbox:focus-visible {
@@ -33,9 +33,9 @@
 
 .curve-checkbox:is([data-state='checked'], [data-checked]:not([data-checked='false'])),
 .dark .curve-checkbox:is([data-state='checked'], [data-checked]:not([data-checked='false'])) {
-  border-color: var(--theme-background-primary);
-  background-color: var(--theme-background-primary);
-  color: var(--theme-foreground-on-primary);
+  border-color: var(--theme-bg-primary);
+  background-color: var(--theme-bg-primary);
+  color: var(--theme-fg-on-primary);
 }
 
 .curve-checkbox[data-matches-spartan-invalid='true'] {
@@ -53,7 +53,7 @@
 }
 
 .curve-checkbox[data-matches-spartan-invalid='true'][aria-checked='true'] {
-  border-color: var(--theme-background-primary);
+  border-color: var(--theme-bg-primary);
 }
 
 /* Invalid via the control state (forceInvalid or form validation). */

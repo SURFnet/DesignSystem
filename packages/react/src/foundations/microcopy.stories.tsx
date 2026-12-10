@@ -45,7 +45,7 @@ function Row({ row }: { row: MicrocopyRow }) {
     <tr className="border-b border-border">
       <td style={cell}>
         <div className="font-mono text-sm">{row.key}</div>
-        <div className="text-xs text-foreground-subtle">
+        <div className="text-xs text-fg-subtle">
           {MICROCOPY_KINDS[row.kind]}
           {row.example ? ' · example of a format' : ''}
         </div>
@@ -63,12 +63,12 @@ function Row({ row }: { row: MicrocopyRow }) {
         {row.react ? (
           <>
             <code className="font-mono">{row.react.where}</code>
-            <div className="text-foreground-subtle">
+            <div className="text-fg-subtle">
               {row.react.change ? <Inline text={row.react.change} /> : 'Language only'}
             </div>
           </>
         ) : (
-          <span className="text-foreground-subtle">Not in React</span>
+          <span className="text-fg-subtle">Not in React</span>
         )}
       </td>
     </tr>
@@ -77,13 +77,13 @@ function Row({ row }: { row: MicrocopyRow }) {
 
 function MicrocopyTable() {
   return (
-    <div className="max-w-5xl text-foreground">
+    <div className="max-w-5xl text-fg">
       {getMicrocopyGroups().map((group) => (
         <section key={group.component} className="mb-12">
-          <h3 className="text-lg font-semibold text-foreground">{group.component}</h3>
+          <h3 className="text-lg font-semibold text-fg">{group.component}</h3>
           <table className="w-full" style={{ borderCollapse: 'collapse' }}>
             <thead>
-              <tr className="border-b border-border text-xs text-foreground-subtle">
+              <tr className="border-b border-border text-xs text-fg-subtle">
                 <th style={{ ...cell, width: '22%' }}>Key</th>
                 <th style={{ ...cell, width: '28%' }}>Beschrijving</th>
                 <th style={{ ...cell, width: '16%' }}>English (default)</th>

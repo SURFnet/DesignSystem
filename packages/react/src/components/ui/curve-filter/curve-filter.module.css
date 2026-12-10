@@ -12,7 +12,7 @@
 .legend {
   width: 100%;
   padding: calc(var(--spacing, 0.25rem) * 0.5) calc(var(--spacing, 0.25rem) * 2);
-  color: var(--foreground);
+  color: var(--fg);
   font-size: var(--text-base-font-size);
   font-weight: 600;
   line-height: var(--text-base-line-height);
@@ -96,7 +96,7 @@
   gap: calc(var(--spacing, 0.25rem) * 3);
   border-radius: var(--radius-md, calc(var(--radius, 0.625rem) * 0.8));
   padding: calc(var(--spacing, 0.25rem) * 0.75) calc(var(--spacing, 0.25rem) * 2);
-  color: var(--foreground);
+  color: var(--fg);
   font-size: var(--text-sm-font-size);
   font-weight: 500;
   line-height: var(--text-sm-line-height);
@@ -104,12 +104,12 @@
 }
 
 .option[data-disabled] {
-  color: var(--foreground-subtle);
+  color: var(--fg-subtle);
   cursor: not-allowed;
 }
 
 .option[data-highlighted] {
-  background-color: var(--background-hover);
+  background-color: var(--bg-hover);
 }
 
 /*
@@ -160,7 +160,7 @@
 .branchTrigger {
   border-radius: var(--radius-sm, calc(var(--radius, 0.625rem) * 0.6));
   background: transparent;
-  color: var(--foreground-subtle);
+  color: var(--fg-subtle);
   cursor: pointer;
   outline: none;
 }
@@ -222,7 +222,7 @@
   align-items: center;
   gap: calc(var(--spacing, 0.25rem) * 2);
   padding-inline: calc(var(--spacing, 0.25rem) * 2);
-  color: var(--foreground-subtle);
+  color: var(--fg-subtle);
   font-size: var(--text-xs-font-size);
   line-height: var(--text-xs-line-height);
 }
@@ -252,7 +252,7 @@
   display: flex;
   flex-shrink: 0;
   margin-top: calc(var(--spacing, 0.25rem) * 0.75);
-  color: var(--foreground-subtle);
+  color: var(--fg-subtle);
 }
 
 .fieldIcon svg {
@@ -276,7 +276,7 @@
 }
 
 .count {
-  color: var(--foreground-subtle);
+  color: var(--fg-subtle);
   font-size: var(--text-xs-font-size);
   font-variant-numeric: tabular-nums;
   font-weight: 500;
@@ -298,7 +298,7 @@
 
 /* Only muted, it has the same weight as the text it's next to, like "Filters" */
 .filterCount {
-  color: var(--foreground-subtle);
+  color: var(--fg-subtle);
 }
 
 .chips {
@@ -315,8 +315,8 @@
   border-radius: var(--radius-sm, calc(var(--radius, 0.625rem) * 0.6));
   padding: calc(var(--spacing, 0.25rem) * 1) calc(var(--spacing, 0.25rem) * 1) 3px
     calc(var(--spacing, 0.25rem) * 1.5);
-  background-color: var(--background-hover);
-  color: var(--foreground-subtle);
+  background-color: var(--bg-hover);
+  color: var(--fg-subtle);
   font: inherit;
   font-size: var(--text-xs-font-size);
   font-weight: 500;
@@ -327,7 +327,7 @@
 }
 
 .chip:hover {
-  background-color: var(--background-pressed);
+  background-color: var(--bg-pressed);
 }
 
 .chip:focus-visible {
@@ -335,7 +335,7 @@
 }
 
 .chip :where(strong, b) {
-  color: var(--foreground);
+  color: var(--fg);
   font-weight: 500;
 }
 
@@ -357,7 +357,7 @@
   height: 1rem;
   margin-block: -2px;
   flex-shrink: 0;
-  color: var(--foreground);
+  color: var(--fg);
 }
 
 /* Over the whole screen, since it's for small screens. More specific than the Sheet's own rules */
@@ -380,7 +380,7 @@
 
 /* More specific than the Sheet's own title */
 .sheetHeader > .sheetTitle {
-  color: var(--foreground);
+  color: var(--fg);
   font-size: var(--text-xl-font-size);
   font-weight: 600;
   line-height: 2.25rem;

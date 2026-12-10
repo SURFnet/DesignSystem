@@ -27,6 +27,14 @@ export type {
   TokenKind,
   TypeScaleEntry,
 } from './tokens.js';
+export { CONTRAST_THRESHOLDS, getContrastMatrix } from './contrast.js';
+export type {
+  ContrastAxisEntry,
+  ContrastCell,
+  ContrastColumn,
+  ContrastColumnKind,
+  ContrastMatrix,
+} from './contrast.js';
 // Browser-safe a11y config; the audit lives behind the `./test-runner` subpath.
 export { WCAG_22_AA_TAGS, a11yParameters } from './a11y.js';
 

@@ -17,8 +17,8 @@
 }
 
 .toggle:hover {
-  background-color: var(--background-hover);
-  color: var(--foreground);
+  background-color: var(--bg-hover);
+  color: var(--fg);
 }
 
 .toggle:focus-visible {
@@ -41,8 +41,8 @@
 }
 
 .toggle[aria-pressed='true'] {
-  background-color: var(--background-selected);
-  color: var(--foreground-on-selected);
+  background-color: var(--bg-selected);
+  color: var(--fg-on-selected);
 }
 
 .toggle svg {
@@ -71,7 +71,7 @@
 }
 
 .variantOutline:hover {
-  background-color: var(--background-hover);
+  background-color: var(--bg-hover);
 }
 
 .sizeDefault {

@@ -192,9 +192,7 @@ export const Boxed: Story = {
 /** Filled appearance — panel background. Shown on a section background so the panel stands out. */
 export const Filled: Story = {
   args: { variant: 'icon', appearance: 'filled' },
-  render: (args) => (
-    <div className="bg-background-section p-6 rounded-xl">{renderAppearance(args)}</div>
-  ),
+  render: (args) => <div className="bg-bg-section p-6 rounded-xl">{renderAppearance(args)}</div>,
 };
 
 /** Muted appearance — subtle section background. */

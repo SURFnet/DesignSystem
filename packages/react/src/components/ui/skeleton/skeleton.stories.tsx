@@ -50,7 +50,7 @@ export const Shapes: Story = {
 /** A card's loading state: media block, title and description lines, and footer actions. */
 export const CardLoading: Story = {
   render: () => (
-    <div className="flex w-80 flex-col gap-4 rounded-xl p-6 shadow-xs ring-1 ring-foreground/10">
+    <div className="flex w-80 flex-col gap-4 rounded-xl p-6 shadow-xs ring-1 ring-fg/10">
       <Skeleton className="h-32 w-full rounded-lg" />
       <div className="flex flex-col gap-2">
         <Skeleton className="h-4 w-3/4" />

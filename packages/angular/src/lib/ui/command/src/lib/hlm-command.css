@@ -6,9 +6,9 @@
   flex-direction: column;
   overflow: hidden;
   border-radius: var(--radius-xl, calc(var(--radius, 0.625rem) * 1.4));
-  background-color: var(--background-raised);
+  background-color: var(--bg-raised);
   padding: calc(var(--spacing, 0.25rem) * 1);
-  color: var(--foreground);
+  color: var(--fg);
 }
 
 .curve-dialog-content.curve-command-dialog-content {
@@ -71,14 +71,14 @@
   text-align: center;
   font-size: 0.875rem;
   line-height: 1.25rem;
-  color: var(--foreground-subtle);
+  color: var(--fg-subtle);
 }
 
 .curve-command-group {
   display: block;
   overflow: hidden;
   padding: calc(var(--spacing, 0.25rem) * 1);
-  color: var(--foreground);
+  color: var(--fg);
 }
 
 .curve-command-group-label {
@@ -87,7 +87,7 @@
   font-size: 0.75rem;
   line-height: 1rem;
   font-weight: 500;
-  color: var(--foreground-subtle);
+  color: var(--fg-subtle);
 }
 
 .curve-command-item {
@@ -121,15 +121,15 @@
 .curve-command-item > ng-icon:not([class*='text-']) {
   font-size: 1rem;
   line-height: 1.5rem !important;
-  color: var(--foreground-subtle);
+  color: var(--fg-subtle);
 }
 
 .curve-command-item[data-selected] {
-  background-color: var(--background-hover);
+  background-color: var(--bg-hover);
 }
 
 .curve-command-item[data-selected='true'] {
-  color: var(--foreground);
+  color: var(--fg);
 }
 
 .curve-command-item[data-disabled] {
@@ -156,5 +156,5 @@
   font-size: 0.75rem;
   line-height: 1rem;
   letter-spacing: 0.1em;
-  color: var(--foreground-subtle);
+  color: var(--fg-subtle);
 }

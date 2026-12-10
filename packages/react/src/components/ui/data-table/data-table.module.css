@@ -28,7 +28,7 @@
   flex: 1;
   font-size: 0.875rem;
   line-height: 1.25rem;
-  color: var(--foreground-subtle);
+  color: var(--fg-subtle);
 }
 
 .paginationActions {

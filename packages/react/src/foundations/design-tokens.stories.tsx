@@ -1,5 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import {
+  CONTRAST_THRESHOLDS,
+  getContrastMatrix,
   getTokenDescription,
   getTokenGroups,
   getTokenValue,
@@ -33,7 +35,7 @@ function useTokenValue(name: string): string {
 /** The token's Figma description, or nothing when it has none. */
 function Description({ text }: { text: string }) {
   if (!text) return null;
-  return <p className="mt-1 text-xs text-foreground-subtle">{text}</p>;
+  return <p className="mt-1 text-xs text-fg-subtle">{text}</p>;
 }
 
 function ColorSwatch({ name, cssVar, description }: TokenEntry) {
@@ -48,7 +50,7 @@ function ColorSwatch({ name, cssVar, description }: TokenEntry) {
       </div>
       <div className="min-w-0">
         <div className="truncate font-mono text-sm">{name}</div>
-        <div className="truncate font-mono text-xs text-foreground-subtle">{value || '—'}</div>
+        <div className="truncate font-mono text-xs text-fg-subtle">{value || '—'}</div>
         <Description text={description} />
       </div>
     </div>
@@ -60,11 +62,11 @@ function RadiusSwatch({ name, cssVar, description }: TokenEntry) {
   return (
     <div className="flex max-w-xs flex-col items-center gap-2 text-center">
       <div
-        className="size-16 border-2 border-theme-background-primary bg-background-base"
+        className="size-16 border-2 border-theme-bg-primary bg-bg-base"
         style={{ borderRadius: cssVar }}
       />
       <div className="font-mono text-xs">{name}</div>
-      <div className="font-mono text-xs text-foreground-subtle">{value}</div>
+      <div className="font-mono text-xs text-fg-subtle">{value}</div>
       <Description text={description} />
     </div>
   );
@@ -76,7 +78,7 @@ function RawRow({ name, description }: TokenEntry) {
     <div className="border-b border-border py-1.5 last:border-b-0">
       <div className="flex items-center justify-between gap-6">
         <span className="font-mono text-sm">{name}</span>
-        <span className="shrink-0 font-mono text-xs text-foreground-subtle">{value || '—'}</span>
+        <span className="shrink-0 font-mono text-xs text-fg-subtle">{value || '—'}</span>
       </div>
       <Description text={description} />
     </div>
@@ -89,7 +91,7 @@ function FontFamilyRow({ name, cssVar, description }: TokenEntry) {
     <div className="border-b border-border py-3 last:border-b-0">
       <div className="flex items-baseline justify-between gap-6">
         <span className="font-mono text-sm">{name}</span>
-        <span className="shrink-0 font-mono text-xs text-foreground-subtle">{value}</span>
+        <span className="shrink-0 font-mono text-xs text-fg-subtle">{value}</span>
       </div>
       <p className="mt-1 text-xl" style={{ fontFamily: cssVar }}>
         The quick brown fox jumps over the lazy dog
@@ -107,7 +109,7 @@ function FontWeightRow({ name, cssVar, description }: TokenEntry) {
         <span className="text-lg" style={{ fontWeight: cssVar }}>
           {name.replace('font-weight-', '')}
         </span>
-        <span className="shrink-0 font-mono text-xs text-foreground-subtle">{value}</span>
+        <span className="shrink-0 font-mono text-xs text-fg-subtle">{value}</span>
       </div>
       <Description text={description} />
     </div>
@@ -145,7 +147,7 @@ function TypeRow({
         >
           {id} — Almost before we knew it
         </span>
-        <span className="shrink-0 font-mono text-xs text-foreground-subtle">
+        <span className="shrink-0 font-mono text-xs text-fg-subtle">
           {fontSize} / {lineHeight}
         </span>
       </div>
@@ -205,8 +207,8 @@ function GroupBody({ group, tokens }: TokenGroupWithTokens) {
 function GroupSection(entry: TokenGroupWithTokens) {
   return (
     <section className="mb-12">
-      <h3 className="text-lg font-semibold text-foreground">{entry.group.title}</h3>
-      <p className="mb-5 max-w-prose text-sm text-foreground-subtle">{entry.group.description}</p>
+      <h3 className="text-lg font-semibold text-fg">{entry.group.title}</h3>
+      <p className="mb-5 max-w-prose text-sm text-fg-subtle">{entry.group.description}</p>
       <GroupBody {...entry} />
     </section>
   );
@@ -216,13 +218,146 @@ function GroupSection(entry: TokenGroupWithTokens) {
 function Sections({ ids }: { ids: string[] }) {
   const byId = new Map(getTokenGroups().map((g) => [g.group.id, g]));
   return (
-    <div className="max-w-5xl text-foreground">
+    <div className="text-fg">
       {ids
         .map((id) => byId.get(id))
         .filter((g): g is TokenGroupWithTokens => Boolean(g))
         .map((g) => (
           <GroupSection key={g.group.id} {...g} />
         ))}
+    </div>
+  );
+}
+
+function Swatch({ color }: { color: string }) {
+  return (
+    <span
+      aria-hidden="true"
+      className="contrast-matrix__swatch"
+      style={{ backgroundColor: color }}
+    />
+  );
+}
+
+/** Joins the class names that are set, skipping `false` / `undefined`. */
+const classes = (...names: (string | false | undefined)[]) => names.filter(Boolean).join(' ');
+
+/**
+ * Every background token (rows) against every foreground and border token
+ * (columns). Styled by the `contrast-matrix` classes in story-chrome.css. Each
+ * table shows the colours of its own `mode`, whatever the toolbar's mode is, so
+ * those colours come from the token map as CSS variables on the wrapper.
+ */
+function ContrastMatrix({ mode }: { mode: 'light' | 'dark' }) {
+  const { theme } = useContext(ThemeContext);
+  const { rows, columns, cells } = getContrastMatrix(theme, mode);
+  const color = (name: string) => getTokenValue(theme, mode, name);
+  const colors = {
+    '--contrast-panel': color('bg-panel'),
+    '--contrast-fg': color('fg'),
+    '--contrast-line': color('border'),
+    '--contrast-edge': color('border-strong'),
+    '--contrast-pass': color('fg-success'),
+    '--contrast-fail': color('fg-danger'),
+    '--contrast-na': color('fg-subtle'),
+  } as React.CSSProperties;
+  const fgCount = columns.filter((c) => c.kind === 'foreground').length;
+  const threshold = (n: number) => `${n.toFixed(2)}:1`;
+  const label = mode === 'light' ? 'Light' : 'Dark';
+  // Odd = 1st, 3rd, … (counting from 1), so even indexes.
+  const isOdd = (index: number) => index % 2 === 0;
+
+  return (
+    <div
+      className={classes('contrast-matrix', mode === 'dark' && 'contrast-matrix--dark')}
+      style={colors}
+    >
+      <p className="contrast-matrix__legend">
+        <span className="contrast-matrix__pass">Green</span> meets the threshold: foreground ≥{' '}
+        {threshold(CONTRAST_THRESHOLDS.foreground)}, border ≥{' '}
+        {threshold(CONTRAST_THRESHOLDS.border)}.{' '}
+        <span className="contrast-matrix__fail">Red with an asterisk*</span> is below it. – = not
+        applicable to this token pairing (an <code>fg-on-*</code> token on another background, or{' '}
+        <code>fg-disabled</code>, which WCAG exempts). Ratios are rounded to two decimals; pass/fail
+        uses the unrounded value. Translucent backgrounds sit over <code>bg-panel</code>;
+        translucent foregrounds and borders sit over the row background.
+      </p>
+      <div
+        role="region"
+        aria-label={`Contrast matrix, ${label.toLowerCase()} mode`}
+        tabIndex={0}
+        className="contrast-matrix__scroll"
+      >
+        <table className="contrast-matrix__table">
+          <caption className="contrast-matrix__caption">{label} mode</caption>
+          <thead>
+            <tr>
+              <td rowSpan={2} className="contrast-matrix__corner" />
+              <th scope="colgroup" colSpan={fgCount} className="contrast-matrix__group">
+                Foreground (≥ {threshold(CONTRAST_THRESHOLDS.foreground)})
+              </th>
+              <th
+                scope="colgroup"
+                colSpan={columns.length - fgCount}
+                className="contrast-matrix__group contrast-matrix__group-start"
+              >
+                Border (≥ {threshold(CONTRAST_THRESHOLDS.border)})
+              </th>
+            </tr>
+            <tr>
+              {columns.map((col, i) => (
+                <th
+                  key={col.name}
+                  scope="col"
+                  className={classes(
+                    'contrast-matrix__col',
+                    i === fgCount && 'contrast-matrix__group-start',
+                    isOdd(i) && 'contrast-matrix__stripe',
+                  )}
+                >
+                  <span className="contrast-matrix__col-label">
+                    <Swatch color={col.value} />
+                    {col.name}
+                  </span>
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((row, r) => (
+              <tr key={row.name}>
+                <th
+                  scope="row"
+                  className={classes('contrast-matrix__row', isOdd(r) && 'contrast-matrix__stripe')}
+                >
+                  <span className="contrast-matrix__row-label">
+                    <Swatch color={row.value} />
+                    {row.name}
+                  </span>
+                </th>
+                {cells[r]!.map((cell, c) => (
+                  <td
+                    key={columns[c]!.name}
+                    className={classes(
+                      'contrast-matrix__cell',
+                      cell.pass === null
+                        ? 'contrast-matrix__na'
+                        : cell.pass
+                          ? 'contrast-matrix__pass'
+                          : 'contrast-matrix__fail',
+                      c === fgCount && 'contrast-matrix__group-start',
+                      (isOdd(r) || isOdd(c)) && 'contrast-matrix__stripe',
+                    )}
+                  >
+                    {cell.label}
+                    {cell.pass === false ? '*' : ''}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </div>
   );
 }
@@ -250,7 +385,8 @@ const meta = {
       },
     },
   },
-  tags: ['autodocs'],
+  // Documentation pages with nothing to control: open without the addon panel.
+  tags: ['autodocs', 'no-panel'],
 } satisfies Meta;
 
 export default meta;
@@ -274,4 +410,25 @@ export const RadiusAndSpacing: Story = {
 /** Shadow primitives and blur radii. */
 export const ShadowsAndEffects: Story = {
   render: () => <Sections ids={['shadow', 'blur']} />,
+};
+
+/**
+ * Contrast of every background against every foreground and border token, in light
+ * mode. Follows the **Theme** toolbar selector.
+ */
+export const ContrastLight: Story = {
+  name: 'Contrast (light)',
+  // Documentation, not a component: no visual-regression screenshot.
+  tags: ['skip-visual'],
+  render: () => <ContrastMatrix mode="light" />,
+};
+
+/**
+ * Contrast of every background against every foreground and border token, in dark
+ * mode. Follows the **Theme** toolbar selector.
+ */
+export const ContrastDark: Story = {
+  name: 'Contrast (dark)',
+  tags: ['skip-visual'],
+  render: () => <ContrastMatrix mode="dark" />,
 };

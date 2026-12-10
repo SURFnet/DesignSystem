@@ -48,7 +48,7 @@
   border-radius: 0;
   background-color: transparent;
   padding: calc(var(--spacing, 0.25rem) * 1.5) calc(var(--spacing, 0.25rem) * 4);
-  color: var(--foreground);
+  color: var(--fg);
   font-size: var(--text-sm-font-size);
   line-height: var(--text-sm-line-height);
   font-weight: 500;
@@ -72,30 +72,30 @@
 .curve-navigation-menu-list[data-orientation='horizontal']
   > .curve-navigation-menu-item
   > .curve-navigation-menu-link[data-current='true'] {
-  --menu-button-current: inset 0 -4px 0 var(--theme-background-primary);
+  --menu-button-current: inset 0 -4px 0 var(--theme-bg-primary);
 }
 
 .curve-navigation-menu-list[data-orientation='vertical']
   > .curve-navigation-menu-item
   > .curve-navigation-menu-link[data-current='true'] {
-  background-color: var(--background-selected);
-  color: var(--foreground-on-selected);
+  background-color: var(--bg-selected);
+  color: var(--fg-on-selected);
 }
 
 .curve-navigation-menu-trigger:hover,
 .curve-navigation-menu-trigger[data-state='open'],
 .curve-navigation-menu-list > .curve-navigation-menu-item > .curve-navigation-menu-link:hover {
-  background-color: var(--background-hover);
+  background-color: var(--bg-hover);
   box-shadow:
     var(--menu-button-current),
-    inset 0 -1px 0 color-mix(in oklab, var(--foreground) 16%, transparent);
+    inset 0 -1px 0 color-mix(in oklab, var(--fg) 16%, transparent);
 }
 
 .curve-navigation-menu-trigger:focus-visible,
 .curve-navigation-menu-list
   > .curve-navigation-menu-item
   > .curve-navigation-menu-link:focus-visible {
-  background-color: var(--background-hover);
+  background-color: var(--bg-hover);
   box-shadow:
     var(--menu-button-current),
     0 0 0 3px color-mix(in oklab, var(--border-focus) 32%, transparent);
@@ -141,20 +141,20 @@
 .curve-navigation-menu-link ng-icon:not([class*='text-']) {
   font-size: 1rem;
   line-height: 1.5rem !important;
-  color: var(--foreground-subtle);
+  color: var(--fg-subtle);
 }
 
 .curve-navigation-menu-link:hover,
 .curve-navigation-menu-link:focus {
-  background-color: var(--background-hover);
-  color: var(--foreground);
+  background-color: var(--bg-hover);
+  color: var(--fg);
 }
 
 .curve-navigation-menu-link[data-active='true'],
 .curve-navigation-menu-link[data-active='true']:hover,
 .curve-navigation-menu-link[data-active='true']:focus {
-  background-color: var(--background-selected);
-  color: var(--foreground-on-selected);
+  background-color: var(--bg-selected);
+  color: var(--fg-on-selected);
 }
 
 .curve-navigation-menu-link:focus-visible {
@@ -176,10 +176,10 @@
   overflow: hidden;
   border: 1px solid var(--border);
   border-radius: var(--radius-md, calc(var(--radius, 0.625rem) * 0.8));
-  background-color: var(--background-raised);
+  background-color: var(--bg-raised);
   padding: calc(var(--spacing, 0.25rem) * 2) calc(var(--spacing, 0.25rem) * 2.5)
     calc(var(--spacing, 0.25rem) * 2) calc(var(--spacing, 0.25rem) * 2);
-  color: var(--foreground);
+  color: var(--fg);
   box-shadow:
     0 1px 3px 0 rgb(0 0 0 / 0.1),
     0 1px 2px -1px rgb(0 0 0 / 0.1);

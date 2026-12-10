@@ -34,7 +34,7 @@ export function CategoryFilter({ value }: { value: string }) {
   return (
     <Select value={value} onValueChange={onChange}>
       <SelectTrigger className="w-auto gap-2">
-        <span className="text-foreground-subtle">Categorie:</span>
+        <span className="text-fg-subtle">Categorie:</span>
         <SelectValue />
       </SelectTrigger>
       <SelectContent>

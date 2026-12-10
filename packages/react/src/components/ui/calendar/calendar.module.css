@@ -1,7 +1,7 @@
 .calendar {
   --cell-radius: var(--radius-md, calc(var(--radius, 0.625rem) * 0.8));
   --cell-size: calc(var(--spacing, 0.25rem) * 8);
-  background-color: var(--background-panel);
+  background-color: var(--bg-panel);
   padding: calc(var(--spacing, 0.25rem) * 3);
 }
 
@@ -84,7 +84,7 @@
 .dropdown {
   position: absolute;
   inset: 0;
-  background-color: var(--background-raised);
+  background-color: var(--bg-raised);
   opacity: 0;
 }
 
@@ -108,7 +108,7 @@
 .captionLabelDropdown svg {
   width: 0.875rem;
   height: 0.875rem;
-  color: var(--foreground-subtle);
+  color: var(--fg-subtle);
 }
 
 .monthGrid {
@@ -125,7 +125,7 @@
   border-radius: var(--cell-radius);
   font-size: 0.8rem;
   font-weight: 400;
-  color: var(--foreground-subtle);
+  color: var(--fg-subtle);
   user-select: none;
 }
 
@@ -142,7 +142,7 @@
 
 .weekNumber {
   font-size: 0.8rem;
-  color: var(--foreground-subtle);
+  color: var(--fg-subtle);
   user-select: none;
 }
 
@@ -173,7 +173,7 @@
   z-index: 0;
   border-top-left-radius: var(--cell-radius);
   border-bottom-left-radius: var(--cell-radius);
-  background-color: var(--background-element);
+  background-color: var(--bg-element);
 }
 
 .rangeStart::after {
@@ -182,7 +182,7 @@
   inset-block: 0;
   right: 0;
   width: 1rem;
-  background-color: var(--background-element);
+  background-color: var(--bg-element);
 }
 
 .rangeMiddle {
@@ -195,7 +195,7 @@
   z-index: 0;
   border-top-right-radius: var(--cell-radius);
   border-bottom-right-radius: var(--cell-radius);
-  background-color: var(--background-element);
+  background-color: var(--bg-element);
 }
 
 .rangeEnd::after {
@@ -204,13 +204,13 @@
   inset-block: 0;
   left: 0;
   width: 1rem;
-  background-color: var(--background-element);
+  background-color: var(--bg-element);
 }
 
 .today {
   border-radius: var(--cell-radius);
-  background-color: var(--background-element);
-  color: var(--foreground);
+  background-color: var(--bg-element);
+  color: var(--fg);
 }
 
 .today[data-selected='true'] {
@@ -218,15 +218,15 @@
 }
 
 .outside {
-  color: var(--foreground-subtle);
+  color: var(--fg-subtle);
 }
 
 .outside[aria-selected='true'] {
-  color: var(--foreground-subtle);
+  color: var(--fg-subtle);
 }
 
 .disabled {
-  color: var(--foreground-subtle);
+  color: var(--fg-subtle);
   opacity: 0.5;
 }
 
@@ -281,31 +281,31 @@
   border-radius: var(--cell-radius);
   border-top-right-radius: var(--cell-radius);
   border-bottom-right-radius: var(--cell-radius);
-  background-color: var(--theme-background-primary);
-  color: var(--theme-foreground-on-primary);
+  background-color: var(--theme-bg-primary);
+  color: var(--theme-fg-on-primary);
 }
 
 .dayButton[data-range-middle='true'] {
   border-radius: 0;
-  background-color: var(--background-element);
-  color: var(--foreground);
+  background-color: var(--bg-element);
+  color: var(--fg);
 }
 
 .dayButton[data-range-start='true'] {
   border-radius: var(--cell-radius);
   border-top-left-radius: var(--cell-radius);
   border-bottom-left-radius: var(--cell-radius);
-  background-color: var(--theme-background-primary);
-  color: var(--theme-foreground-on-primary);
+  background-color: var(--theme-bg-primary);
+  color: var(--theme-fg-on-primary);
 }
 
 .dayButton[data-selected-single='true'] {
-  background-color: var(--theme-background-primary);
-  color: var(--theme-foreground-on-primary);
+  background-color: var(--theme-bg-primary);
+  color: var(--theme-fg-on-primary);
 }
 
 :global(.dark) .dayButton:hover {
-  color: var(--foreground);
+  color: var(--fg);
 }
 
 :global([dir='rtl']) .calendar :global(.rdp-button_next > svg),

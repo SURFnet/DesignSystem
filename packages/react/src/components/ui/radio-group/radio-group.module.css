@@ -38,7 +38,7 @@
 }
 
 :global(.dark) .item {
-  background-color: var(--background-field);
+  background-color: var(--bg-field);
 }
 
 :global(.dark) .item[aria-invalid='true'] {
@@ -48,19 +48,19 @@
 
 .item[data-checked],
 .item[aria-checked='true'] {
-  border-color: var(--theme-background-primary);
-  background-color: var(--theme-background-primary);
-  color: var(--theme-foreground-on-primary);
+  border-color: var(--theme-bg-primary);
+  background-color: var(--theme-bg-primary);
+  color: var(--theme-fg-on-primary);
 }
 
 :global(.dark) .item[data-checked],
 :global(.dark) .item[aria-checked='true'] {
-  background-color: var(--theme-background-primary);
+  background-color: var(--theme-bg-primary);
 }
 
 .item[aria-invalid='true'][data-checked],
 .item[aria-invalid='true'][aria-checked='true'] {
-  border-color: var(--theme-background-primary);
+  border-color: var(--theme-bg-primary);
 }
 
 .indicator {
@@ -78,6 +78,6 @@
   width: calc(var(--spacing, 0.25rem) * 2);
   height: calc(var(--spacing, 0.25rem) * 2);
   border-radius: 9999px;
-  background-color: var(--background-field);
+  background-color: var(--bg-field);
   transform: translate(-50%, -50%);
 }

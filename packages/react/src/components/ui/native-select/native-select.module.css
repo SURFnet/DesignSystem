@@ -14,7 +14,7 @@
   appearance: none;
   border: 1px solid var(--border-field);
   border-radius: var(--radius-md, calc(var(--radius, 0.625rem) * 0.8));
-  background-color: var(--background-field);
+  background-color: var(--bg-field);
   padding: 0.25rem calc(var(--spacing, 0.25rem) * 8) 0.25rem calc(var(--spacing, 0.25rem) * 2.5);
   font-size: 0.875rem;
   line-height: 1.25rem;
@@ -27,12 +27,12 @@
 }
 
 .select::selection {
-  background-color: var(--theme-background-primary);
-  color: var(--theme-foreground-on-primary);
+  background-color: var(--theme-bg-primary);
+  color: var(--theme-fg-on-primary);
 }
 
 .select::placeholder {
-  color: var(--foreground-placeholder);
+  color: var(--fg-placeholder);
 }
 
 .select:focus-visible {
@@ -55,7 +55,7 @@
 }
 
 :global(.dark) .select {
-  background-color: var(--background-field);
+  background-color: var(--bg-field);
 }
 
 :global(.dark) .select:hover:not(:disabled) {
@@ -74,7 +74,7 @@
   right: calc(var(--spacing, 0.25rem) * 2.5);
   width: calc(var(--spacing, 0.25rem) * 4);
   height: calc(var(--spacing, 0.25rem) * 4);
-  color: var(--foreground-subtle);
+  color: var(--fg-subtle);
   transform: translateY(-50%);
   user-select: none;
 }

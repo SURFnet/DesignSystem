@@ -34,7 +34,7 @@
   flex-grow: 1;
   overflow: hidden;
   border-radius: 9999px;
-  background-color: var(--background-element);
+  background-color: var(--bg-element);
   user-select: none;
 }
 
@@ -51,7 +51,7 @@
 }
 
 .indicator {
-  background-color: var(--theme-background-primary);
+  background-color: var(--theme-bg-primary);
   user-select: none;
 }
 
@@ -70,9 +70,9 @@
   width: calc(var(--spacing, 0.25rem) * 4);
   height: calc(var(--spacing, 0.25rem) * 4);
   flex-shrink: 0;
-  border: 1px solid var(--theme-background-primary);
+  border: 1px solid var(--theme-bg-primary);
   border-radius: 9999px;
-  background-color: var(--background-panel);
+  background-color: var(--bg-panel);
   box-shadow: var(--shadow-sm, 0 1px 2px 0 rgb(0 0 0 / 0.05));
   transition:
     color 150ms ease,

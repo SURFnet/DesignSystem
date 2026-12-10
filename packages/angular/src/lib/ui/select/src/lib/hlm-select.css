@@ -12,7 +12,7 @@
   gap: calc(var(--spacing, 0.25rem) * 1.5);
   border: 1px solid var(--border-field);
   border-radius: var(--radius-md, calc(var(--radius, 0.625rem) * 0.8));
-  background-color: var(--background-field);
+  background-color: var(--bg-field);
   padding-block: calc(var(--spacing, 0.25rem) * 1);
   padding-inline: calc(var(--spacing, 0.25rem) * 2.5) calc(var(--spacing, 0.25rem) * 2);
   font-size: 1rem;
@@ -35,11 +35,11 @@
 }
 
 .curve-select-trigger[data-placeholder] {
-  color: var(--foreground-placeholder);
+  color: var(--fg-placeholder);
 }
 
 .dark .curve-select-trigger {
-  background-color: var(--background-field);
+  background-color: var(--bg-field);
 }
 
 .dark .curve-select-trigger:hover {
@@ -93,7 +93,7 @@
 .curve-select-trigger-icon {
   margin-inline-start: auto;
   font-size: calc(var(--spacing, 0.25rem) * 4);
-  color: var(--foreground-subtle);
+  color: var(--fg-subtle);
 }
 
 .curve-select-value[data-hidden] {
@@ -135,10 +135,10 @@
   overflow-x: hidden;
   overflow-y: auto;
   border-radius: var(--radius-md, calc(var(--radius, 0.625rem) * 0.8));
-  background-color: var(--background-raised);
-  color: var(--foreground);
+  background-color: var(--bg-raised);
+  color: var(--fg);
   box-shadow:
-    0 0 0 1px color-mix(in oklab, var(--foreground) 10%, transparent),
+    0 0 0 1px color-mix(in oklab, var(--fg) 10%, transparent),
     0 4px 6px -1px rgb(0 0 0 / 0.1),
     0 2px 4px -2px rgb(0 0 0 / 0.1);
   -ms-overflow-style: none;
@@ -164,7 +164,7 @@
   padding: calc(var(--spacing, 0.25rem) * 1.5) calc(var(--spacing, 0.25rem) * 2);
   font-size: 0.75rem;
   line-height: 1rem;
-  color: var(--foreground-subtle);
+  color: var(--fg-subtle);
 }
 
 .curve-select-separator {
@@ -182,7 +182,7 @@
   cursor: default;
   align-items: center;
   justify-content: center;
-  background-color: var(--background-raised);
+  background-color: var(--bg-raised);
   padding-block: calc(var(--spacing, 0.25rem) * 1);
 }
 
@@ -238,12 +238,12 @@
 }
 
 .curve-select-item[data-highlighted] {
-  background-color: var(--background-hover);
-  color: var(--foreground);
+  background-color: var(--bg-hover);
+  color: var(--fg);
 }
 
 .curve-select-item:not([data-variant='destructive'])[data-highlighted] * {
-  color: var(--foreground);
+  color: var(--fg);
 }
 
 .curve-select-item:is([data-disabled='true'], [data-disabled]:not([data-disabled='false'])) {
