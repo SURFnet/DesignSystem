@@ -26,7 +26,7 @@
     "test:visual:update": "pnpm build-storybook && playwright test --update-snapshots=all",
     "test:visual:ui": "pnpm build-storybook && playwright test --ui",
     "lint": "turbo run lint",
-    "test:a11y": "turbo run test:a11y:ci",
+    "test:a11y": "turbo run test:a11y:ci --continue",
     "format": "prettier --write \"**/*.{ts,tsx,js,mjs,cjs,json,md,css,html}\"",
     "format:check": "prettier --check \"**/*.{ts,tsx,js,mjs,cjs,json,md,css,html}\"",
     "changeset": "changeset",
