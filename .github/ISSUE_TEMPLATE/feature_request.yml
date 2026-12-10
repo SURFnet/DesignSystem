@@ -7,6 +7,7 @@ body:
     attributes:
       label: Affected package
       options:
+        - "both React and Angular"
         - "@surfnet/curve-react"
         - "@surfnet/curve-angular"
         - "@surfnet/curve-tokens"
