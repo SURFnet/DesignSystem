@@ -385,7 +385,8 @@ const meta = {
       },
     },
   },
-  tags: ['autodocs'],
+  // Documentation pages with nothing to control: open without the addon panel.
+  tags: ['autodocs', 'no-panel'],
 } satisfies Meta;
 
 export default meta;

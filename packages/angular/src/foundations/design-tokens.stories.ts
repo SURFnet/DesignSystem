@@ -333,7 +333,8 @@ const meta: Meta<DesignTokensComponent> = {
       },
     },
   },
-  tags: ['autodocs'],
+  // Documentation pages with nothing to control: open without the addon panel.
+  tags: ['autodocs', 'no-panel'],
 };
 
 export default meta;
