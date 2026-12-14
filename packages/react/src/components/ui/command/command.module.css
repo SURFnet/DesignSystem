@@ -35,12 +35,21 @@
   padding-bottom: 0;
 }
 
+/* Search field: same surface, border and focus ring as other Curve fields, so the
+   placeholder keeps enough contrast. */
 .inputGroup {
   height: calc(var(--spacing, 0.25rem) * 8);
   border-radius: var(--radius-lg, calc(var(--radius, 0.625rem) * 1));
-  border-color: color-mix(in oklch, var(--border-field) 30%, transparent);
-  background-color: color-mix(in oklch, var(--border-field) 30%, transparent);
-  box-shadow: none;
+  background-color: var(--bg-field);
+}
+
+.inputGroup:has([data-slot='command-input']:focus-visible) {
+  border-color: var(--border-focus);
+  box-shadow: 0 0 0 3px color-mix(in oklch, var(--border-focus) 32%, transparent);
+}
+
+.input::placeholder {
+  color: var(--fg-placeholder);
 }
 
 .inputGroup :global([data-slot='input-group-addon']) {
@@ -49,6 +58,7 @@
 
 .input {
   width: 100%;
+  padding-left: calc(var(--spacing, 0.25rem) * 1.5);
   font-size: 0.875rem;
   outline: none;
 }
