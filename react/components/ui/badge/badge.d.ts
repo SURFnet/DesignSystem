@@ -1,5 +1,5 @@
 import { useRender } from '@base-ui/react/use-render';
-import { BadgeVariantName } from '@surfnet/curve-contracts';
+import { BadgeVariantName } from '../../../lib/contract-names.generated';
 type BadgeVariantsOptions = {
     variant?: BadgeVariantName;
     className?: string;

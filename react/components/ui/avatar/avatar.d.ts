@@ -1,5 +1,5 @@
 import { Avatar as AvatarPrimitive } from '@base-ui/react/avatar';
-import { AvatarSizeName } from '@surfnet/curve-contracts';
+import { AvatarSizeName } from '../../../lib/contract-names.generated';
 import * as React from '../../../../../../node_modules/.pnpm/react@19.2.7/node_modules/react';
 declare function Avatar({ className, size, ...props }: AvatarPrimitive.Root.Props & {
     size?: AvatarSizeName;

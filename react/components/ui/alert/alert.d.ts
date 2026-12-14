@@ -1,4 +1,4 @@
-import { AlertVariantName } from '@surfnet/curve-contracts';
+import { AlertVariantName } from '../../../lib/contract-names.generated';
 import * as React from '../../../../../../node_modules/.pnpm/react@19.2.7/node_modules/react';
 type AlertProps = React.ComponentProps<'div'> & {
     variant?: AlertVariantName;

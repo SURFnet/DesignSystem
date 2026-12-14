@@ -1,5 +1,5 @@
 import { Select as SelectPrimitive } from '@base-ui/react/select';
-import { SelectTriggerSizeName } from '@surfnet/curve-contracts';
+import { SelectTriggerSizeName } from '../../../lib/contract-names.generated';
 import * as React from '../../../../../../node_modules/.pnpm/react@19.2.7/node_modules/react';
 declare const Select: typeof SelectPrimitive.Root;
 declare function SelectGroup({ className, ...props }: SelectPrimitive.Group.Props): React.JSX.Element;

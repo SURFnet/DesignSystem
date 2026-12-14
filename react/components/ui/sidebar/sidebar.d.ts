@@ -1,5 +1,5 @@
 import { useRender } from '@base-ui/react/use-render';
-import { SidebarMenuButtonSizeName, SidebarMenuButtonVariantName } from '@surfnet/curve-contracts';
+import { SidebarMenuButtonSizeName, SidebarMenuButtonVariantName } from '../../../lib/contract-names.generated';
 import { Button } from '../button';
 import { Input } from '../input';
 import { Separator } from '../separator';

@@ -1,5 +1,5 @@
 import { Dialog as SheetPrimitive } from '@base-ui/react/dialog';
-import { SheetSideName } from '@surfnet/curve-contracts';
+import { SheetSideName } from '../../../lib/contract-names.generated';
 import * as React from '../../../../../../node_modules/.pnpm/react@19.2.7/node_modules/react';
 declare function Sheet({ ...props }: SheetPrimitive.Root.Props): React.JSX.Element;
 declare function SheetTrigger({ ...props }: SheetPrimitive.Trigger.Props): React.JSX.Element;

@@ -1,5 +1,5 @@
 import { default as useEmblaCarousel, UseEmblaCarouselType } from 'embla-carousel-react';
-import { CarouselOrientationName } from '@surfnet/curve-contracts';
+import { CarouselOrientationName } from '../../../lib/contract-names.generated';
 import { Button } from '../button';
 import * as React from '../../../../../../node_modules/.pnpm/react@19.2.7/node_modules/react';
 type CarouselApi = UseEmblaCarouselType[1];

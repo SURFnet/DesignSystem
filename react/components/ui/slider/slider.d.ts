@@ -1,5 +1,5 @@
 import { Slider as SliderPrimitive } from '@base-ui/react/slider';
-import { SliderOrientationName } from '@surfnet/curve-contracts';
+import { SliderOrientationName } from '../../../lib/contract-names.generated';
 type SliderProps = Omit<SliderPrimitive.Root.Props, 'orientation'> & {
     orientation?: SliderOrientationName;
 };

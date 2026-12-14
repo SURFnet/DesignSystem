@@ -1,5 +1,5 @@
 import { Button as ButtonPrimitive } from '@base-ui/react/button';
-import { ButtonSizeName, ButtonVariantName } from '@surfnet/curve-contracts';
+import { ButtonSizeName, ButtonVariantName } from '../../../lib/contract-names.generated';
 type ButtonVariantsOptions = {
     variant?: ButtonVariantName;
     size?: ButtonSizeName;

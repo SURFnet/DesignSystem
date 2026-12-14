@@ -1,5 +1,5 @@
 import { ContextMenu as ContextMenuPrimitive } from '@base-ui/react/context-menu';
-import { ContextMenuItemVariantName } from '@surfnet/curve-contracts';
+import { ContextMenuItemVariantName } from '../../../lib/contract-names.generated';
 import * as React from '../../../../../../node_modules/.pnpm/react@19.2.7/node_modules/react';
 declare function ContextMenu({ ...props }: ContextMenuPrimitive.Root.Props): React.JSX.Element;
 declare function ContextMenuPortal({ ...props }: ContextMenuPrimitive.Portal.Props): React.JSX.Element;

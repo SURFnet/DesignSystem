@@ -1,5 +1,5 @@
 import { Tabs as TabsPrimitive } from '@base-ui/react/tabs';
-import { TabsVariantName } from '@surfnet/curve-contracts';
+import { TabsVariantName } from '../../../lib/contract-names.generated';
 export type TabsListVariantsOptions = {
     variant?: TabsVariantName;
     className?: string;

@@ -1,4 +1,4 @@
-import { FieldOrientationName } from '@surfnet/curve-contracts';
+import { FieldOrientationName } from '../../../lib/contract-names.generated';
 import { Label } from '../label';
 declare function FieldSet({ className, optional, ...props }: React.ComponentProps<'fieldset'> & {
     /** Mark this group of fields optional. Groups are required by default. */

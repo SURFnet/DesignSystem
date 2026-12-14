@@ -1,5 +1,5 @@
 import { OTPInput } from 'input-otp';
-import { InputOtpVariantName } from '@surfnet/curve-contracts';
+import { InputOtpVariantName } from '../../../lib/contract-names.generated';
 import * as React from '../../../../../../node_modules/.pnpm/react@19.2.7/node_modules/react';
 declare function InputOTP({ className, containerClassName, value, defaultValue, onChange, maxLength, completeAnnouncement: completeAnnouncementProp, ...props }: React.ComponentProps<typeof OTPInput> & {
     containerClassName?: string;

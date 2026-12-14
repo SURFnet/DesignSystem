@@ -1,5 +1,5 @@
 import { useRender } from '@base-ui/react/use-render';
-import { ItemMediaVariantName, ItemSizeName, ItemVariantName } from '@surfnet/curve-contracts';
+import { ItemMediaVariantName, ItemSizeName, ItemVariantName } from '../../../lib/contract-names.generated';
 import { Separator } from '../separator';
 import * as React from '../../../../../../node_modules/.pnpm/react@19.2.7/node_modules/react';
 export type ItemVariantsOptions = {

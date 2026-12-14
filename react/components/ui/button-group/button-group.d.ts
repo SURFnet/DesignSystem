@@ -1,5 +1,5 @@
 import { useRender } from '@base-ui/react/use-render';
-import { ButtonGroupOrientationName } from '@surfnet/curve-contracts';
+import { ButtonGroupOrientationName } from '../../../lib/contract-names.generated';
 import { Separator } from '../separator';
 export type ButtonGroupVariantsOptions = {
     orientation?: ButtonGroupOrientationName;

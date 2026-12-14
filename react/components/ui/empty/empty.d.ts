@@ -1,4 +1,4 @@
-import { EmptyAppearanceName, EmptyMediaVariantName } from '@surfnet/curve-contracts';
+import { EmptyAppearanceName, EmptyMediaVariantName } from '../../../lib/contract-names.generated';
 declare function Empty({ className, appearance, ...props }: React.ComponentProps<'div'> & {
     appearance?: EmptyAppearanceName;
 }): import("react").JSX.Element;

@@ -1,5 +1,5 @@
 import { AlertDialog as AlertDialogPrimitive } from '@base-ui/react/alert-dialog';
-import { AlertDialogSizeName } from '@surfnet/curve-contracts';
+import { AlertDialogSizeName } from '../../../lib/contract-names.generated';
 import { Button } from '../button';
 import * as React from '../../../../../../node_modules/.pnpm/react@19.2.7/node_modules/react';
 declare function AlertDialog({ ...props }: AlertDialogPrimitive.Root.Props): React.JSX.Element;

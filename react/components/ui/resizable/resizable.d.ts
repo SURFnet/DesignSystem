@@ -1,4 +1,4 @@
-import { ResizableDirectionName } from '@surfnet/curve-contracts';
+import { ResizableDirectionName } from '../../../lib/contract-names.generated';
 import * as ResizablePrimitive from 'react-resizable-panels';
 declare function ResizablePanelGroup({ className, orientation, ...props }: Omit<ResizablePrimitive.GroupProps, 'orientation'> & {
     orientation?: ResizableDirectionName;

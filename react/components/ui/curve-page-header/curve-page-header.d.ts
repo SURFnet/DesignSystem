@@ -1,6 +1,6 @@
 import { useRender } from '@base-ui/react/use-render';
 import { Icon } from '@phosphor-icons/react';
-import { CurvePageHeaderMediaVariantName } from '@surfnet/curve-contracts';
+import { CurvePageHeaderMediaVariantName } from '../../../lib/contract-names.generated';
 import * as React from '../../../../../../node_modules/.pnpm/react@19.2.7/node_modules/react';
 /**
  * The top section of a page. Put the parts inside in this order: `Breadcrumb`,

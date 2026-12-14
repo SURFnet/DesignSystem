@@ -1,5 +1,5 @@
 import { useRender } from '@base-ui/react/use-render';
-import { CurvePageFooterAppearanceName } from '@surfnet/curve-contracts';
+import { CurvePageFooterAppearanceName } from '../../../lib/contract-names.generated';
 import * as React from '../../../../../../node_modules/.pnpm/react@19.2.7/node_modules/react';
 /**
  * The footer at the bottom of a page. Renders a `<footer>` with `CurvePageFooterStart` and

@@ -1,4 +1,4 @@
-import { FieldNecessityName } from '@surfnet/curve-contracts';
+import { FieldNecessityName } from '../../../lib/contract-names.generated';
 export declare const FieldContext: import('../../../../../../node_modules/.pnpm/react@19.2.7/node_modules/react').Context<{
     necessity: FieldNecessityName;
 } | null>;
