@@ -178,6 +178,26 @@ for (const name of reactNames.filter((n) => angularNames.includes(n))) {
     fail('story-title-parity', name, `Story titles differ: React "${a}" vs Angular "${b}"`);
 }
 
+// ── Published output ─────────────────────────────────────────────────────────
+
+// @surfnet/curve-contracts is private and build-time only, so a built package must
+// not reference it (scripts/inline-contract-types.ts rewrites the type imports
+// during the build). Only checked when a dist exists; the build fails on it too.
+for (const framework of ['react', 'angular'] as const) {
+  const dist = `${packageDir[framework]}/dist`;
+  for (const file of listFiles(join(repoRoot, dist))) {
+    if (!/\.(?:d\.ts|[cm]?js)$/.test(file)) continue;
+    if (read(`${dist}/${file}`).includes('@surfnet/curve-contracts')) {
+      fail(
+        'dist-no-contracts',
+        framework,
+        `${dist}/${file} references @surfnet/curve-contracts; rebuild the package (its build inlines the contract types)`,
+        file,
+      );
+    }
+  }
+}
+
 // ── Report ───────────────────────────────────────────────────────────────────
 
 const allowlistPath = join(repoRoot, 'scripts/conventions.allowlist.json');

@@ -24,7 +24,7 @@
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "scripts": {
-    "build": "jiti scripts/copy-microcopy.ts && vite build",
+    "build": "jiti scripts/copy-microcopy.ts && vite build && jiti ../../scripts/inline-contract-types.ts dist",
     "dev": "jiti scripts/copy-microcopy.ts && vite build --watch",
     "lint": "jiti scripts/copy-microcopy.ts && tsc --noEmit",
     "storybook": "jiti scripts/copy-microcopy.ts && storybook dev -p 6006 --no-open",

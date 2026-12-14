@@ -20,7 +20,7 @@
     "./styles.css": "./dist/styles.css"
   },
   "scripts": {
-    "build": "jiti scripts/copy-microcopy.ts && ng build angular && pnpm build:css",
+    "build": "jiti scripts/copy-microcopy.ts && ng build angular && jiti ../../scripts/inline-contract-types.ts dist && pnpm build:css",
     "build:css": "node --conditions=style scripts/build-css.mts && jiti scripts/copy-font-files.ts",
     "dev": "jiti scripts/copy-microcopy.ts && ng build angular --watch --configuration development",
     "lint": "jiti scripts/copy-microcopy.ts && ngc --noEmit -p tsconfig.json",

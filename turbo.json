@@ -3,6 +3,11 @@
   "tasks": {
     "build": {
       "dependsOn": ["^build"],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "$TURBO_ROOT$/scripts/inline-contract-types.ts",
+        "$TURBO_ROOT$/scripts/lib/repo.ts"
+      ],
       "outputs": ["dist/**"]
     },
     "dev": {
