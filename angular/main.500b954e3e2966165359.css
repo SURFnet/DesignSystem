@@ -9449,6 +9449,97 @@ a.curve-item:hover {
 }
 
 }
+@layer components {
+/* CurvePageFooter — the footer at the bottom of a page. Mirrors the React
+   `curve-page-footer.module.css`. Narrow first: the parts are stacked; from a 48rem
+   container they sit side by side. */
+.curve-page-footer {
+  display: flex;
+  container-type: inline-size;
+  justify-content: space-between;
+  gap: calc(var(--spacing, 0.25rem) * 6);
+  padding: calc(var(--spacing, 0.25rem) * 4) calc(var(--spacing, 0.25rem) * 6);
+  color: var(--fg-subtle);
+  font-size: var(--text-xs-font-size, 0.75rem);
+  line-height: var(--text-xs-line-height, 1rem);
+}
+
+.curve-page-footer--appearance-transparent,
+.curve-page-footer--appearance-filled,
+.curve-page-footer--appearance-muted {
+  border-top: 1px solid color-mix(in oklch, var(--fg) 16%, transparent);
+}
+
+.curve-page-footer--appearance-filled {
+  background-color: var(--bg-panel);
+}
+
+.curve-page-footer--appearance-muted {
+  background-color: var(--bg-base);
+}
+
+.curve-page-footer--appearance-primary {
+  background-color: var(--theme-bg-primary);
+  color: var(--theme-fg-on-primary);
+}
+
+.curve-page-footer--appearance-primary-strong {
+  background-color: var(--theme-bg-primary-hover);
+  color: var(--theme-fg-on-primary);
+}
+
+.curve-page-footer--appearance-inverse {
+  background-color: var(--bg-inverse);
+  color: var(--fg-on-inverse);
+}
+
+.curve-page-footer-start,
+.curve-page-footer-end {
+  display: flex;
+  flex-wrap: wrap;
+  align-self: flex-start;
+}
+
+/* Stacked on narrow containers */
+.curve-page-footer-start {
+  flex-direction: column;
+  gap: calc(var(--spacing, 0.25rem) * 2);
+}
+
+.curve-page-footer-end {
+  align-items: center;
+  gap: calc(var(--spacing, 0.25rem) * 6);
+}
+
+/* Zero specificity, so a class on the link wins. */
+.curve-page-footer :where(a) {
+  border-radius: var(--radius-md, calc(var(--radius, 0.625rem) * 0.8));
+  outline: none;
+}
+
+.curve-page-footer :where(a):hover {
+  text-decoration: underline;
+}
+
+.curve-page-footer :where(a):focus-visible {
+  box-shadow: 0 0 0 3px color-mix(in oklch, var(--border-focus) 32%, transparent);
+}
+
+/* A container can't query itself, so the parts align themselves. */
+@container (min-width: 48rem) {
+  .curve-page-footer-start,
+  .curve-page-footer-end {
+    align-self: center;
+  }
+
+  .curve-page-footer-start {
+    flex-direction: row;
+    align-items: center;
+    gap: calc(var(--spacing, 0.25rem) * 4);
+  }
+}
+
+}
 /*
  * @surfnet/curve-angular global stylesheet → dist/styles.css (scripts/build-css.mts).
  * Plain CSS with tokens, a reset, base styles and one stylesheet per
