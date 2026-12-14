@@ -20,13 +20,21 @@
   padding: calc(var(--spacing, 0.25rem) * 1) calc(var(--spacing, 0.25rem) * 1) 0;
 }
 
-/* Search field: compact and flat (the input isn't an input-group control, so no focus ring). */
+/* Search field: same surface, border and focus ring as other Curve fields, so the
+   placeholder keeps enough contrast. */
 .curve-input-group.curve-command-input-group {
   height: calc(var(--spacing, 0.25rem) * 8);
-  border-color: color-mix(in oklab, var(--border-field) 30%, transparent);
   border-radius: var(--radius-lg, var(--radius, 0.625rem));
-  background-color: color-mix(in oklab, var(--border-field) 30%, transparent);
-  box-shadow: none;
+  background-color: var(--bg-field);
+}
+
+.curve-input-group.curve-command-input-group:has([data-slot='command-input']:focus-visible) {
+  border-color: var(--border-focus);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--border-focus) 32%, transparent);
+}
+
+.curve-command-input-control::placeholder {
+  color: var(--fg-placeholder);
 }
 
 .curve-command-input-group > [data-slot='input-group-addon'] {
@@ -67,6 +75,7 @@
 }
 
 .curve-command-empty {
+  display: block;
   padding-block: calc(var(--spacing, 0.25rem) * 6);
   text-align: center;
   font-size: 0.875rem;
