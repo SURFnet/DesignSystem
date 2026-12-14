@@ -4769,6 +4769,7 @@ a.curve-badge--variant-outline:hover {
 }
 
 .curve-command-empty {
+  display: block;
   padding-block: calc(var(--spacing, 0.25rem) * 6);
   text-align: center;
   font-size: 0.875rem;
