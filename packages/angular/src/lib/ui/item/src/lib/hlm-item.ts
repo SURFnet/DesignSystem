@@ -1,6 +1,6 @@
 import { Directive, input } from '@angular/core';
 import { classes } from '../../../utils/src';
-import type { ItemSizeName, ItemVariantName } from '@surfnet/curve-contracts';
+import type { ItemSizeName, ItemVariantName } from '../../../../contract-names.generated';
 import { injectHlmItemConfig } from './hlm-item-token';
 
 // Styling lives in ./hlm-item.css; `group/item` stays as a hook for consumers' Tailwind.

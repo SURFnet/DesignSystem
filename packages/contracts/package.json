@@ -10,14 +10,16 @@
     ".": {
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
-    }
+    },
+    "./names": "./dist/names.ts"
   },
   "scripts": {
-    "build": "tsc -p tsconfig.json",
+    "build": "tsc -p tsconfig.json && jiti scripts/build-names.ts",
     "lint": "tsc --noEmit"
   },
   "devDependencies": {
     "@surfnet/curve-typescript-config": "workspace:*",
-    "typescript": "6.0.3"
+    "typescript": "6.0.3",
+    "jiti": "2.7.0"
   }
 }

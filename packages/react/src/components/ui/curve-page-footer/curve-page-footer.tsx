@@ -1,7 +1,7 @@
 import * as React from 'react';
 import { mergeProps } from '@base-ui/react/merge-props';
 import { useRender } from '@base-ui/react/use-render';
-import type { CurvePageFooterAppearanceName } from '@surfnet/curve-contracts';
+import type { CurvePageFooterAppearanceName } from '@/lib/contract-names.generated';
 
 import { cn } from '@/lib/utils';
 

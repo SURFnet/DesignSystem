@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { BrnAvatar } from '@spartan-ng/brain/avatar';
 import { classes } from '../../../utils/src';
-import type { AvatarSizeName } from '@surfnet/curve-contracts';
+import type { AvatarSizeName } from '../../../../contract-names.generated';
 
 @Component({
   selector: 'hlm-avatar',

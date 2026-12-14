@@ -24,15 +24,16 @@
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "scripts": {
-    "build": "jiti scripts/copy-microcopy.ts && vite build",
-    "dev": "jiti scripts/copy-microcopy.ts && vite build --watch",
-    "lint": "jiti scripts/copy-microcopy.ts && tsc --noEmit",
-    "storybook": "jiti scripts/copy-microcopy.ts && storybook dev -p 6006 --no-open",
-    "build-storybook": "jiti scripts/copy-microcopy.ts && storybook build",
+    "build": "jiti scripts/copy-microcopy.ts && jiti scripts/copy-contract-names.ts && vite build",
+    "dev": "jiti scripts/copy-microcopy.ts && jiti scripts/copy-contract-names.ts && vite build --watch",
+    "lint": "jiti scripts/copy-microcopy.ts && jiti scripts/copy-contract-names.ts && tsc --noEmit",
+    "storybook": "jiti scripts/copy-microcopy.ts && jiti scripts/copy-contract-names.ts && storybook dev -p 6006 --no-open",
+    "build-storybook": "jiti scripts/copy-microcopy.ts && jiti scripts/copy-contract-names.ts && storybook build",
     "storybook:serve": "http-server storybook-static -p 6006 --silent",
     "test:a11y": "test-storybook --testTimeout 180000",
     "test:a11y:ci": "start-server-and-test storybook:serve http://127.0.0.1:6006 test:a11y",
-    "copy-microcopy": "jiti scripts/copy-microcopy.ts"
+    "copy-microcopy": "jiti scripts/copy-microcopy.ts",
+    "copy-contract-names": "jiti scripts/copy-contract-names.ts"
   },
   "peerDependencies": {
     "@base-ui/react": "^1.9.0",

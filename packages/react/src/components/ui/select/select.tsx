@@ -1,7 +1,7 @@
 'use client';
 
 import { Select as SelectPrimitive } from '@base-ui/react/select';
-import type { SelectTriggerSizeName } from '@surfnet/curve-contracts';
+import type { SelectTriggerSizeName } from '@/lib/contract-names.generated';
 import * as React from 'react';
 
 import { cn } from '@/lib/utils';

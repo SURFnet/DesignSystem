@@ -2,7 +2,7 @@
 
 import * as React from 'react';
 import { Dialog as SheetPrimitive } from '@base-ui/react/dialog';
-import type { SheetSideName } from '@surfnet/curve-contracts';
+import type { SheetSideName } from '@/lib/contract-names.generated';
 
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';

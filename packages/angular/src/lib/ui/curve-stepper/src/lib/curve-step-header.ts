@@ -13,7 +13,7 @@ import { phosphorCheck, phosphorWarningCircle } from '@ng-icons/phosphor-icons/r
 import type {
   CurveStepperIndicatorModeName,
   CurveStepperLabelPositionName,
-} from '@surfnet/curve-contracts';
+} from '../../../../contract-names.generated';
 import { injectMicrocopy } from '../../../../microcopy';
 import { CurveStepLabel } from './curve-step';
 

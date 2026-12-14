@@ -1,6 +1,6 @@
 import { Directive, input } from '@angular/core';
 import { classes } from '../../../utils/src';
-import type { ButtonGroupOrientationName } from '@surfnet/curve-contracts';
+import type { ButtonGroupOrientationName } from '../../../../contract-names.generated';
 
 const buttonGroupOrientationClasses = {
   horizontal: 'curve-button-group--horizontal',

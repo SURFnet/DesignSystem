@@ -3,7 +3,11 @@
 import * as React from 'react';
 import { mergeProps } from '@base-ui/react/merge-props';
 import { useRender } from '@base-ui/react/use-render';
-import type { ItemMediaVariantName, ItemSizeName, ItemVariantName } from '@surfnet/curve-contracts';
+import type {
+  ItemMediaVariantName,
+  ItemSizeName,
+  ItemVariantName,
+} from '@/lib/contract-names.generated';
 
 import { cn } from '@/lib/utils';
 import { Separator } from '@/components/ui/separator';

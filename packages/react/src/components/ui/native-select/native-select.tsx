@@ -2,7 +2,7 @@
 
 import * as React from 'react';
 import { CaretDownIcon } from '@phosphor-icons/react';
-import type { NativeSelectSizeName } from '@surfnet/curve-contracts';
+import type { NativeSelectSizeName } from '@/lib/contract-names.generated';
 
 import { cn } from '@/lib/utils';
 import { useAriaRequired } from '@/components/ui/field/field-context';

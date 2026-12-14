@@ -7,7 +7,7 @@ import type {
   CurveStepperIndicatorModeName,
   CurveStepperLabelPositionName,
   CurveStepperOrientationName,
-} from '@surfnet/curve-contracts';
+} from '@/lib/contract-names.generated';
 
 import { useMicrocopy } from '@/lib/microcopy';
 import { cn } from '@/lib/utils';

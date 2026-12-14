@@ -1,6 +1,6 @@
 import { Directive, input } from '@angular/core';
 import { classes } from '../../../utils/src';
-import type { BadgeVariantName } from '@surfnet/curve-contracts';
+import type { BadgeVariantName } from '../../../../contract-names.generated';
 
 const badgeVariantClasses = {
   default: 'curve-badge--variant-default',

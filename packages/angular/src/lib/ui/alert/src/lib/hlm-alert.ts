@@ -1,6 +1,6 @@
 import { Directive, input } from '@angular/core';
 import { classes } from '../../../utils/src';
-import type { AlertVariantName } from '@surfnet/curve-contracts';
+import type { AlertVariantName } from '../../../../contract-names.generated';
 
 const alertVariantClasses = {
   default: 'curve-alert--variant-default',

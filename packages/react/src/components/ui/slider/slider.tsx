@@ -1,5 +1,5 @@
 import { Slider as SliderPrimitive } from '@base-ui/react/slider';
-import type { SliderOrientationName } from '@surfnet/curve-contracts';
+import type { SliderOrientationName } from '@/lib/contract-names.generated';
 
 import { cn } from '@/lib/utils';
 

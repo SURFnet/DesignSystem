@@ -189,8 +189,14 @@ OpenCode): `npx shadcn@latest mcp init --client <name>` for shadcn, and add the
   `input<string>(injectMicrocopy()['key'])`. English is the default; apps switch with
   `CurveMicrocopyProvider` / `provideCurveMicrocopy()`.
 - **Contracts are build-time only.** `@surfnet/curve-contracts` is private and must not appear
-  in any published `dist` — types erase after compilation. Each framework exports its own
-  plain variant option types (e.g. `ButtonVariants`) and `buttonVariants()` helpers.
+  in any published `dist`. `import type` only erases from the JavaScript: a contract type used in a
+  prop or input still lands in the published `.d.ts`. So component code never imports the
+  contracts package (stories may). The contracts build writes `dist/names.ts`, every `*Name` type
+  as a plain string union; each component package copies it to `src/lib/contract-names.generated.ts`
+  (`scripts/copy-contract-names.ts`, run before build/lint/Storybook, git-ignored), and components
+  import their names from there. `pnpm check:conventions` enforces this (`contracts-not-published`).
+  Each framework exports its own plain variant option types (e.g. `ButtonVariants`) and
+  `buttonVariants()` helpers.
 - **Do not add runtime utils to the shared packages.** `cn` stays in React; `hlm` stays
   in Angular. The shared packages are intentionally thin.
 

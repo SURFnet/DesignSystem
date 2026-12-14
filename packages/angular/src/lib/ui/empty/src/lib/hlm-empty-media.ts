@@ -1,6 +1,6 @@
 import { Directive, input } from '@angular/core';
 import { classes } from '../../../utils/src';
-import type { EmptyMediaVariantName } from '@surfnet/curve-contracts';
+import type { EmptyMediaVariantName } from '../../../../contract-names.generated';
 
 const emptyMediaVariantClasses = {
   default: 'curve-empty-media--variant-default',

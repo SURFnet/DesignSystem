@@ -30,7 +30,7 @@ For every axis in `packages/contracts/src/<name>.ts`, import its `*Name` union:
 `cva`):
 
 ```ts
-import type { CardVariantName, CardSizeName } from '@surfnet/curve-contracts';
+import type { CardVariantName, CardSizeName } from '../../../../contract-names.generated';
 
 const cardVariantClasses = {
   default: 'curve-card--variant-default',
@@ -101,6 +101,8 @@ upstream can have an effect on accessibility.
   `WithIcon`). Don't re-vendor the Spartan `hlm-icon` directive — it pins `--ng-icon__size`
   and breaks the button's per-size auto-sizing (only re-add it if a future Spartan
   generator requires `@spartan-ng/helm/icon`).
-- The `@surfnet/curve-contracts` import is a `devDependency` only — it must not appear in the
-  published `dist`. The `satisfies` annotation is erased by TypeScript at compile time, so
-  no import survives into the built output.
+- Never import `@surfnet/curve-contracts` in component code (stories may). It is private, and a
+  type used in an input ends up in the published `.d.ts`, where consumers can't resolve it. Import
+  the `*Name` types from `../../../../contract-names.generated` (`src/lib/`) instead: a plain copy
+  generated from the contracts. `pnpm check:conventions` fails on a direct import
+  (`contracts-not-published`).

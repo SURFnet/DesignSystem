@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, Directive, input } from '@angular/core';
-import type { CurvePageFooterAppearanceName } from '@surfnet/curve-contracts';
+import type { CurvePageFooterAppearanceName } from '../../../../contract-names.generated';
 import { classes } from '../../../utils/src';
 
 const appearanceClasses = {

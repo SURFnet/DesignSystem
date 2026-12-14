@@ -22,7 +22,7 @@ import {
 } from '../../../field/src/lib/hlm-field-required';
 import { injectFieldDescribedBy } from '../../../field/src/lib/hlm-field-a11y';
 import type { ClassValue } from 'clsx';
-import type { NativeSelectSizeName } from '@surfnet/curve-contracts';
+import type { NativeSelectSizeName } from '../../../../contract-names.generated';
 
 export const HLM_NATIVE_SELECT_VALUE_ACCESSOR = {
   provide: NG_VALUE_ACCESSOR,

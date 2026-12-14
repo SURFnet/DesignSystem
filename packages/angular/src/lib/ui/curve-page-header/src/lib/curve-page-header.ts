@@ -6,7 +6,7 @@ import {
   Directive,
   input,
 } from '@angular/core';
-import type { CurvePageHeaderMediaVariantName } from '@surfnet/curve-contracts';
+import type { CurvePageHeaderMediaVariantName } from '../../../../contract-names.generated';
 import { classes } from '../../../utils/src';
 import { injectMicrocopy } from '../../../../microcopy';
 

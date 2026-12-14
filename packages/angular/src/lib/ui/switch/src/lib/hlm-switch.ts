@@ -14,7 +14,7 @@ import type { ChangeFn, TouchFn } from '@spartan-ng/brain/forms';
 import { BrnSwitch, BrnSwitchThumb } from '@spartan-ng/brain/switch';
 import { hlm } from '../../../utils/src';
 import type { ClassValue } from 'clsx';
-import type { SwitchSizeName } from '@surfnet/curve-contracts';
+import type { SwitchSizeName } from '../../../../contract-names.generated';
 import { HlmSwitchThumb } from './hlm-switch-thumb';
 import {
   ariaRequiredAttribute,

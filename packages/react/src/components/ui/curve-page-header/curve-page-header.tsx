@@ -4,7 +4,7 @@ import * as React from 'react';
 import { mergeProps } from '@base-ui/react/merge-props';
 import { useRender } from '@base-ui/react/use-render';
 import { DotsThreeVerticalIcon, type Icon } from '@phosphor-icons/react';
-import type { CurvePageHeaderMediaVariantName } from '@surfnet/curve-contracts';
+import type { CurvePageHeaderMediaVariantName } from '@/lib/contract-names.generated';
 
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';

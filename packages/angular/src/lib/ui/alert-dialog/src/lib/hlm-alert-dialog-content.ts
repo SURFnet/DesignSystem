@@ -1,6 +1,6 @@
 import { Directive, input, signal } from '@angular/core';
 import { injectExposesStateProvider } from '@spartan-ng/brain/core';
-import type { AlertDialogSizeName } from '@surfnet/curve-contracts';
+import type { AlertDialogSizeName } from '../../../../contract-names.generated';
 import { classes } from '../../../utils/src';
 
 @Directive({

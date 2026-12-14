@@ -1,7 +1,7 @@
 import { Directive, input, signal } from '@angular/core';
 import { BrnButton } from '@spartan-ng/brain/button';
 import { classes, hlm } from '../../../utils/src';
-import type { ButtonSizeName, ButtonVariantName } from '@surfnet/curve-contracts';
+import type { ButtonSizeName, ButtonVariantName } from '../../../../contract-names.generated';
 import type { ClassValue } from 'clsx';
 import { injectBrnButtonConfig } from './hlm-button.token';
 

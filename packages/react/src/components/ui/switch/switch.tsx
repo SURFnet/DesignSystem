@@ -1,7 +1,7 @@
 'use client';
 
 import { Switch as SwitchPrimitive } from '@base-ui/react/switch';
-import type { SwitchSizeName } from '@surfnet/curve-contracts';
+import type { SwitchSizeName } from '@/lib/contract-names.generated';
 
 import { cn } from '@/lib/utils';
 import { useAriaRequired } from '@/components/ui/field/field-context';

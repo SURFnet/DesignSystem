@@ -1,5 +1,5 @@
 import * as React from 'react';
-import type { AlertVariantName } from '@surfnet/curve-contracts';
+import type { AlertVariantName } from '@/lib/contract-names.generated';
 
 import { cn } from '@/lib/utils';
 

@@ -14,7 +14,7 @@ import { phosphorCaretDown } from '@ng-icons/phosphor-icons/regular';
 import { BrnFieldControl, BrnFieldControlDescribedBy } from '@spartan-ng/brain/field';
 import { BrnSelectTrigger, injectBrnSelectBase } from '@spartan-ng/brain/select';
 import { ariaInvalid, ariaInvalidOverride, hlm } from '../../../utils/src';
-import type { SelectTriggerSizeName } from '@surfnet/curve-contracts';
+import type { SelectTriggerSizeName } from '../../../../contract-names.generated';
 import type { ClassValue } from 'clsx';
 import {
   ariaRequiredAttribute,

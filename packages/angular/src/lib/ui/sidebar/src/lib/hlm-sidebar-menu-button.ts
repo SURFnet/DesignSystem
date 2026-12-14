@@ -9,7 +9,7 @@ import { classes, hlm } from '../../../utils/src';
 import type {
   SidebarMenuButtonSizeName,
   SidebarMenuButtonVariantName,
-} from '@surfnet/curve-contracts';
+} from '../../../../contract-names.generated';
 import { HlmSidebarService } from './hlm-sidebar.service';
 import { injectHlmSidebarConfig } from './hlm-sidebar.token';
 import {

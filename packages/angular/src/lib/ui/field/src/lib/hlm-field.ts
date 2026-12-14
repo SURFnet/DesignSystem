@@ -2,7 +2,10 @@ import { booleanAttribute, Directive, input } from '@angular/core';
 import type { BooleanInput } from '@angular/cdk/coercion';
 import { BrnField } from '@spartan-ng/brain/field';
 import { classes } from '../../../utils/src';
-import type { FieldNecessityName, FieldOrientationName } from '@surfnet/curve-contracts';
+import type {
+  FieldNecessityName,
+  FieldOrientationName,
+} from '../../../../contract-names.generated';
 
 const fieldOrientationClasses = {
   vertical: 'curve-field--vertical',

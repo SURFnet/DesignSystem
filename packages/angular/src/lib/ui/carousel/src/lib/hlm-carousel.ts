@@ -13,7 +13,7 @@ import {
 import { classes } from '../../../utils/src';
 import type { EmblaEventType, EmblaOptionsType, EmblaPluginType } from 'embla-carousel';
 import { EmblaCarouselDirective } from 'embla-carousel-angular';
-import type { CarouselOrientationName } from '@surfnet/curve-contracts';
+import type { CarouselOrientationName } from '../../../../contract-names.generated';
 import { injectMicrocopy } from '../../../../microcopy';
 
 @Component({

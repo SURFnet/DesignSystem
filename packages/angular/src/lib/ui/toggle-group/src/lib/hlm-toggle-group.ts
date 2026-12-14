@@ -1,7 +1,7 @@
 import { NumberInput } from '@angular/cdk/coercion';
 import { Directive, input, numberAttribute } from '@angular/core';
 import { BrnToggleGroup } from '@spartan-ng/brain/toggle-group';
-import type { ToggleGroupOrientationName } from '@surfnet/curve-contracts';
+import type { ToggleGroupOrientationName } from '../../../../contract-names.generated';
 import { ToggleVariants } from '../../../toggle/src';
 import { classes } from '../../../utils/src';
 import { provideHlmToggleGroup } from './hlm-toggle-group.token';

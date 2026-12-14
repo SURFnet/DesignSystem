@@ -2,7 +2,7 @@
 
 import { useMemo } from 'react';
 import { WarningCircleIcon } from '@phosphor-icons/react';
-import type { FieldNecessityName, FieldOrientationName } from '@surfnet/curve-contracts';
+import type { FieldNecessityName, FieldOrientationName } from '@/lib/contract-names.generated';
 
 import { cn } from '@/lib/utils';
 import { Label } from '@/components/ui/label';

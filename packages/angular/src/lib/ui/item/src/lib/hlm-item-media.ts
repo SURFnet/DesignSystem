@@ -1,6 +1,6 @@
 import { Directive, input } from '@angular/core';
 import { classes } from '../../../utils/src';
-import type { ItemMediaVariantName } from '@surfnet/curve-contracts';
+import type { ItemMediaVariantName } from '../../../../contract-names.generated';
 import { injectHlmItemMediaConfig } from './hlm-item-token';
 
 const itemMediaVariantClasses = {

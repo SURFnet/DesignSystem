@@ -5,7 +5,7 @@
  * Known, accepted exceptions live in scripts/conventions.allowlist.json as
  * { "<rule>": [{ "subject": "<subject>", "reason": "<why this is accepted>" }, …] }.
  * Every entry needs a reason. Rules that check each file of a component
- * (react-no-tailwind, angular-no-tailwind, angular-css-imported) also need a
+ * (react-no-tailwind, angular-no-tailwind, angular-css-imported, contracts-not-published) also need a
  * "file" (relative to the component directory), so the entry covers only that
  * file. Entries that no longer fail are reported so the list only ever shrinks.
  *
@@ -68,6 +68,10 @@ for (const name of new Set([...reactNames, ...angularNames])) {
 
 const reactIndex = read(`${packageDir.react}/src/index.ts`);
 // Tailwind utility strings in className="…" / cn('…'). Heuristic; stories are exempt.
+// Component code (not stories) imports contract names from the generated local copy
+// (src/lib/contract-names.generated.ts). Importing the private contracts package would put it in
+// the published types, where consumers can't resolve it.
+const contractsImport = /from\s+['"]@surfnet\/curve-contracts['"]/;
 const tailwindPattern =
   /(?:className=|cn\()\s*\{?\s*["'`][^"'`]*(?:^|\s)(?:flex|grid|gap-\d|[pm][xytrbl]?-\d|text-(?:xs|sm|base|lg)|bg-[a-z]|rounded(?:-\w+)?|[wh]-\d|size-\d)(?:\s|["'`])/m;
 
@@ -80,6 +84,16 @@ for (const name of reactNames) {
   }
   if (!reactIndex.includes(`export * from '@/components/ui/${name}';`)) {
     fail('react-exported', name, `${name} is not exported from packages/react/src/index.ts`);
+  }
+  for (const file of files.filter((f) => /\.tsx?$/.test(f) && !f.endsWith('.stories.tsx'))) {
+    if (contractsImport.test(read(`${dir}/${file}`))) {
+      fail(
+        'contracts-not-published',
+        name,
+        `${dir}/${file} imports @surfnet/curve-contracts; import the names from @/lib/contract-names.generated`,
+        file,
+      );
+    }
   }
   for (const file of files.filter((f) => f.endsWith('.tsx') && !f.endsWith('.stories.tsx'))) {
     if (tailwindPattern.test(read(`${dir}/${file}`))) {
@@ -123,6 +137,14 @@ for (const name of angularNames) {
   // markers, kept for consumers). Anything else is leftover Tailwind.
   for (const file of files.filter((f) => f.endsWith('.ts') && !f.endsWith('.stories.ts'))) {
     const text = read(`${dir}/${file}`);
+    if (contractsImport.test(text)) {
+      fail(
+        'contracts-not-published',
+        name,
+        `${dir}/${file} imports @surfnet/curve-contracts; import the names from contract-names.generated`,
+        file,
+      );
+    }
     for (const [, literal] of text.matchAll(/classes\(\s*\(\)\s*=>\s*'([^']*)'/g)) {
       const stray = literal!
         .split(/\s+/)

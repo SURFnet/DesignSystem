@@ -1,5 +1,5 @@
 import { Toggle as TogglePrimitive } from '@base-ui/react/toggle';
-import type { ToggleSizeName, ToggleVariantName } from '@surfnet/curve-contracts';
+import type { ToggleSizeName, ToggleVariantName } from '@/lib/contract-names.generated';
 
 import { cn } from '@/lib/utils';
 

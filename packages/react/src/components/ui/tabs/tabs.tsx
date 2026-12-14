@@ -1,5 +1,5 @@
 import { Tabs as TabsPrimitive } from '@base-ui/react/tabs';
-import type { TabsVariantName } from '@surfnet/curve-contracts';
+import type { TabsVariantName } from '@/lib/contract-names.generated';
 
 import { cn } from '@/lib/utils';
 
