@@ -2,7 +2,7 @@
 
 import * as React from 'react';
 import useEmblaCarousel, { type UseEmblaCarouselType } from 'embla-carousel-react';
-import type { CarouselOrientationName } from '@surfnet/curve-contracts';
+import type { CarouselOrientationName } from '@/lib/contract-names.generated';
 
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';

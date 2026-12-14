@@ -18,7 +18,7 @@ import type {
   CurveStepperHeaderPositionName,
   CurveStepperIndicatorModeName,
   CurveStepperLabelPositionName,
-} from '@surfnet/curve-contracts';
+} from '../../../../contract-names.generated';
 import { injectMicrocopy } from '../../../../microcopy';
 import { CurveStepComponent } from './curve-step';
 import { CurveStepHeaderComponent } from './curve-step-header';

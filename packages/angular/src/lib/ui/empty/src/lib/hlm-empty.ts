@@ -1,6 +1,6 @@
 import { Directive, input } from '@angular/core';
 import { classes } from '../../../utils/src';
-import type { EmptyAppearanceName } from '@surfnet/curve-contracts';
+import type { EmptyAppearanceName } from '../../../../contract-names.generated';
 
 const emptyAppearanceClasses = {
   transparent: 'curve-empty--appearance-transparent',

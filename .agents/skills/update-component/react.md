@@ -50,7 +50,8 @@ resolves the registry and CSS.
 5. **Re-apply Curve scaffolding the CLI does not know about:**
 
    - Contract import + `satisfies Record<*Name, string>` (or typed inline-union
-     props) from `@surfnet/curve-contracts`.
+     props), with the `*Name` types from `@/lib/contract-names.generated` (never from
+     `@surfnet/curve-contracts` directly).
    - `index.ts` barrel and `src/index.ts` export (do not flatten the directory).
    - Story still sources description / axes from the contract object.
    - Phosphor icons (`*Icon` from `@phosphor-icons/react`), not whatever

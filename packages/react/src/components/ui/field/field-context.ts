@@ -1,7 +1,7 @@
 'use client';
 
 import { createContext, useContext } from 'react';
-import type { FieldNecessityName } from '@surfnet/curve-contracts';
+import type { FieldNecessityName } from '@/lib/contract-names.generated';
 
 // CURVE: fields are required by default (issue #144). Internal: not re-exported from the
 // barrel, so `Field optional` / `FieldSet optional` stay the only public way to mark a field optional.

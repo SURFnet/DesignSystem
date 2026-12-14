@@ -2,7 +2,7 @@
 
 import * as React from 'react';
 import { ContextMenu as ContextMenuPrimitive } from '@base-ui/react/context-menu';
-import type { ContextMenuItemVariantName } from '@surfnet/curve-contracts';
+import type { ContextMenuItemVariantName } from '@/lib/contract-names.generated';
 
 import { cn } from '@/lib/utils';
 import { CaretRightIcon, CheckIcon } from '@phosphor-icons/react';

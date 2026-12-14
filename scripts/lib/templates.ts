@@ -186,10 +186,24 @@ function kebab(s: string): string {
   return s.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`);
 }
 
-function axisTypesImport(name: string, axes: Axes): string {
+/**
+ * Components import their axis names from the package's generated copy of the contract names,
+ * never from `@surfnet/curve-contracts` itself: that package is private, so an import of it
+ * would end up in the published types.
+ */
+const contractNamesPath = {
+  react: '@/lib/contract-names.generated',
+  angular: '../../../../contract-names.generated',
+} as const;
+
+function axisTypesImport(
+  name: string,
+  axes: Axes,
+  framework: keyof typeof contractNamesPath,
+): string {
   const types = Object.keys(axes).map((a) => axisTypeName(name, a));
   return types.length
-    ? `import type { ${types.join(', ')} } from '@surfnet/curve-contracts';\n`
+    ? `import type { ${types.join(', ')} } from '${contractNamesPath[framework]}';\n`
     : '';
 }
 
@@ -232,7 +246,7 @@ export function reactCustomComponent(name: string, axes: Axes): string {
     ([axis]) => `      data-${kebab(axisProp(axis))}={${axisProp(axis)}}`,
   );
   return `import * as React from 'react';
-${axisTypesImport(name, axes)}
+${axisTypesImport(name, axes, 'react')}
 import { cn } from '@/lib/utils';
 
 import styles from './${name}.module.css';
@@ -322,7 +336,7 @@ export function angularCustomComponent(name: string, axes: Axes): string {
       `  public readonly ${axisProp(axis)} = input<${axisTypeName(name, axis)}>(${q(values[0]!)});`,
   );
   return `import { ChangeDetectionStrategy, Component${axesEntries.length ? ', input' : ''} } from '@angular/core';
-${axisTypesImport(name, axes)}
+${axisTypesImport(name, axes, 'angular')}
 @Component({
   selector: '${name}',
   changeDetection: ChangeDetectionStrategy.OnPush,

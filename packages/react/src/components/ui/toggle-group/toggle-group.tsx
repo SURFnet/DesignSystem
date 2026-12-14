@@ -3,7 +3,7 @@
 import * as React from 'react';
 import { Toggle as TogglePrimitive } from '@base-ui/react/toggle';
 import { ToggleGroup as ToggleGroupPrimitive } from '@base-ui/react/toggle-group';
-import type { ToggleGroupOrientationName } from '@surfnet/curve-contracts';
+import type { ToggleGroupOrientationName } from '@/lib/contract-names.generated';
 
 import { cn } from '@/lib/utils';
 import { toggleVariants, type ToggleVariantsOptions } from '@/components/ui/toggle';

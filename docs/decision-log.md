@@ -273,6 +273,12 @@ oversight, while erasing after compilation so it never ships.
 **Consequences.** Adding a variant means updating the contract; both frameworks must
 satisfy it.
 
+**Update (2026-12-14).** Erasing only covers the JavaScript: a contract type used in a prop or
+input still ended up in the published `.d.ts`, pointing consumers at a package they can't install.
+Component code now imports its `*Name` types from a generated plain copy
+(`src/lib/contract-names.generated.ts`, built from the contracts) instead, and
+`pnpm check:conventions` blocks direct imports.
+
 ---
 
 ## ADR-012 — Tailwind v4 for styling

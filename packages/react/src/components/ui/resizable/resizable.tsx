@@ -1,5 +1,5 @@
 import * as ResizablePrimitive from 'react-resizable-panels';
-import type { ResizableDirectionName } from '@surfnet/curve-contracts';
+import type { ResizableDirectionName } from '@/lib/contract-names.generated';
 
 import { cn } from '@/lib/utils';
 

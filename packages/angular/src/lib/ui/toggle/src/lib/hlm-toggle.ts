@@ -1,7 +1,7 @@
 import { Directive, input } from '@angular/core';
 import { BrnToggle } from '@spartan-ng/brain/toggle';
 import { classes, hlm } from '../../../utils/src';
-import type { ToggleSizeName, ToggleVariantName } from '@surfnet/curve-contracts';
+import type { ToggleSizeName, ToggleVariantName } from '../../../../contract-names.generated';
 import type { ClassValue } from 'clsx';
 
 const toggleVariantClasses = {

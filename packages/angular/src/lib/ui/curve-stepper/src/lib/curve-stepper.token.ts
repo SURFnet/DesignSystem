@@ -1,5 +1,5 @@
 import { InjectionToken, type ValueProvider, inject } from '@angular/core';
-import type { CurveStepperIndicatorModeName } from '@surfnet/curve-contracts';
+import type { CurveStepperIndicatorModeName } from '../../../../contract-names.generated';
 
 /** App-wide defaults for every `curve-stepper`. Set them with `provideCurveStepperConfig`. */
 export interface CurveStepperConfig {

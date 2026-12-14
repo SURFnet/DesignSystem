@@ -1,7 +1,7 @@
 import { Directive, input } from '@angular/core';
 import { BrnTabsList } from '@spartan-ng/brain/tabs';
 import { classes } from '../../../utils/src';
-import type { TabsVariantName } from '@surfnet/curve-contracts';
+import type { TabsVariantName } from '../../../../contract-names.generated';
 
 // Styling lives in ./hlm-tabs.css; `group/tabs-list` stays as a hook for consumers' Tailwind.
 const listVariantClasses = {

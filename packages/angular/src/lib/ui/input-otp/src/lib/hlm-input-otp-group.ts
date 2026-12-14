@@ -1,6 +1,6 @@
 import { Directive, inject, input } from '@angular/core';
 import { BrnFieldControl } from '@spartan-ng/brain/field';
-import type { InputOtpVariantName } from '@surfnet/curve-contracts';
+import type { InputOtpVariantName } from '../../../../contract-names.generated';
 import { classes } from '../../../utils/src';
 
 // CURVE: `with-spacing` variant from Figma (issue #262).

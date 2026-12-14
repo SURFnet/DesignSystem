@@ -1,6 +1,6 @@
 import * as React from 'react';
 import { Avatar as AvatarPrimitive } from '@base-ui/react/avatar';
-import type { AvatarSizeName } from '@surfnet/curve-contracts';
+import type { AvatarSizeName } from '@/lib/contract-names.generated';
 
 import { cn } from '@/lib/utils';
 

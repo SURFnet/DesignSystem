@@ -6,7 +6,7 @@ import { useRender } from '@base-ui/react/use-render';
 import type {
   SidebarMenuButtonSizeName,
   SidebarMenuButtonVariantName,
-} from '@surfnet/curve-contracts';
+} from '@/lib/contract-names.generated';
 
 import { useIsMobile } from '@/components/ui/sidebar/use-mobile';
 import { cn } from '@/lib/utils';

@@ -1,6 +1,6 @@
 import { mergeProps } from '@base-ui/react/merge-props';
 import { useRender } from '@base-ui/react/use-render';
-import type { BadgeVariantName } from '@surfnet/curve-contracts';
+import type { BadgeVariantName } from '@/lib/contract-names.generated';
 
 import { cn } from '@/lib/utils';
 

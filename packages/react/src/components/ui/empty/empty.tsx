@@ -1,4 +1,4 @@
-import type { EmptyAppearanceName, EmptyMediaVariantName } from '@surfnet/curve-contracts';
+import type { EmptyAppearanceName, EmptyMediaVariantName } from '@/lib/contract-names.generated';
 
 import { cn } from '@/lib/utils';
 

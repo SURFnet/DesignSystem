@@ -3,7 +3,7 @@
 import * as React from 'react';
 import { OTPInput, OTPInputContext } from 'input-otp';
 import { MinusIcon } from '@phosphor-icons/react';
-import type { InputOtpVariantName } from '@surfnet/curve-contracts';
+import type { InputOtpVariantName } from '@/lib/contract-names.generated';
 
 import { cn } from '@/lib/utils';
 import { useAriaRequired } from '@/components/ui/field/field-context';

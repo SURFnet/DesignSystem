@@ -35,7 +35,7 @@ For every axis in `packages/contracts/src/<name>.ts`, import its `*Name` union:
 **a. Variant / size class map → `satisfies Record<…>`** (e.g. `button`, `badge`, `toggle`):
 
 ```ts
-import type { CardVariantName, CardSizeName } from '@surfnet/curve-contracts';
+import type { CardVariantName, CardSizeName } from '@/lib/contract-names.generated';
 
 const variantClass = {
   default: styles.variantDefault,
@@ -111,8 +111,10 @@ Restyling or merging upstream can have an effect on accessibility.
   overlays without an explicit product decision.
 - If the component pulls in sibling shadcn components, give each the same module
   treatment.
-- The `@surfnet/curve-contracts` import is a `devDependency` only — it must not appear in
-  published `dist`. Types and `satisfies` erase at compile time.
+- Never import `@surfnet/curve-contracts` in component code (stories may). It is private, and a
+  type used in a prop ends up in the published `.d.ts`, where consumers can't resolve it. Import the
+  `*Name` types from `@/lib/contract-names.generated` instead: a plain copy generated from the
+  contracts. `pnpm check:conventions` fails on a direct import (`contracts-not-published`).
 - **No Tailwind in `@surfnet/curve-react`** — not in the lib build or Storybook. New story
   layout classes go in `packages/storybook-config/src/story-chrome.css` (shared with Angular) if needed. See
   [`css-modules-pilot.md`](../../packages/react/docs/css-modules-pilot.md).
