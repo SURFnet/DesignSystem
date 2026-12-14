@@ -1,16 +1,4 @@
 {
-  "react-story": [
-    {
-      "subject": "command",
-      "reason": "Command was deliberately taken out of Curve: it has accessibility problems and is a very complex component. No story, so it does not appear in Storybook."
-    }
-  ],
-  "angular-story": [
-    {
-      "subject": "command",
-      "reason": "Command was deliberately taken out of Curve: it has accessibility problems and is a very complex component. No story, so it does not appear in Storybook."
-    }
-  ],
   "story-title-parity": [
     {
       "subject": "dropdown-menu",
