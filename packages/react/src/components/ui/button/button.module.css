@@ -209,3 +209,84 @@
 .sizeSm:has([data-icon='inline-start']) {
   padding-inline-start: calc(var(--spacing, 0.25rem) * 1.5);
 }
+
+/* Branded — a large button with a logo tile, in a brand's colours. Branded has one size of its own. The DigiD and eduID colours (and the app logo tile) are fixed values here, not tokens. Once our designer adds variables for these in Figma, they will be replaced with token references. */
+
+.brandApp {
+  --button-brand-bg: var(--theme-bg-primary);
+  --button-brand-bg-hover: var(--theme-bg-primary-hover);
+  --button-brand-bg-pressed: var(--theme-bg-primary-pressed);
+  --button-brand-fg: var(--theme-fg-on-primary);
+  --button-brand-logo-bg: rgb(10 10 10);
+}
+
+.brandDigid {
+  --button-brand-bg: rgb(226 112 13);
+  --button-brand-bg-hover: rgb(205 101 8);
+  --button-brand-bg-pressed: rgb(184 90 7);
+  --button-brand-fg: rgb(255 255 255);
+  --button-brand-logo-bg: rgb(0 0 0);
+}
+
+.brandEduid {
+  --button-brand-bg: rgb(6 75 203);
+  --button-brand-bg-hover: rgb(5 62 170);
+  --button-brand-bg-pressed: rgb(4 50 134);
+  --button-brand-fg: rgb(255 255 255);
+  --button-brand-logo-bg: rgb(0 36 105);
+}
+
+.button.variantBranded {
+  gap: calc(var(--spacing, 0.25rem) * 4);
+  height: calc(var(--spacing, 0.25rem) * 16);
+  padding-block: calc(var(--spacing, 0.25rem) * 3);
+  padding-inline: calc(var(--spacing, 0.25rem) * 3) calc(var(--spacing, 0.25rem) * 4);
+  border-radius: var(--radius-xl, calc(var(--radius, 0.625rem) * 1.2));
+  background-color: var(--button-brand-bg);
+  font-size: 1rem;
+  line-height: 1.5rem;
+  color: var(--button-brand-fg);
+}
+
+.button.variantBranded:hover {
+  border-color: transparent;
+  background-color: var(--button-brand-bg-hover);
+}
+
+.button.variantBranded:active {
+  background-color: var(--button-brand-bg-pressed);
+}
+
+.button.variantBranded:focus-visible {
+  border-color: transparent;
+  box-shadow: 0 0 0 3px color-mix(in oklch, var(--button-brand-bg) 40%, transparent);
+}
+
+.brandLogo {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: calc(var(--spacing, 0.25rem) * 10);
+  height: calc(var(--spacing, 0.25rem) * 10);
+  overflow: hidden;
+  border-radius: var(--radius-md, calc(var(--radius, 0.625rem) * 0.8));
+  background-color: var(--button-brand-logo-bg);
+}
+
+.brandLogo > img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.variantBranded .brandLogo svg {
+  width: calc(var(--spacing, 0.25rem) * 7);
+  height: calc(var(--spacing, 0.25rem) * 7);
+}
+
+.variantBranded .brandLogo [data-slot='spinner'] {
+  width: calc(var(--spacing, 0.25rem) * 5);
+  height: calc(var(--spacing, 0.25rem) * 5);
+  color: var(--button-brand-fg);
+}

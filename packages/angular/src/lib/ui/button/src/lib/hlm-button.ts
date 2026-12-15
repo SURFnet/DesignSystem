@@ -1,7 +1,11 @@
-import { Directive, input, signal } from '@angular/core';
+import { computed, Directive, input, signal } from '@angular/core';
 import { BrnButton } from '@spartan-ng/brain/button';
 import { classes, hlm } from '../../../utils/src';
-import type { ButtonSizeName, ButtonVariantName } from '../../../../contract-names.generated';
+import type {
+  ButtonBrandName,
+  ButtonSizeName,
+  ButtonVariantName,
+} from '../../../../contract-names.generated';
 import type { ClassValue } from 'clsx';
 import { injectBrnButtonConfig } from './hlm-button.token';
 
@@ -15,7 +19,14 @@ const variantClasses = {
   ghost: 'curve-button--variant-ghost',
   destructive: 'curve-button--variant-destructive',
   link: 'curve-button--variant-link',
+  branded: 'curve-button--variant-branded',
 } satisfies Record<ButtonVariantName, string>;
+
+const brandClasses = {
+  app: 'curve-button--brand-app',
+  digid: 'curve-button--brand-digid',
+  eduid: 'curve-button--brand-eduid',
+} satisfies Record<ButtonBrandName, string>;
 
 const sizeClasses = {
   default: 'curve-button--size-default',
@@ -30,17 +41,21 @@ const sizeClasses = {
 export type ButtonVariants = {
   variant?: ButtonVariantName | null;
   size?: ButtonSizeName | null;
+  /** Only with `variant: 'branded'`: whose colours the button uses. */
+  brand?: ButtonBrandName | null;
 };
 
 export function buttonVariants({
   variant,
   size,
+  brand,
   class: className,
 }: ButtonVariants & { class?: ClassValue } = {}): string {
   return hlm(
     'curve-button',
     variantClasses[variant ?? 'default'],
     sizeClasses[size ?? 'default'],
+    variant === 'branded' && brandClasses[brand ?? 'app'],
     className,
   );
 }
@@ -52,7 +67,7 @@ export function buttonVariants({
   // No data-variant/data-size host attributes: the modifier classes carry them,
   // and a bare [data-size] would trip ancestors' `:has([data-size=…])` rules
   // (e.g. the item group gap).
-  host: { 'data-slot': 'button' },
+  host: { 'data-slot': 'button', '[attr.data-brand]': '_dataBrand()' },
 })
 export class HlmButton {
   private readonly _config = injectBrnButtonConfig();
@@ -63,9 +78,16 @@ export class HlmButton {
 
   public readonly size = input<ButtonVariants['size']>(this._config.size);
 
+  /** Only with `variant="branded"`: whose colours the button uses. */
+  public readonly brand = input<ButtonVariants['brand']>('app');
+
+  protected readonly _dataBrand = computed(() =>
+    this.variant() === 'branded' ? (this.brand() ?? 'app') : null,
+  );
+
   constructor() {
     classes(() => [
-      buttonVariants({ variant: this.variant(), size: this.size() }),
+      buttonVariants({ variant: this.variant(), size: this.size(), brand: this.brand() }),
       this._additionalClasses(),
     ]);
   }
@@ -74,3 +96,14 @@ export class HlmButton {
     this._additionalClasses.set(classes);
   }
 }
+
+/**
+ * The logo tile at the start of a `variant="branded"` button. Put the logo inside (an `<img>`
+ * or `<svg>`); give it `alt=""` or `aria-hidden`, because the button's label already says what
+ * it does. While loading, put an `hlm-spinner` inside instead.
+ */
+@Directive({
+  selector: '[hlmBtnBrandLogo]',
+  host: { class: 'curve-button-brand-logo', 'data-slot': 'button-brand-logo' },
+})
+export class HlmButtonBrandLogo {}

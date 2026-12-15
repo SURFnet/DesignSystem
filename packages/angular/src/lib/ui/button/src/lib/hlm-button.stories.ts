@@ -3,7 +3,8 @@ import { phosphorArrowRight, phosphorPlus } from '@ng-icons/phosphor-icons/regul
 import { argsToTemplate, moduleMetadata, type Meta, type StoryObj } from '@storybook/angular';
 import { buttonContract } from '@surfnet/curve-contracts';
 
-import { HlmButton } from '..';
+import { HlmSpinner } from '../../../spinner/src';
+import { HlmButton, HlmButtonBrandLogo } from '..';
 
 // `disabled` is contributed by the BrnButton host directive rather than HlmButton
 // itself, so widen the story args to expose it as a control.
@@ -16,7 +17,7 @@ const meta: Meta<ButtonArgs> = {
   component: HlmButton,
   decorators: [
     moduleMetadata({
-      imports: [HlmButton, NgIcon],
+      imports: [HlmButton, HlmButtonBrandLogo, HlmSpinner, NgIcon],
       providers: [provideIcons({ phosphorPlus, phosphorArrowRight })],
     }),
   ],
@@ -52,6 +53,17 @@ const meta: Meta<ButtonArgs> = {
           summary: buttonContract.props.sizes.join(' | '),
         },
         defaultValue: { summary: buttonContract.defaults.sizes },
+      },
+    },
+    brand: {
+      control: 'select',
+      options: [...buttonContract.props.brands],
+      description: 'Only with `variant="branded"`: whose colours the button uses.',
+      table: {
+        type: {
+          summary: buttonContract.props.brands.join(' | '),
+        },
+        defaultValue: { summary: buttonContract.defaults.brands },
       },
     },
   },
@@ -232,5 +244,53 @@ export const AsLink: Story = {
   render: (args) => ({
     props: args,
     template: `<a hlmBtn ${argsToTemplate(args, { exclude: ['disabled'] })} href="https://www.surf.nl">Visit SURF</a>`,
+  }),
+};
+
+/* Stand-in logos for the Branded story, from packages/storybook-config/assets/brand-logos.
+   In an app, use the official logo files. */
+const brandLogo = (brand: string) => `<img src="assets/brand-logos/${brand}.svg" alt="" />`;
+
+const brandedButtons = [
+  { brand: 'digid', label: 'Sign in with DigiD', loadingLabel: 'Signing in to DigiD' },
+  { brand: 'eduid', label: 'Sign in with eduID', loadingLabel: 'Signing in to eduID' },
+  { brand: 'app', label: 'Open application', loadingLabel: 'Opening application' },
+] as const;
+
+const brandedRow = (logo: (brand: string) => string, attrs = '', loading = false) =>
+  brandedButtons
+    .map(
+      ({ brand, label, loadingLabel }) => `
+  <button hlmBtn variant="branded" brand="${brand}"${attrs}${loading ? ` aria-label="${loadingLabel}"` : ''}>
+    <span hlmBtnBrandLogo>${logo(brand)}</span>
+    ${label}
+  </button>`,
+    )
+    .join('');
+
+/**
+ * Branded buttons: a logo tile before the label, in the colours of DigiD, eduID or the
+ * application (the theme's primary colour). Rows: normal, loading, disabled. Hover, press
+ * and tab to a button to see the other states.
+ *
+ * While loading, put an `hlm-spinner` in the logo tile, set `aria-busy`, disable the button and
+ * give it an `aria-label` that says what is happening ("Signing in to DigiD").
+ */
+export const Branded: Story = {
+  argTypes: {
+    variant: { table: { disable: true } },
+    size: { table: { disable: true } },
+    disabled: { table: { disable: true } },
+  },
+  render: () => ({
+    template: `
+<div>
+  <h3>Default state: </h3>
+  <div class="flex flex-col md:flex-row gap-4">${brandedRow(brandLogo)}</div>
+  <h3>Loading state: </h3>
+  <div class="flex flex-col md:flex-row gap-4">${brandedRow(() => '<hlm-spinner />', ' disabled aria-busy="true"', true)}</div>
+  <h3>Disabled state: </h3>
+  <div class="flex flex-col md:flex-row gap-4">${brandedRow(brandLogo, ' disabled')}</div>
+</div>`,
   }),
 };

@@ -6,7 +6,12 @@ export { avatarContract, type AvatarSizeName } from './avatar.js';
 export { badgeContract, type BadgeVariantName } from './badge.js';
 export { cardContract } from './card.js';
 export { breadcrumbContract } from './breadcrumb.js';
-export { buttonContract, type ButtonVariantName, type ButtonSizeName } from './button.js';
+export {
+  buttonContract,
+  type ButtonVariantName,
+  type ButtonSizeName,
+  type ButtonBrandName,
+} from './button.js';
 export { buttonGroupContract, type ButtonGroupOrientationName } from './button-group.js';
 export { calendarContract } from './calendar.js';
 export { carouselContract, type CarouselOrientationName } from './carousel.js';

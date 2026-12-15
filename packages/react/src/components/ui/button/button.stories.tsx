@@ -2,7 +2,9 @@ import { ArrowRightIcon, PlusIcon } from '@phosphor-icons/react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { buttonContract } from '@surfnet/curve-contracts';
 
-import { Button } from './button';
+import { Spinner } from '@/components/ui/spinner';
+
+import { Button, ButtonBrandLogo } from './button';
 
 const meta = {
   title: 'Components/Button',
@@ -35,6 +37,14 @@ const meta = {
       description: 'Size of the button.',
       table: {
         defaultValue: { summary: buttonContract.defaults.sizes },
+      },
+    },
+    brand: {
+      control: 'select',
+      options: buttonContract.props.brands,
+      description: 'Only with `variant="branded"`: whose colours the button uses.',
+      table: {
+        defaultValue: { summary: buttonContract.defaults.brands },
       },
     },
     disabled: { control: 'boolean' },
@@ -215,4 +225,85 @@ export const DisabledLink: Story = {
 export const AsLink: Story = {
   args: { variant: 'link', children: 'Visit SURF', render: <a href="https://www.surf.nl" /> },
   argTypes: { disabled: { table: { disable: true } }, render: { table: { disable: true } } },
+};
+
+/* Stand-in logos for the Branded story, from packages/storybook-config/assets/brand-logos.
+   In an app, use the official logo files. */
+const brandLogo = (brand: string) => <img src={`assets/brand-logos/${brand}.svg`} alt="" />;
+
+const brandedButtons = [
+  {
+    brand: 'digid',
+    label: 'Sign in with DigiD',
+    loadingLabel: 'Signing in to DigiD',
+    logo: brandLogo('digid'),
+  },
+  {
+    brand: 'eduid',
+    label: 'Sign in with eduID',
+    loadingLabel: 'Signing in to eduID',
+    logo: brandLogo('eduid'),
+  },
+  {
+    brand: 'app',
+    label: 'Open application',
+    loadingLabel: 'Opening application',
+    logo: brandLogo('app'),
+  },
+] as const;
+
+/**
+ * Branded buttons: a logo tile before the label, in the colours of DigiD, eduID or the
+ * application (the theme's primary colour). Rows: normal, loading, disabled. Hover, press
+ * and tab to a button to see the other states.
+ *
+ * While loading, put a `Spinner` in the logo tile, set `aria-busy`, disable the button and give it
+ * an `aria-label` that says what is happening ("Signing in to DigiD").
+ */
+export const Branded: Story = {
+  argTypes: {
+    variant: { table: { disable: true } },
+    size: { table: { disable: true } },
+    disabled: { table: { disable: true } },
+  },
+  render: () => (
+    <div>
+      <h3>Default state: </h3>
+      <div className="flex flex-col md:flex-row gap-4">
+        {brandedButtons.map(({ brand, label, logo }) => (
+          <Button key={brand} variant="branded" brand={brand}>
+            <ButtonBrandLogo>{logo}</ButtonBrandLogo>
+            {label}
+          </Button>
+        ))}
+      </div>
+      <h3>Loading state: </h3>
+      <div className="flex flex-col md:flex-row gap-4">
+        {brandedButtons.map(({ brand, label, loadingLabel }) => (
+          <Button
+            key={brand}
+            variant="branded"
+            brand={brand}
+            disabled
+            aria-busy="true"
+            aria-label={loadingLabel}
+          >
+            <ButtonBrandLogo>
+              <Spinner />
+            </ButtonBrandLogo>
+            {label}
+          </Button>
+        ))}
+      </div>
+      <h3>Disabled state: </h3>
+      <div className="flex flex-col md:flex-row gap-4">
+        {brandedButtons.map(({ brand, label, logo }) => (
+          <Button key={brand} variant="branded" brand={brand} disabled>
+            <ButtonBrandLogo>{logo}</ButtonBrandLogo>
+            {label}
+          </Button>
+        ))}
+      </div>
+    </div>
+  ),
 };

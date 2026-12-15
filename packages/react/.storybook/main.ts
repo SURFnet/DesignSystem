@@ -28,6 +28,8 @@ const config: StorybookConfig = {
   ],
   staticDirs: [
     { from: '../../storybook-config/static', to: 'downloads' },
+    // Images for stories only (e.g. stand-in brand logos), served under /assets
+    { from: '../../storybook-config/assets', to: 'assets' },
     // Persona-based accessibility skill — canonical source in .agents/skills/accessibility
     { from: '../../../.agents/skills/accessibility', to: 'downloads/accessibility' },
   ],
