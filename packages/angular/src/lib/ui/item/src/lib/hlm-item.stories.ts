@@ -1,7 +1,6 @@
 import { NgIcon, provideIcons } from '@ng-icons/core';
 import {
   phosphorBell,
-  phosphorCaretRight,
   phosphorCreditCard,
   phosphorFolder,
   phosphorGearSix,
@@ -22,7 +21,6 @@ const meta: Meta<HlmItem> = {
       providers: [
         provideIcons({
           phosphorBell,
-          phosphorCaretRight,
           phosphorCreditCard,
           phosphorFolder,
           phosphorGearSix,
@@ -43,6 +41,12 @@ const meta: Meta<HlmItem> = {
     },
   },
   argTypes: {
+    clickable: {
+      control: false,
+      description:
+        'The whole item is one link or button: a chevron at the end, plus hover and pressed states. Put it on that element (`<a hlmItem clickable href="…">`). See the Interactive story.',
+      table: { type: { summary: 'boolean' }, defaultValue: { summary: 'false' } },
+    },
     variant: {
       control: 'select',
       options: [...itemContract.props.variants],
@@ -354,32 +358,48 @@ export const WithHeaderAndFooter: Story = {
 };
 
 /**
- * When the whole item is a link (`<a hlmItem href="…">`) or a button, it reacts to hover
- * (light grey layer), press (darker layer) and keyboard focus (blue border and ring). The layer
- * sits on top of the variant's own background. Hover, press or tab to an item to see it.
- * Don't put another button or link inside an interactive item.
+ * Two ways to make an item interactive:
+ *
+ * - **Clickable** (`clickable`): the whole item is one link or button. Put `hlmItem clickable` on
+ *   that element (`<a hlmItem clickable href="…">`). It gets a chevron at the end and reacts to
+ *   hover (light grey layer), press (darker layer) and keyboard focus (blue border and ring). Put
+ *   no other links or buttons inside.
+ * - **With a button** (not clickable): the item itself stays still and holds its own button in
+ *   `hlmItemActions`. Only the button reacts.
  */
 export const Interactive: Story = {
   argTypes: { variant: { table: { disable: true } } },
   render: (args) => ({
     props: args,
     template: `
-      <div class="flex w-full max-w-md flex-col gap-4">
+      <div class="flex w-full max-w-5xl flex-col md:flex-row gap-4">
         ${itemContract.props.variants
           .map(
             (variant) => `
-        <a hlmItem variant="${variant}" [size]="size" href="#item">
-          <div hlmItemMedia>
-            <ng-icon name="phosphorFolder" aria-hidden="true" />
+        <div class="flex w-full flex-col gap-2">
+          <h3><span class="capitalize">${variant}</span> variant:</h3>
+          <a hlmItem variant="${variant}" [size]="size" clickable href="#item">
+            <div hlmItemMedia>
+              <ng-icon name="phosphorFolder" aria-hidden="true" />
+            </div>
+            <div hlmItemContent>
+              <div hlmItemTitle>Project files</div>
+              <div hlmItemDescription>Open the shared folder of this project.</div>
+            </div>
+          </a>
+          <div hlmItem variant="${variant}" [size]="size">
+            <div hlmItemMedia>
+              <ng-icon name="phosphorBell" aria-hidden="true" />
+            </div>
+            <div hlmItemContent>
+              <div hlmItemTitle>Notifications</div>
+              <div hlmItemDescription>Get an alert when files change.</div>
+            </div>
+            <div hlmItemActions>
+              <button hlmBtn variant="outline" size="sm">Enable</button>
+            </div>
           </div>
-          <div hlmItemContent>
-            <div hlmItemTitle>Project files (${variant})</div>
-            <div hlmItemDescription>Open the shared folder of this project.</div>
-          </div>
-          <div hlmItemActions>
-            <ng-icon name="phosphorCaretRight" aria-hidden="true" />
-          </div>
-        </a>`,
+        </div>`,
           )
           .join('')}
       </div>

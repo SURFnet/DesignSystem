@@ -31,19 +31,34 @@
   outline: none;
 }
 
-.item:is(a[href], button) {
+/* Clickable item (`clickable`): the whole item is one link or button. It gets a pointer, a
+   chevron at the end, and hover and pressed states. Hover and pressed add a transparent layer on
+   top of the variant's own background, so they stack on muted as well. The chevron is drawn in
+   CSS, so it is the same in React and Angular and screen readers skip it. Same rules as the
+   Angular `hlm-item.css`. A non-clickable item can hold its own buttons in the actions slot instead. */
+.item[data-clickable] {
   cursor: pointer;
   color: inherit;
   text-align: start;
   text-decoration: none;
 }
 
-.item:is(a[href], button):hover {
-  background: var(--bg-hover);
+.item[data-clickable]::after {
+  content: '';
+  flex-shrink: 0;
+  width: 1rem;
+  height: 1rem;
+  background-color: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath d='M181.66 133.66l-80 80a8 8 0 0 1-11.32-11.32L164.69 128 90.34 53.66a8 8 0 0 1 11.32-11.32l80 80a8 8 0 0 1 0 11.32z'/%3E%3C/svg%3E")
+    center / contain no-repeat;
 }
 
-.item:is(a[href], button):active {
-  background: var(--bg-pressed);
+.item[data-clickable]:hover {
+  background-image: linear-gradient(var(--bg-hover), var(--bg-hover));
+}
+
+.item[data-clickable]:active {
+  background-image: linear-gradient(var(--bg-pressed), var(--bg-pressed));
 }
 
 .item:focus-visible {

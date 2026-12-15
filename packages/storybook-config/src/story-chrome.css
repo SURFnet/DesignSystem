@@ -177,6 +177,9 @@
   .md\:w-\[400px\] {
     width: 400px;
   }
+  .md\:flex-row {
+    flex-direction: row;
+  }
 }
 
 @media (min-width: 1024px) {
