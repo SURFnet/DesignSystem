@@ -2,6 +2,7 @@ import { Component, Input, type OnInit } from '@angular/core';
 import { type Meta, moduleMetadata, type StoryObj } from '@storybook/angular';
 import {
   CONTRAST_THRESHOLDS,
+  type ContrastColumnKind,
   type ContrastMatrix,
   getContrastMatrix,
   getTokenDescription,
@@ -193,11 +194,15 @@ export class DesignTokensComponent implements OnInit {
       <p class="contrast-matrix__legend">
         <span class="contrast-matrix__pass">Green</span> meets the threshold: foreground ≥
         {{ fgThreshold }}, border ≥ {{ borderThreshold }}.
-        <span class="contrast-matrix__fail">Red with an asterisk*</span> is below it. – = not
-        applicable to this token pairing (an <code>fg-on-*</code> token on another background, or
-        <code>fg-disabled</code>, which WCAG exempts). Ratios are rounded to two decimals; pass/fail
-        uses the unrounded value. Translucent backgrounds sit over <code>bg-panel</code>;
-        translucent foregrounds and borders sit over the row background.
+        <svg class="contrast-matrix__x" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+          <path d="M4 4l8 8M12 4l-8 8" />
+        </svg>
+        <span class="sr-only">X</span> = below the threshold: a combination that shouldn't occur.
+        Hover over it to see the ratio. – = not applicable to this token pairing (an
+        <code>fg-on-*</code> token on another background, or <code>fg-disabled</code>, which WCAG
+        exempts). Ratios are rounded to two decimals; pass/fail uses the unrounded value.
+        Translucent backgrounds sit over <code>bg-panel</code>; translucent foregrounds and borders
+        sit over the row background.
       </p>
       <div
         role="region"
@@ -271,8 +276,25 @@ export class DesignTokensComponent implements OnInit {
                     [class.contrast-matrix__fail]="cell.pass === false"
                     [class.contrast-matrix__group-start]="c === fgCount"
                     [class.contrast-matrix__stripe]="isOdd(r) || isOdd(c)"
+                    [attr.title]="
+                      cell.pass === false
+                        ? cell.label + ':1, needs ' + thresholdFor(matrix.columns[c]!.kind)
+                        : null
+                    "
                   >
-                    {{ cell.label }}{{ cell.pass === false ? '*' : '' }}
+                    @if (cell.pass === false) {
+                      <svg
+                        class="contrast-matrix__x"
+                        viewBox="0 0 16 16"
+                        aria-hidden="true"
+                        focusable="false"
+                      >
+                        <path d="M4 4l8 8M12 4l-8 8" />
+                      </svg>
+                      <span class="sr-only">Fails: {{ cell.label }}:1</span>
+                    } @else {
+                      {{ cell.label }}
+                    }
                   </td>
                 }
               </tr>
@@ -307,6 +329,10 @@ export class ContrastMatrixComponent implements OnInit {
       '--contrast-fail': this.color('fg-danger'),
       '--contrast-na': this.color('fg-subtle'),
     };
+  }
+
+  protected thresholdFor(kind: ContrastColumnKind): string {
+    return kind === 'foreground' ? this.fgThreshold : this.borderThreshold;
   }
 
   /** Odd = 1st, 3rd, … (counting from 1), so even indexes. */

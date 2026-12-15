@@ -239,6 +239,15 @@ function Swatch({ color }: { color: string }) {
   );
 }
 
+/** The X shown for a failing pairing. The cell's `title` and screen-reader text give the ratio. */
+function FailIcon() {
+  return (
+    <svg className="contrast-matrix__x" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+      <path d="M4 4l8 8M12 4l-8 8" />
+    </svg>
+  );
+}
+
 /** Joins the class names that are set, skipping `false` / `undefined`. */
 const classes = (...names: (string | false | undefined)[]) => names.filter(Boolean).join(' ');
 
@@ -275,12 +284,13 @@ function ContrastMatrix({ mode }: { mode: 'light' | 'dark' }) {
       <p className="contrast-matrix__legend">
         <span className="contrast-matrix__pass">Green</span> meets the threshold: foreground ≥{' '}
         {threshold(CONTRAST_THRESHOLDS.foreground)}, border ≥{' '}
-        {threshold(CONTRAST_THRESHOLDS.border)}.{' '}
-        <span className="contrast-matrix__fail">Red with an asterisk*</span> is below it. – = not
-        applicable to this token pairing (an <code>fg-on-*</code> token on another background, or{' '}
-        <code>fg-disabled</code>, which WCAG exempts). Ratios are rounded to two decimals; pass/fail
-        uses the unrounded value. Translucent backgrounds sit over <code>bg-panel</code>;
-        translucent foregrounds and borders sit over the row background.
+        {threshold(CONTRAST_THRESHOLDS.border)}. <FailIcon />
+        <span className="sr-only">X</span> = below the threshold: a combination that shouldn't
+        occur. Hover over it to see the ratio. – = not applicable to this token pairing (an{' '}
+        <code>fg-on-*</code> token on another background, or <code>fg-disabled</code>, which WCAG
+        exempts). Ratios are rounded to two decimals; pass/fail uses the unrounded value.
+        Translucent backgrounds sit over <code>bg-panel</code>; translucent foregrounds and borders
+        sit over the row background.
       </p>
       <div
         role="region"
@@ -338,6 +348,11 @@ function ContrastMatrix({ mode }: { mode: 'light' | 'dark' }) {
                 {cells[r]!.map((cell, c) => (
                   <td
                     key={columns[c]!.name}
+                    title={
+                      cell.pass === false
+                        ? `${cell.label}:1, needs ${threshold(CONTRAST_THRESHOLDS[columns[c]!.kind])}`
+                        : undefined
+                    }
                     className={classes(
                       'contrast-matrix__cell',
                       cell.pass === null
@@ -349,8 +364,14 @@ function ContrastMatrix({ mode }: { mode: 'light' | 'dark' }) {
                       (isOdd(r) || isOdd(c)) && 'contrast-matrix__stripe',
                     )}
                   >
-                    {cell.label}
-                    {cell.pass === false ? '*' : ''}
+                    {cell.pass === false ? (
+                      <>
+                        <FailIcon />
+                        <span className="sr-only">Fails: {cell.label}:1</span>
+                      </>
+                    ) : (
+                      cell.label
+                    )}
                   </td>
                 ))}
               </tr>
