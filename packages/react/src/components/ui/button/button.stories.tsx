@@ -1,4 +1,4 @@
-import { ArrowRightIcon, PlusIcon, SealCheckIcon } from '@phosphor-icons/react';
+import { ArrowRightIcon, PlusIcon } from '@phosphor-icons/react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { buttonContract } from '@surfnet/curve-contracts';
 
@@ -227,29 +227,29 @@ export const AsLink: Story = {
   argTypes: { disabled: { table: { disable: true } }, render: { table: { disable: true } } },
 };
 
-/* Stand-in logos for the Branded story. In an app, use the official logo files. */
-const DigidLogo = () => (
-  <svg viewBox="0 0 28 28" aria-hidden="true">
-    <text x="14" y="18" textAnchor="middle" fontSize="9" fontWeight="700" fill="#fff">
-      Digi<tspan fill="#e2700d">D</tspan>
-    </text>
-  </svg>
-);
-
-const EduidLogo = () => (
-  <svg viewBox="0 0 28 28" aria-hidden="true">
-    <text x="14" y="17" textAnchor="middle" fontSize="8" fontWeight="600" fill="#fff">
-      edu<tspan fill="#7fb2ff">ID</tspan>
-    </text>
-  </svg>
-);
-
-const AppLogo = () => <SealCheckIcon weight="duotone" color="#6f9bff" aria-hidden="true" />;
+/* Stand-in logos for the Branded story, from packages/storybook-config/assets/brand-logos.
+   In an app, use the official logo files. */
+const brandLogo = (brand: string) => <img src={`assets/brand-logos/${brand}.svg`} alt="" />;
 
 const brandedButtons = [
-  { brand: 'digid', label: 'Sign in with DigiD', logo: <DigidLogo /> },
-  { brand: 'eduid', label: 'Sign in with eduID', logo: <EduidLogo /> },
-  { brand: 'app', label: 'Open application', logo: <AppLogo /> },
+  {
+    brand: 'digid',
+    label: 'Sign in with DigiD',
+    loadingLabel: 'Signing in to DigiD',
+    logo: brandLogo('digid'),
+  },
+  {
+    brand: 'eduid',
+    label: 'Sign in with eduID',
+    loadingLabel: 'Signing in to eduID',
+    logo: brandLogo('eduid'),
+  },
+  {
+    brand: 'app',
+    label: 'Open application',
+    loadingLabel: 'Opening application',
+    logo: brandLogo('app'),
+  },
 ] as const;
 
 /**
@@ -257,7 +257,8 @@ const brandedButtons = [
  * application (the theme's primary colour). Rows: normal, loading, disabled. Hover, press
  * and tab to a button to see the other states.
  *
- * While loading, put a `Spinner` in the logo tile, set `aria-busy` and disable the button.
+ * While loading, put a `Spinner` in the logo tile, set `aria-busy`, disable the button and give it
+ * an `aria-label` that says what is happening ("Signing in to DigiD").
  */
 export const Branded: Story = {
   argTypes: {
@@ -266,27 +267,43 @@ export const Branded: Story = {
     disabled: { table: { disable: true } },
   },
   render: () => (
-    <div className="grid grid-cols-3 gap-4">
-      {brandedButtons.map(({ brand, label, logo }) => (
-        <Button key={brand} variant="branded" brand={brand}>
-          <ButtonBrandLogo>{logo}</ButtonBrandLogo>
-          {label}
-        </Button>
-      ))}
-      {brandedButtons.map(({ brand, label }) => (
-        <Button key={brand} variant="branded" brand={brand} disabled aria-busy="true">
-          <ButtonBrandLogo>
-            <Spinner />
-          </ButtonBrandLogo>
-          {label}
-        </Button>
-      ))}
-      {brandedButtons.map(({ brand, label, logo }) => (
-        <Button key={brand} variant="branded" brand={brand} disabled>
-          <ButtonBrandLogo>{logo}</ButtonBrandLogo>
-          {label}
-        </Button>
-      ))}
+    <div>
+      <h3>Default state: </h3>
+      <div className="flex flex-col md:flex-row gap-4">
+        {brandedButtons.map(({ brand, label, logo }) => (
+          <Button key={brand} variant="branded" brand={brand}>
+            <ButtonBrandLogo>{logo}</ButtonBrandLogo>
+            {label}
+          </Button>
+        ))}
+      </div>
+      <h3>Loading state: </h3>
+      <div className="flex flex-col md:flex-row gap-4">
+        {brandedButtons.map(({ brand, label, loadingLabel }) => (
+          <Button
+            key={brand}
+            variant="branded"
+            brand={brand}
+            disabled
+            aria-busy="true"
+            aria-label={loadingLabel}
+          >
+            <ButtonBrandLogo>
+              <Spinner />
+            </ButtonBrandLogo>
+            {label}
+          </Button>
+        ))}
+      </div>
+      <h3>Disabled state: </h3>
+      <div className="flex flex-col md:flex-row gap-4">
+        {brandedButtons.map(({ brand, label, logo }) => (
+          <Button key={brand} variant="branded" brand={brand} disabled>
+            <ButtonBrandLogo>{logo}</ButtonBrandLogo>
+            {label}
+          </Button>
+        ))}
+      </div>
     </div>
   ),
 };
