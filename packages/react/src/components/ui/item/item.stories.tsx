@@ -326,20 +326,25 @@ export const WithHeaderAndFooter: Story = {
 export const Interactive: Story = {
   argTypes: { variant: { table: { disable: true } } },
   render: (args) => (
-    <div className="flex w-full max-w-md flex-col gap-4">
+    <div className="flex w-full max-w-5xl flex-col md:flex-row gap-4">
       {itemContract.props.variants.map((variant) => (
-        <Item key={variant} {...args} variant={variant} render={<a href="#item" />}>
-          <ItemMedia>
-            <FolderIcon aria-hidden="true" />
-          </ItemMedia>
-          <ItemContent>
-            <ItemTitle>Project files ({variant})</ItemTitle>
-            <ItemDescription>Open the shared folder of this project.</ItemDescription>
-          </ItemContent>
-          <ItemActions>
-            <CaretRightIcon aria-hidden="true" />
-          </ItemActions>
-        </Item>
+        <div key={variant} className="w-full">
+          <h3>
+            <span className="capitalize">{variant}</span> variant:
+          </h3>
+          <Item {...args} variant={variant} render={<a href="#item" />}>
+            <ItemMedia>
+              <FolderIcon aria-hidden="true" />
+            </ItemMedia>
+            <ItemContent>
+              <ItemTitle>Project files</ItemTitle>
+              <ItemDescription>Open the shared folder of this project.</ItemDescription>
+            </ItemContent>
+            <ItemActions>
+              <CaretRightIcon aria-hidden="true" />
+            </ItemActions>
+          </Item>
+        </div>
       ))}
     </div>
   ),

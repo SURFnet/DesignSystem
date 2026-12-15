@@ -364,22 +364,25 @@ export const Interactive: Story = {
   render: (args) => ({
     props: args,
     template: `
-      <div class="flex w-full max-w-md flex-col gap-4">
+      <div class="flex w-full max-w-5xl flex-col md:flex-row gap-4">
         ${itemContract.props.variants
           .map(
             (variant) => `
-        <a hlmItem variant="${variant}" [size]="size" href="#item">
-          <div hlmItemMedia>
-            <ng-icon name="phosphorFolder" aria-hidden="true" />
-          </div>
-          <div hlmItemContent>
-            <div hlmItemTitle>Project files (${variant})</div>
-            <div hlmItemDescription>Open the shared folder of this project.</div>
-          </div>
-          <div hlmItemActions>
-            <ng-icon name="phosphorCaretRight" aria-hidden="true" />
-          </div>
-        </a>`,
+        <div class="w-full">
+          <h3><span class="capitalize">${variant}</span> variant:</h3>
+          <a hlmItem variant="${variant}" [size]="size" href="#item">
+            <div hlmItemMedia>
+              <ng-icon name="phosphorFolder" aria-hidden="true" />
+            </div>
+            <div hlmItemContent>
+              <div hlmItemTitle>Project files</div>
+              <div hlmItemDescription>Open the shared folder of this project.</div>
+            </div>
+            <div hlmItemActions>
+              <ng-icon name="phosphorCaretRight" aria-hidden="true" />
+            </div>
+          </a>
+        </div>`,
           )
           .join('')}
       </div>
