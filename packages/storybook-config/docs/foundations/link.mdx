@@ -1,0 +1,188 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Foundations/Link" />
+
+<style>{`
+  /* Example styles for this page only. Curve's base CSS resets <a> to plain text, so the
+     examples carry their own rules; they match the CSS snippet at the end of the page. */
+  .curve-link-example {
+    padding: 1rem 1.25rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md, 0.5rem);
+    background-color: var(--bg-panel);
+    color: var(--fg);
+    font-size: 1rem;
+    line-height: 1.5rem;
+  }
+  .curve-link-example p { margin: 0; }
+  .curve-link-example p + p { margin-top: 0.75rem; }
+  .curve-link-example a {
+    color: var(--theme-fg-primary);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+    border-radius: 2px;
+  }
+  .curve-link-example a:hover { text-decoration-thickness: 2px; }
+  .curve-link-example a:focus-visible {
+    outline: 2px solid var(--border-focus);
+    outline-offset: 2px;
+  }
+  .curve-link-example a[data-state='hover'] { text-decoration-thickness: 2px; }
+  .curve-link-example a[data-state='focus'] {
+    outline: 2px solid var(--border-focus);
+    outline-offset: 2px;
+  }
+  /* A copy of Button's link variant (size default), to show it inside running text.
+     Keep in sync with packages/angular/src/lib/ui/button/src/lib/hlm-button.css. */
+  .curve-link-example a.curve-link-example-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 2.25rem;
+    padding-inline: 0.625rem;
+    border: 1px solid transparent;
+    border-radius: var(--radius-md, 0.5rem);
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.25rem;
+    white-space: nowrap;
+    text-decoration: none;
+    text-underline-offset: 4px;
+  }
+  .curve-link-example a.curve-link-example-button:hover { text-decoration: underline; }
+  .curve-link-example-label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--fg-danger, var(--fg));
+  }
+  .curve-link-example-narrow { max-width: 28rem; }
+`}</style>
+
+# Link
+
+A link takes the user somewhere: another page, a place on the same page, a file or another site. This page is about links inside running text: a sentence, a paragraph, a list, a description. For a link or action that stands on its own next to buttons, see [when to use Button's link variant](#when-to-use-buttons-link-variant), further down this page.
+
+This is a link example:
+
+{
+
+  <div className="curve-link-example">
+    <p>
+      Read how SURF handles your data in the <a href="#link">privacy statement</a>, or{' '}
+      <a href="#link">contact the service desk</a> if you have a question.
+    </p>
+  </div>
+}
+
+## What a link looks like
+
+- Color: `--theme-fg-primary`, the theme's primary text colour. It follows the theme, so a link is green in `theme-surf-green` and blue in the default theme.
+- Always underlined. Colour alone is not enough: people with colour blindness, low vision or a grey-scale screen cannot see that a word in another colour is a link ([WCAG 1.4.1: Use of Color](https://www.w3.org/WAI/WCAG21/Understanding/use-of-color.html)). The underline sits a little below the text (`text-underline-offset: 0.2em`) so it does not cut
+  through letters like g and p.
+- Same font, size and weight as the text around it. A link is not bold.
+
+## How a link behaves
+
+{
+
+  <div className="curve-link-example">
+    <p>
+      Default: <a href="#link">privacy statement</a>
+    </p>
+    <p>
+      Hover:{' '}
+      <a href="#link" data-state="hover">
+        privacy statement
+      </a>
+    </p>
+    <p>
+      Keyboard focus:{' '}
+      <a href="#link" data-state="focus">
+        privacy statement
+      </a>
+    </p>
+  </div>
+}
+
+- Hover: the underline gets thicker. The colour stays the same, so the link stays readable.
+- Keyboard focus: a 2px `--border-focus` outline, 2px away from the text. Only on keyboard focus (`:focus-visible`), not on a mouse click.
+- Visited links look the same as other links. In an application most links are visited over and over, so a different colour adds noise, not information.
+- Opens in the same tab. Only open a new tab when leaving the page would lose work, for example a help link inside a form. Then say so in the link text, "(opens in a new tab)", and add [`rel="noopener"`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/rel/noopener).
+- Links to a file say the type and size: "Annual report (PDF, 2 MB)". Add the attribute "download" if the link should immediately download the file instead of opening it in the browser.
+
+## Writing link text
+
+- Say where the link goes. "Read the privacy statement", not "click here" or "read more". Screen
+  reader users often jump from link to link and hear only the link text.
+- Make the link the words that matter, not the whole sentence and not a single letter.
+- Same text, same place. Two links with the same text go to the same page.
+- Another language? Set `lang` (and `hreflang` for the target page) on the link, so a screen
+  reader pronounces it correctly. See [Taalwissels zonder markering](?path=/docs/curve-voor-developers-wat-vaak-mis-gaat--taalwissels-zonder-markering).
+
+## When to use Button's link variant
+
+A link _goes somewhere_. A button _does_ something. Pick the element by what happens, and the style by where it sits.
+
+| You need                                                                 | Use                                                                                                                                                        |
+| ------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| A link inside a sentence or paragraph                                    | A plain `<a href>` with the link style on this page                                                                                                        |
+| An action that should look light, such as "Show more" or "Clear filters" | The Button curve component with `variant="link"`: it is a real `<button>` because the url or the page does not change                                      |
+| A link that stands on its own in a row of buttons, such as "Cancel"      | The Button curve component with `variant="link"`. It will be rendered as an `<a href>` (see the [`AsLink` story](?path=/story/components-button--as-link)) |
+
+Don't use the button link variant inside running text. It is a button-shaped box with the button's
+height, padding and font size, and it only shows its underline on hover. See the
+[Button docs](?path=/docs/components-button--docs) and the
+[Link variant](?path=/story/components-button--link).
+
+This is what goes wrong when you do:
+
+{
+
+  <div className="curve-link-example curve-link-example-narrow">
+    <span className="curve-link-example-label">Don't</span>
+    <p>
+      Read how SURF handles your data in the{' '}
+      <a href="#link" className="curve-link-example-button">
+        privacy statement
+      </a>
+      , or{' '}
+      <a href="#link" className="curve-link-example-button">
+        contact the service desk
+      </a>{' '}
+      if you have a question about your account or your data.
+    </p>
+  </div>
+}
+
+- The lines around the button are pushed apart: it is taller than a line of text.
+- The padding adds a gap before and after the link text.
+- The text is smaller and bolder than the sentence.
+- There is no underline until you hover, so the link is hard to spot.
+- The link text never wraps, so a long link sticks out or jumps to the next line as a whole.
+
+## CSS for links in your app
+
+Curve's base CSS resets `<a>` to plain text, so components can style their own links (tabs,
+breadcrumbs, pagination). In this example, the `.content` class marks the container for your app's content. You can use the same CSS in your app, or adapt it to your needs:
+
+```css
+.content a {
+  color: var(--theme-fg-primary);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  border-radius: 2px;
+}
+
+.content a:hover {
+  text-decoration-thickness: 2px;
+}
+
+.content a:focus-visible {
+  outline: 2px solid var(--border-focus);
+  outline-offset: 2px;
+}
+```
