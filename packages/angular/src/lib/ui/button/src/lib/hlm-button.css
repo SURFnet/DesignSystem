@@ -205,29 +205,32 @@
 }
 
 /* Branded — a large button with a logo tile, in a brand's colours. After the sizes on
-   purpose: branded has one size of its own. Same rules as the React `button.module.css`. */
+   purpose: branded has one size of its own. Same rules as the React `button.module.css`.
+   The DigiD and eduID colours (and the app logo tile) are fixed values here, not tokens: the
+   tokens come from Figma, and Figma doesn't have them yet. Move them to tokens once it does.
+   DigiD pressed isn't in the Figma frame; it is one step darker than hover. */
 .curve-button--brand-app {
   --button-brand-bg: var(--theme-bg-primary);
   --button-brand-bg-hover: var(--theme-bg-primary-hover);
   --button-brand-bg-pressed: var(--theme-bg-primary-pressed);
   --button-brand-fg: var(--theme-fg-on-primary);
-  --button-brand-logo-bg: var(--brand-app-logo-bg);
+  --button-brand-logo-bg: rgb(10 10 10);
 }
 
 .curve-button--brand-digid {
-  --button-brand-bg: var(--brand-digid-bg);
-  --button-brand-bg-hover: var(--brand-digid-bg-hover);
-  --button-brand-bg-pressed: var(--brand-digid-bg-pressed);
-  --button-brand-fg: var(--brand-digid-fg);
-  --button-brand-logo-bg: var(--brand-digid-logo-bg);
+  --button-brand-bg: rgb(226 112 13);
+  --button-brand-bg-hover: rgb(205 101 8);
+  --button-brand-bg-pressed: rgb(184 90 7);
+  --button-brand-fg: rgb(255 255 255);
+  --button-brand-logo-bg: rgb(0 0 0);
 }
 
 .curve-button--brand-eduid {
-  --button-brand-bg: var(--brand-eduid-bg);
-  --button-brand-bg-hover: var(--brand-eduid-bg-hover);
-  --button-brand-bg-pressed: var(--brand-eduid-bg-pressed);
-  --button-brand-fg: var(--brand-eduid-fg);
-  --button-brand-logo-bg: var(--brand-eduid-logo-bg);
+  --button-brand-bg: rgb(6 75 203);
+  --button-brand-bg-hover: rgb(5 62 170);
+  --button-brand-bg-pressed: rgb(4 50 134);
+  --button-brand-fg: rgb(255 255 255);
+  --button-brand-logo-bg: rgb(0 36 105);
 }
 
 .curve-button.curve-button--variant-branded {
@@ -253,7 +256,7 @@
 
 .curve-button.curve-button--variant-branded:focus-visible {
   border-color: transparent;
-  box-shadow: 0 0 0 4px color-mix(in oklch, var(--button-brand-bg) 40%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in oklch, var(--button-brand-bg) 40%, transparent);
 }
 
 .curve-button-brand-logo {
