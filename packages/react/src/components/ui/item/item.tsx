@@ -85,13 +85,24 @@ function ItemSeparator({ className, ...props }: React.ComponentProps<typeof Sepa
   );
 }
 
+export type ItemProps = useRender.ComponentProps<'div'> &
+  ItemVariantsOptions & {
+    /**
+     * The whole item is one link or button: it gets a chevron at the end and hover and pressed
+     * states. Render it as that element, e.g. `render={<a href="…" />}`, and put no other links
+     * or buttons inside. Leave it off for an item that holds its own buttons in `ItemActions`.
+     */
+    clickable?: boolean;
+  };
+
 function Item({
   className,
   variant = 'default',
   size = 'default',
+  clickable = false,
   render,
   ...props
-}: useRender.ComponentProps<'div'> & ItemVariantsOptions) {
+}: ItemProps) {
   const inGroup = React.useContext(ItemGroupContext);
 
   return useRender({
@@ -107,6 +118,7 @@ function Item({
       slot: 'item',
       variant,
       size,
+      clickable,
     },
   });
 }

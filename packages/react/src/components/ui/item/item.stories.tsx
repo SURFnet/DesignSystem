@@ -1,11 +1,4 @@
-import {
-  BellIcon,
-  CaretRightIcon,
-  CreditCardIcon,
-  FolderIcon,
-  GearSixIcon,
-  UserIcon,
-} from '@phosphor-icons/react';
+import { BellIcon, CreditCardIcon, FolderIcon, GearSixIcon, UserIcon } from '@phosphor-icons/react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { itemContract } from '@surfnet/curve-contracts';
 
@@ -39,6 +32,12 @@ const meta = {
     },
   },
   argTypes: {
+    clickable: {
+      control: false,
+      description:
+        'The whole item is one link or button: a chevron at the end, plus hover and pressed states. Render it as that element (`render={<a href="…" />}`). See the Interactive story.',
+      table: { type: { summary: 'boolean' }, defaultValue: { summary: 'false' } },
+    },
     variant: {
       control: 'select',
       options: itemContract.props.variants,
@@ -318,21 +317,25 @@ export const WithHeaderAndFooter: Story = {
 };
 
 /**
- * When the whole item is a link (`render={<a href="…" />}`) or a button, it reacts to hover
- * (light grey layer), press (darker layer) and keyboard focus (blue border and ring). The layer
- * sits on top of the variant's own background. Hover, press or tab to an item to see it.
- * Don't put another button or link inside an interactive item.
+ * Two ways to make an item interactive:
+ *
+ * - **Clickable** (`clickable`): the whole item is one link or button. Render it as that element
+ *   (`render={<a href="…" />}`). It gets a chevron at the end and reacts to hover (light grey
+ *   layer), press (darker layer) and keyboard focus (blue border and ring). Put no other links or
+ *   buttons inside.
+ * - **With a button** (not clickable): the item itself stays still and holds its own button in
+ *   `ItemActions`. Only the button reacts.
  */
 export const Interactive: Story = {
   argTypes: { variant: { table: { disable: true } } },
   render: (args) => (
     <div className="flex w-full max-w-5xl flex-col md:flex-row gap-4">
       {itemContract.props.variants.map((variant) => (
-        <div key={variant} className="w-full">
+        <div key={variant} className="flex w-full flex-col gap-2">
           <h3>
             <span className="capitalize">{variant}</span> variant:
           </h3>
-          <Item {...args} variant={variant} render={<a href="#item" />}>
+          <Item {...args} variant={variant} clickable render={<a href="#item" />}>
             <ItemMedia>
               <FolderIcon aria-hidden="true" />
             </ItemMedia>
@@ -340,8 +343,19 @@ export const Interactive: Story = {
               <ItemTitle>Project files</ItemTitle>
               <ItemDescription>Open the shared folder of this project.</ItemDescription>
             </ItemContent>
+          </Item>
+          <Item {...args} variant={variant}>
+            <ItemMedia>
+              <BellIcon aria-hidden="true" />
+            </ItemMedia>
+            <ItemContent>
+              <ItemTitle>Notifications</ItemTitle>
+              <ItemDescription>Get an alert when files change.</ItemDescription>
+            </ItemContent>
             <ItemActions>
-              <CaretRightIcon aria-hidden="true" />
+              <Button variant="outline" size="sm">
+                Enable
+              </Button>
             </ItemActions>
           </Item>
         </div>

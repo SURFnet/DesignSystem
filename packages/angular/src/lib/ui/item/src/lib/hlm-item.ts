@@ -1,4 +1,4 @@
-import { Directive, input } from '@angular/core';
+import { booleanAttribute, Directive, input } from '@angular/core';
 import { classes } from '../../../utils/src';
 import type { ItemSizeName, ItemVariantName } from '../../../../contract-names.generated';
 import { injectHlmItemConfig } from './hlm-item-token';
@@ -27,12 +27,19 @@ export type ItemVariants = {
     'data-slot': 'item',
     '[attr.data-variant]': 'variant()',
     '[attr.data-size]': 'size()',
+    '[attr.data-clickable]': 'clickable() ? "" : null',
   },
 })
 export class HlmItem {
   private readonly _config = injectHlmItemConfig();
   public readonly variant = input<ItemVariants['variant']>(this._config.variant);
   public readonly size = input<ItemVariants['size']>(this._config.size);
+  /**
+   * The whole item is one link or button: it gets a chevron at the end and hover and pressed
+   * states. Put it on that element, e.g. `<a hlmItem clickable href="…">`, and put no other links
+   * or buttons inside. Leave it off for an item that holds its own buttons in `hlmItemActions`.
+   */
+  public readonly clickable = input(false, { transform: booleanAttribute });
 
   constructor() {
     classes(() => [
