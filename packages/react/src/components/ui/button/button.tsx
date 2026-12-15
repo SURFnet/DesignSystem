@@ -1,5 +1,9 @@
 import { Button as ButtonPrimitive } from '@base-ui/react/button';
-import type { ButtonSizeName, ButtonVariantName } from '@/lib/contract-names.generated';
+import type {
+  ButtonBrandName,
+  ButtonSizeName,
+  ButtonVariantName,
+} from '@/lib/contract-names.generated';
 
 import { cn } from '@/lib/utils';
 
@@ -13,6 +17,11 @@ type ButtonModuleClasses = {
   variantGhost: string;
   variantDestructive: string;
   variantLink: string;
+  variantBranded: string;
+  brandApp: string;
+  brandDigid: string;
+  brandEduid: string;
+  brandLogo: string;
   sizeDefault: string;
   sizeSm: string;
   sizeLg: string;
@@ -31,6 +40,13 @@ const variantClass: Record<ButtonVariantName, string> = {
   ghost: styles.variantGhost,
   destructive: styles.variantDestructive,
   link: styles.variantLink,
+  branded: styles.variantBranded,
+};
+
+const brandClass: Record<ButtonBrandName, string> = {
+  app: styles.brandApp,
+  digid: styles.brandDigid,
+  eduid: styles.brandEduid,
 };
 
 const sizeClass: Record<ButtonSizeName, string> = {
@@ -46,15 +62,24 @@ const sizeClass: Record<ButtonSizeName, string> = {
 type ButtonVariantsOptions = {
   variant?: ButtonVariantName;
   size?: ButtonSizeName;
+  /** Only with `variant="branded"`: whose colours the button uses. */
+  brand?: ButtonBrandName;
   className?: string;
 };
 
 function buttonVariants({
   variant = 'default',
   size = 'default',
+  brand = 'app',
   className,
 }: ButtonVariantsOptions = {}) {
-  return cn(styles['button'], variantClass[variant], sizeClass[size], className);
+  return cn(
+    styles['button'],
+    variantClass[variant],
+    sizeClass[size],
+    variant === 'branded' && brandClass[brand],
+    className,
+  );
 }
 
 type ButtonProps = ButtonPrimitive.Props &
@@ -63,16 +88,34 @@ type ButtonProps = ButtonPrimitive.Props &
     size?: ButtonSizeName;
   };
 
-function Button({ className, variant = 'default', size = 'default', ...props }: ButtonProps) {
+function Button({
+  className,
+  variant = 'default',
+  size = 'default',
+  brand = 'app',
+  ...props
+}: ButtonProps) {
   return (
     <ButtonPrimitive
       data-slot="button"
       data-variant={variant}
       data-size={size}
-      className={buttonVariants({ variant, size, className })}
+      data-brand={variant === 'branded' ? brand : undefined}
+      className={buttonVariants({ variant, size, brand, className })}
       {...props}
     />
   );
 }
 
-export { Button, buttonVariants };
+/**
+ * The logo tile at the start of a `variant="branded"` button. Put the logo inside (an `<img>`
+ * or `<svg>`); give it `alt=""` or `aria-hidden`, because the button's label already says
+ * what it does. While loading, put a `Spinner` inside instead.
+ */
+function ButtonBrandLogo({ className, ...props }: React.ComponentProps<'span'>) {
+  return (
+    <span data-slot="button-brand-logo" className={cn(styles.brandLogo, className)} {...props} />
+  );
+}
+
+export { Button, ButtonBrandLogo, buttonVariants };

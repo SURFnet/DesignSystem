@@ -1,9 +1,14 @@
 import { NgIcon, provideIcons } from '@ng-icons/core';
-import { phosphorArrowRight, phosphorPlus } from '@ng-icons/phosphor-icons/regular';
+import {
+  phosphorArrowRight,
+  phosphorPlus,
+  phosphorSealCheck,
+} from '@ng-icons/phosphor-icons/regular';
 import { argsToTemplate, moduleMetadata, type Meta, type StoryObj } from '@storybook/angular';
 import { buttonContract } from '@surfnet/curve-contracts';
 
-import { HlmButton } from '..';
+import { HlmSpinner } from '../../../spinner/src';
+import { HlmButton, HlmButtonBrandLogo } from '..';
 
 // `disabled` is contributed by the BrnButton host directive rather than HlmButton
 // itself, so widen the story args to expose it as a control.
@@ -16,8 +21,8 @@ const meta: Meta<ButtonArgs> = {
   component: HlmButton,
   decorators: [
     moduleMetadata({
-      imports: [HlmButton, NgIcon],
-      providers: [provideIcons({ phosphorPlus, phosphorArrowRight })],
+      imports: [HlmButton, HlmButtonBrandLogo, HlmSpinner, NgIcon],
+      providers: [provideIcons({ phosphorPlus, phosphorArrowRight, phosphorSealCheck })],
     }),
   ],
   parameters: {
@@ -52,6 +57,17 @@ const meta: Meta<ButtonArgs> = {
           summary: buttonContract.props.sizes.join(' | '),
         },
         defaultValue: { summary: buttonContract.defaults.sizes },
+      },
+    },
+    brand: {
+      control: 'select',
+      options: [...buttonContract.props.brands],
+      description: 'Only with `variant="branded"`: whose colours the button uses.',
+      table: {
+        type: {
+          summary: buttonContract.props.brands.join(' | '),
+        },
+        defaultValue: { summary: buttonContract.defaults.brands },
       },
     },
   },
@@ -232,5 +248,52 @@ export const AsLink: Story = {
   render: (args) => ({
     props: args,
     template: `<a hlmBtn ${argsToTemplate(args, { exclude: ['disabled'] })} href="https://www.surf.nl">Visit SURF</a>`,
+  }),
+};
+
+/* Stand-in logos for the Branded story. In an app, use the official logo files. */
+const brandedLogos = {
+  digid: `<svg viewBox="0 0 28 28" aria-hidden="true"><text x="14" y="18" text-anchor="middle" font-size="9" font-weight="700" fill="#fff">Digi<tspan fill="#e2700d">D</tspan></text></svg>`,
+  eduid: `<svg viewBox="0 0 28 28" aria-hidden="true"><text x="14" y="17" text-anchor="middle" font-size="8" font-weight="600" fill="#fff">edu<tspan fill="#7fb2ff">ID</tspan></text></svg>`,
+  app: `<ng-icon name="phosphorSealCheck" color="#6f9bff" aria-hidden="true" />`,
+};
+
+const brandedButtons = [
+  { brand: 'digid', label: 'Sign in with DigiD' },
+  { brand: 'eduid', label: 'Sign in with eduID' },
+  { brand: 'app', label: 'Open application' },
+] as const;
+
+const brandedRow = (logo: (brand: keyof typeof brandedLogos) => string, attrs = '') =>
+  brandedButtons
+    .map(
+      ({ brand, label }) => `
+  <button hlmBtn variant="branded" brand="${brand}"${attrs}>
+    <span hlmBtnBrandLogo>${logo(brand)}</span>
+    ${label}
+  </button>`,
+    )
+    .join('');
+
+/**
+ * Branded buttons: a logo tile before the label, in the colours of DigiD, eduID or the
+ * application (the theme's primary colour). Rows: normal, loading, disabled. Hover, press
+ * and tab to a button to see the other states.
+ *
+ * While loading, put an `hlm-spinner` in the logo tile, set `aria-busy` and disable the button.
+ */
+export const Branded: Story = {
+  argTypes: {
+    variant: { table: { disable: true } },
+    size: { table: { disable: true } },
+    disabled: { table: { disable: true } },
+  },
+  render: () => ({
+    template: `
+<div class="grid grid-cols-3 gap-4">${brandedRow((brand) => brandedLogos[brand])}${brandedRow(
+      () => '<hlm-spinner />',
+      ' disabled aria-busy="true"',
+    )}${brandedRow((brand) => brandedLogos[brand], ' disabled')}
+</div>`,
   }),
 };

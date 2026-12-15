@@ -1,8 +1,10 @@
-import { ArrowRightIcon, PlusIcon } from '@phosphor-icons/react';
+import { ArrowRightIcon, PlusIcon, SealCheckIcon } from '@phosphor-icons/react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { buttonContract } from '@surfnet/curve-contracts';
 
-import { Button } from './button';
+import { Spinner } from '@/components/ui/spinner';
+
+import { Button, ButtonBrandLogo } from './button';
 
 const meta = {
   title: 'Components/Button',
@@ -35,6 +37,14 @@ const meta = {
       description: 'Size of the button.',
       table: {
         defaultValue: { summary: buttonContract.defaults.sizes },
+      },
+    },
+    brand: {
+      control: 'select',
+      options: buttonContract.props.brands,
+      description: 'Only with `variant="branded"`: whose colours the button uses.',
+      table: {
+        defaultValue: { summary: buttonContract.defaults.brands },
       },
     },
     disabled: { control: 'boolean' },
@@ -215,4 +225,68 @@ export const DisabledLink: Story = {
 export const AsLink: Story = {
   args: { variant: 'link', children: 'Visit SURF', render: <a href="https://www.surf.nl" /> },
   argTypes: { disabled: { table: { disable: true } }, render: { table: { disable: true } } },
+};
+
+/* Stand-in logos for the Branded story. In an app, use the official logo files. */
+const DigidLogo = () => (
+  <svg viewBox="0 0 28 28" aria-hidden="true">
+    <text x="14" y="18" textAnchor="middle" fontSize="9" fontWeight="700" fill="#fff">
+      Digi<tspan fill="#e2700d">D</tspan>
+    </text>
+  </svg>
+);
+
+const EduidLogo = () => (
+  <svg viewBox="0 0 28 28" aria-hidden="true">
+    <text x="14" y="17" textAnchor="middle" fontSize="8" fontWeight="600" fill="#fff">
+      edu<tspan fill="#7fb2ff">ID</tspan>
+    </text>
+  </svg>
+);
+
+const AppLogo = () => <SealCheckIcon weight="duotone" color="#6f9bff" aria-hidden="true" />;
+
+const brandedButtons = [
+  { brand: 'digid', label: 'Sign in with DigiD', logo: <DigidLogo /> },
+  { brand: 'eduid', label: 'Sign in with eduID', logo: <EduidLogo /> },
+  { brand: 'app', label: 'Open application', logo: <AppLogo /> },
+] as const;
+
+/**
+ * Branded buttons: a logo tile before the label, in the colours of DigiD, eduID or the
+ * application (the theme's primary colour). Rows: normal, loading, disabled. Hover, press
+ * and tab to a button to see the other states.
+ *
+ * While loading, put a `Spinner` in the logo tile, set `aria-busy` and disable the button.
+ */
+export const Branded: Story = {
+  argTypes: {
+    variant: { table: { disable: true } },
+    size: { table: { disable: true } },
+    disabled: { table: { disable: true } },
+  },
+  render: () => (
+    <div className="grid grid-cols-3 gap-4">
+      {brandedButtons.map(({ brand, label, logo }) => (
+        <Button key={brand} variant="branded" brand={brand}>
+          <ButtonBrandLogo>{logo}</ButtonBrandLogo>
+          {label}
+        </Button>
+      ))}
+      {brandedButtons.map(({ brand, label }) => (
+        <Button key={brand} variant="branded" brand={brand} disabled aria-busy="true">
+          <ButtonBrandLogo>
+            <Spinner />
+          </ButtonBrandLogo>
+          {label}
+        </Button>
+      ))}
+      {brandedButtons.map(({ brand, label, logo }) => (
+        <Button key={brand} variant="branded" brand={brand} disabled>
+          <ButtonBrandLogo>{logo}</ButtonBrandLogo>
+          {label}
+        </Button>
+      ))}
+    </div>
+  ),
 };

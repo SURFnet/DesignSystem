@@ -203,3 +203,89 @@
   width: calc(var(--spacing, 0.25rem) * 10);
   height: calc(var(--spacing, 0.25rem) * 10);
 }
+
+/* Branded — a large button with a logo tile, in a brand's colours. After the sizes on
+   purpose: branded has one size of its own. Same rules as the React `button.module.css`. */
+.curve-button--brand-app {
+  --button-brand-bg: var(--theme-bg-primary);
+  --button-brand-bg-hover: var(--theme-bg-primary-hover);
+  --button-brand-bg-pressed: var(--theme-bg-primary-pressed);
+  --button-brand-fg: var(--theme-fg-on-primary);
+  --button-brand-logo-bg: var(--brand-app-logo-bg);
+}
+
+.curve-button--brand-digid {
+  --button-brand-bg: var(--brand-digid-bg);
+  --button-brand-bg-hover: var(--brand-digid-bg-hover);
+  --button-brand-bg-pressed: var(--brand-digid-bg-pressed);
+  --button-brand-fg: var(--brand-digid-fg);
+  --button-brand-logo-bg: var(--brand-digid-logo-bg);
+}
+
+.curve-button--brand-eduid {
+  --button-brand-bg: var(--brand-eduid-bg);
+  --button-brand-bg-hover: var(--brand-eduid-bg-hover);
+  --button-brand-bg-pressed: var(--brand-eduid-bg-pressed);
+  --button-brand-fg: var(--brand-eduid-fg);
+  --button-brand-logo-bg: var(--brand-eduid-logo-bg);
+}
+
+.curve-button.curve-button--variant-branded {
+  gap: calc(var(--spacing, 0.25rem) * 4);
+  height: calc(var(--spacing, 0.25rem) * 16);
+  padding-block: calc(var(--spacing, 0.25rem) * 3);
+  padding-inline: calc(var(--spacing, 0.25rem) * 3) calc(var(--spacing, 0.25rem) * 4);
+  border-radius: var(--radius-xl, calc(var(--radius, 0.625rem) * 1.2));
+  background-color: var(--button-brand-bg);
+  font-size: 1rem;
+  line-height: 1.5rem;
+  color: var(--button-brand-fg);
+}
+
+.curve-button.curve-button--variant-branded:hover {
+  border-color: transparent;
+  background-color: var(--button-brand-bg-hover);
+}
+
+.curve-button.curve-button--variant-branded:active {
+  background-color: var(--button-brand-bg-pressed);
+}
+
+.curve-button.curve-button--variant-branded:focus-visible {
+  border-color: transparent;
+  box-shadow: 0 0 0 4px color-mix(in oklch, var(--button-brand-bg) 40%, transparent);
+}
+
+.curve-button-brand-logo {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: calc(var(--spacing, 0.25rem) * 10);
+  height: calc(var(--spacing, 0.25rem) * 10);
+  overflow: hidden;
+  border-radius: var(--radius-md, calc(var(--radius, 0.625rem) * 0.8));
+  background-color: var(--button-brand-logo-bg);
+}
+
+.curve-button-brand-logo > img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.curve-button--variant-branded .curve-button-brand-logo > svg {
+  width: calc(var(--spacing, 0.25rem) * 7);
+  height: calc(var(--spacing, 0.25rem) * 7);
+}
+
+/* ng-icon sizes itself by font-size. */
+.curve-button--variant-branded .curve-button-brand-logo > ng-icon {
+  font-size: calc(var(--spacing, 0.25rem) * 7);
+}
+
+.curve-button--variant-branded .curve-button-brand-logo .curve-spinner,
+.curve-button--variant-branded .curve-button-brand-logo .curve-spinner ng-icon {
+  font-size: calc(var(--spacing, 0.25rem) * 5);
+  color: var(--button-brand-fg);
+}
