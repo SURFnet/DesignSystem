@@ -1,0 +1,1 @@
+import{i as e}from"./preload-helper-xPQekRTU.js";var t,n,r=e((()=>{t=`data-starting-style`,n=`data-ending-style`})),i,a,o,s=e((()=>{r(),i={[t]:``},a={[n]:``},o={transitionStatus(e){return e===`starting`?i:e===`ending`?a:null}}}));export{t as a,r as i,o as n,n as r,s as t};
