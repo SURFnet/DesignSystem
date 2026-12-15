@@ -31,6 +31,21 @@
   outline: none;
 }
 
+.item:is(a[href], button) {
+  cursor: pointer;
+  color: inherit;
+  text-align: start;
+  text-decoration: none;
+}
+
+.item:is(a[href], button):hover {
+  background: var(--bg-hover);
+}
+
+.item:is(a[href], button):active {
+  background: var(--bg-pressed);
+}
+
 .item:focus-visible {
   border-color: var(--border-focus);
   box-shadow: 0 0 0 3px color-mix(in oklch, var(--border-focus) 32%, transparent);

@@ -1,4 +1,11 @@
-import { BellIcon, CreditCardIcon, GearSixIcon, UserIcon } from '@phosphor-icons/react';
+import {
+  BellIcon,
+  CaretRightIcon,
+  CreditCardIcon,
+  FolderIcon,
+  GearSixIcon,
+  UserIcon,
+} from '@phosphor-icons/react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { itemContract } from '@surfnet/curve-contracts';
 
@@ -307,5 +314,33 @@ export const WithHeaderAndFooter: Story = {
         <Button size="sm">Upgrade plan</Button>
       </ItemFooter>
     </Item>
+  ),
+};
+
+/**
+ * When the whole item is a link (`render={<a href="…" />}`) or a button, it reacts to hover
+ * (light grey layer), press (darker layer) and keyboard focus (blue border and ring). The layer
+ * sits on top of the variant's own background. Hover, press or tab to an item to see it.
+ * Don't put another button or link inside an interactive item.
+ */
+export const Interactive: Story = {
+  argTypes: { variant: { table: { disable: true } } },
+  render: (args) => (
+    <div className="flex w-full max-w-md flex-col gap-4">
+      {itemContract.props.variants.map((variant) => (
+        <Item key={variant} {...args} variant={variant} render={<a href="#item" />}>
+          <ItemMedia>
+            <FolderIcon aria-hidden="true" />
+          </ItemMedia>
+          <ItemContent>
+            <ItemTitle>Project files ({variant})</ItemTitle>
+            <ItemDescription>Open the shared folder of this project.</ItemDescription>
+          </ItemContent>
+          <ItemActions>
+            <CaretRightIcon aria-hidden="true" />
+          </ItemActions>
+        </Item>
+      ))}
+    </div>
   ),
 };
