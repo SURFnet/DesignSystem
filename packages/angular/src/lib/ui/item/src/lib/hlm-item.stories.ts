@@ -1,7 +1,9 @@
 import { NgIcon, provideIcons } from '@ng-icons/core';
 import {
   phosphorBell,
+  phosphorCaretRight,
   phosphorCreditCard,
+  phosphorFolder,
   phosphorGearSix,
   phosphorUser,
 } from '@ng-icons/phosphor-icons/regular';
@@ -18,7 +20,14 @@ const meta: Meta<HlmItem> = {
     moduleMetadata({
       imports: [HlmItemImports, HlmButton, NgIcon],
       providers: [
-        provideIcons({ phosphorBell, phosphorCreditCard, phosphorGearSix, phosphorUser }),
+        provideIcons({
+          phosphorBell,
+          phosphorCaretRight,
+          phosphorCreditCard,
+          phosphorFolder,
+          phosphorGearSix,
+          phosphorUser,
+        }),
       ],
     }),
   ],
@@ -339,6 +348,40 @@ export const WithHeaderAndFooter: Story = {
           <button hlmBtn variant="outline" size="sm">Manage storage</button>
           <button hlmBtn size="sm">Upgrade plan</button>
         </div>
+      </div>
+    `,
+  }),
+};
+
+/**
+ * When the whole item is a link (`<a hlmItem href="…">`) or a button, it reacts to hover
+ * (light grey layer), press (darker layer) and keyboard focus (blue border and ring). The layer
+ * sits on top of the variant's own background. Hover, press or tab to an item to see it.
+ * Don't put another button or link inside an interactive item.
+ */
+export const Interactive: Story = {
+  argTypes: { variant: { table: { disable: true } } },
+  render: (args) => ({
+    props: args,
+    template: `
+      <div class="flex w-full max-w-md flex-col gap-4">
+        ${itemContract.props.variants
+          .map(
+            (variant) => `
+        <a hlmItem variant="${variant}" [size]="size" href="#item">
+          <div hlmItemMedia>
+            <ng-icon name="phosphorFolder" aria-hidden="true" />
+          </div>
+          <div hlmItemContent>
+            <div hlmItemTitle>Project files (${variant})</div>
+            <div hlmItemDescription>Open the shared folder of this project.</div>
+          </div>
+          <div hlmItemActions>
+            <ng-icon name="phosphorCaretRight" aria-hidden="true" />
+          </div>
+        </a>`,
+          )
+          .join('')}
       </div>
     `,
   }),

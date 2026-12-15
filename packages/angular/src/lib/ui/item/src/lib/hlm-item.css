@@ -15,8 +15,19 @@
   transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-a.curve-item:hover {
-  background-color: var(--bg-hover);
+.curve-item:is(a[href], button) {
+  cursor: pointer;
+  color: inherit;
+  text-align: start;
+  text-decoration: none;
+}
+
+.curve-item:is(a[href], button):hover {
+  background: var(--bg-hover);
+}
+
+.curve-item:is(a[href], button):active {
+  background: var(--bg-pressed);
 }
 
 .curve-item:focus-visible {
