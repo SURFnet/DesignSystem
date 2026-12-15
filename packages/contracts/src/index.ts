@@ -30,6 +30,10 @@ export {
   type CurvePageFooterAppearanceName,
 } from './curve-page-footer.js';
 export { curveFilterContract } from './curve-filter.js';
+export {
+  curveLanguageToggleContract,
+  type CurveLanguageToggleVariantName,
+} from './curve-language-toggle.js';
 export { dataTableContract } from './data-table.js';
 export { curveDataTableContract } from './curve-data-table.js';
 export { datePickerContract } from './date-picker.js';

@@ -1,0 +1,72 @@
+/* CurveLanguageToggle — languages side by side, a line between them. Same rules as the
+   Angular `curve-language-toggle.css`. */
+.root {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.item {
+  display: inline-flex;
+  align-items: center;
+  padding: calc(var(--spacing, 0.25rem) * 1) calc(var(--spacing, 0.25rem) * 2);
+  border: 0;
+  border-radius: var(--radius-sm, calc(var(--radius, 0.625rem) * 0.6));
+  background: none;
+  font: inherit;
+  font-size: var(--text-sm-font-size, 0.875rem);
+  line-height: var(--text-sm-line-height, 1.25rem);
+  font-weight: var(--font-weight-medium, 500);
+  color: var(--fg-subtle);
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 150ms ease;
+}
+
+.variantToggle {
+  gap: 0;
+}
+
+/* The line between two languages. */
+.item + .item {
+  position: relative;
+}
+
+.item + .item::before {
+  content: '';
+  position: absolute;
+  inset-block: calc(var(--spacing, 0.25rem) * 1.5);
+  inset-inline-start: 0;
+  border-inline-start: 1px solid var(--border-strong);
+}
+
+.item:hover {
+  color: var(--fg);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.item:focus-visible {
+  outline: 2px solid var(--border-focus);
+  outline-offset: 0;
+}
+
+.item[aria-current='true'] {
+  color: var(--fg);
+  font-weight: var(--font-weight-semibold, 600);
+  text-decoration: none;
+  cursor: default;
+}
+
+/* Select variant: a globe icon, then the select. */
+.variantSelect {
+  flex-wrap: nowrap;
+  gap: calc(var(--spacing, 0.25rem) * 2);
+}
+
+.selectIcon {
+  flex-shrink: 0;
+  width: calc(var(--spacing, 0.25rem) * 5);
+  height: calc(var(--spacing, 0.25rem) * 5);
+  color: var(--fg-subtle);
+}
