@@ -17,11 +17,13 @@ import type {
   GetLocalVariablesResponse,
   LocalVariable,
   LocalVariableCollection,
+  RGB,
   RGBA,
   VariableAlias,
+  VariableComposedColor,
 } from '@figma/rest-api-spec';
 
-type ModeValue = boolean | number | string | RGBA | VariableAlias;
+type ModeValue = boolean | number | string | RGB | RGBA | VariableAlias | VariableComposedColor;
 type TokenMap = Record<string, string>;
 type FigmaVariable = LocalVariable;
 type DtcgType = 'color' | 'number' | 'fontFamily' | 'dimension' | 'other';
@@ -73,7 +75,17 @@ function noteDescription(key: string, v: FigmaVariable): void {
 
 const isAlias = (v: ModeValue): v is VariableAlias =>
   typeof v === 'object' && v !== null && (v as VariableAlias).type === 'VARIABLE_ALIAS';
+const isComposedColorAlias = (v: ModeValue): v is VariableComposedColor =>
+  typeof v === 'object' &&
+  v !== null &&
+  'color' in v &&
+  'opacity' in v &&
+  (isAlias((v as VariableComposedColor).color) || isAlias((v as VariableComposedColor).opacity));
 const isColor = (v: ModeValue): v is RGBA => typeof v === 'object' && v !== null && 'r' in v;
+const isComposedColor = (v: {
+  color: ModeValue;
+  opacity: ModeValue;
+}): v is { color: RGBA; opacity: number } => isColor(v.color) && typeof v.opacity === 'number';
 
 /** Largest collection (by var count) matching `namePart` and `requiredModes`;
  *  "largest" skips small external-library shadow copies. */
@@ -148,6 +160,12 @@ function resolveAlias(
   return resolveAlias(next, preferredModeId, stopAtModes, depth + 1);
 }
 
+const composedColorToRgba = (v: { color: RGBA; opacity: number }): string =>
+  figmaColorToRgba({
+    ...v.color,
+    a: 0.01 * v.opacity * v.color.a,
+  });
+
 const figmaColorToRgba = ({ r, g, b, a = 1 }: RGBA): string =>
   `rgba(${Math.round(r * 255)}, ${Math.round(g * 255)}, ${Math.round(b * 255)}, ${parseFloat(a.toFixed(2))})`;
 
@@ -156,6 +174,18 @@ function resolveColor(varId: string, semanticModeId: string, themeModeId: string
   const raw = variables[varId]?.valuesByMode[semanticModeId];
   if (raw === undefined) return null;
   const resolved = resolveAlias(resolveAlias(raw, semanticModeId, themeModeIds), themeModeId);
+
+  if (isComposedColorAlias(resolved)) {
+    const composedColor = {
+      color: resolveAlias(resolveAlias(resolved.color, semanticModeId, themeModeIds), themeModeId),
+      opacity: resolveAlias(
+        resolveAlias(resolved.opacity, semanticModeId, themeModeIds),
+        themeModeId,
+      ),
+    };
+    return isComposedColor(composedColor) ? composedColorToRgba(composedColor) : null;
+  }
+
   return isColor(resolved) ? figmaColorToRgba(resolved) : null;
 }
 
