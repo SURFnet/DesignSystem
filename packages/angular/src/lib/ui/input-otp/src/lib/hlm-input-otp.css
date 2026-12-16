@@ -46,6 +46,10 @@
   background-color: var(--bg-disabled);
 }
 
+.curve-input-otp:has(:disabled) input {
+  cursor: not-allowed;
+}
+
 .curve-input-otp-slot:first-child {
   border-inline-start-width: 1px;
   border-start-start-radius: var(--radius-md, calc(var(--radius, 0.625rem) * 0.8));
