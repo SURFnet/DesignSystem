@@ -35,6 +35,7 @@
 .curve-textarea:disabled {
   cursor: not-allowed;
   opacity: 0.5;
+  background-color: var(--bg-disabled);
 }
 
 .curve-textarea[data-matches-spartan-invalid='true'] {

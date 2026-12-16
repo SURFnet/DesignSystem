@@ -75,6 +75,7 @@
 .curve-native-select:disabled {
   pointer-events: none;
   cursor: not-allowed;
+  background-color: var(--bg-disabled);
 }
 
 .curve-native-select-icon {

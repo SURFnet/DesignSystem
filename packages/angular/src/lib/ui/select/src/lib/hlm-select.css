@@ -74,6 +74,7 @@
 .curve-select-trigger:disabled {
   cursor: not-allowed;
   opacity: 0.5;
+  background-color: var(--bg-disabled);
 }
 
 .curve-select-trigger ng-icon {
