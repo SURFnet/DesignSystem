@@ -7,6 +7,7 @@ import {
 } from '@angular/forms';
 import { argsToTemplate, type Meta, moduleMetadata, type StoryObj } from '@storybook/angular';
 import { inputContract } from '@surfnet/curve-contracts';
+import { storyText } from '@surfnet/curve-storybook-config';
 import { HlmInput, HlmInputImports } from '..';
 import { HlmButton, HlmFieldImports, HlmLabel } from '../../../../../public-api';
 
@@ -75,11 +76,11 @@ type Story = StoryObj<InputArgs>;
 
 /** The default input with its label — tweak it via the controls; toggle `optional` to see the label suffix. */
 export const Default: Story = {
-  render: ({ ...args }) => ({
-    props: args,
+  render: (args, { globals }) => ({
+    props: { ...args, label: storyText(globals, { en: 'Name', nl: 'Naam' }) },
     template: `
 			<div hlmField class="w-72" [optional]="optional">
-				<label hlmFieldLabel for="input-default">Naam</label>
+				<label hlmFieldLabel for="input-default">{{ label }}</label>
 				<input hlmInput id="input-default" ${argsToTemplate(args, { exclude: ['optional'] })} />
 			</div>
     `,
@@ -113,23 +114,36 @@ export const Disabled: Story = {
   }),
 };
 
-/** Invalid state: a required field left empty shows its error message. */
-export const Error: Story = {
-  args: { type: 'email', placeholder: '' },
+/** Invalid state: a required field left empty, and an email field filled in with a faulty value, each show their error message (from microcopy). */
+export const Invalid: Story = {
+  args: { placeholder: '' },
   argTypes: { disabled: { table: { disable: true } } },
-  render: (args) => {
+  render: (args, { globals }) => {
     const form = new FormGroup({
-      email: new FormControl('', { validators: [Validators.required, Validators.email] }),
+      name: new FormControl('', { validators: [Validators.required] }),
+      email: new FormControl('test.example.com', {
+        validators: [Validators.required, Validators.email],
+      }),
     });
     form.markAllAsTouched();
 
     return {
-      props: { ...args, form },
+      props: {
+        ...args,
+        form,
+        nameLabel: storyText(globals, { en: 'Name', nl: 'Naam' }),
+        emailLabel: storyText(globals, { en: 'Email', nl: 'E-mail' }),
+      },
       template: `
-				<form [formGroup]="form" class="w-full max-w-md">
+				<form [formGroup]="form" class="flex w-full max-w-md flex-col gap-3">
 					<div hlmField class="w-72" [optional]="optional">
-						<label hlmFieldLabel for="invalid-email">Email</label>
-						<input hlmInput formControlName="email" id="invalid-email" ${argsToTemplate(args, { include: ['type', 'placeholder'] })} />
+						<label hlmFieldLabel for="invalid-name">{{ nameLabel }}</label>
+						<input hlmInput formControlName="name" id="invalid-name" ${argsToTemplate(args, { include: ['type', 'placeholder'] })} />
+						<hlm-field-error />
+					</div>
+					<div hlmField class="w-72" [optional]="optional">
+						<label hlmFieldLabel for="invalid-email">{{ emailLabel }}</label>
+						<input hlmInput formControlName="email" id="invalid-email" type="email" />
 						<hlm-field-error />
 					</div>
 				</form>
