@@ -1,4 +1,8 @@
 {
+  "border": {
+    "$type": "color",
+    "$value": "rgba(0, 0, 0, 0.16)"
+  },
   "chart-1": {
     "$type": "color",
     "$value": "rgba(234, 88, 12, 1)"
@@ -63,13 +67,33 @@
     "$type": "color",
     "$value": "rgba(255, 255, 255, 1)"
   },
+  "bg-section": {
+    "$type": "color",
+    "$value": "rgba(0, 0, 0, 0.04)"
+  },
+  "bg-element": {
+    "$type": "color",
+    "$value": "rgba(0, 0, 0, 0.1)"
+  },
   "bg-raised": {
     "$type": "color",
     "$value": "rgba(255, 255, 255, 1)"
   },
+  "bg-hover": {
+    "$type": "color",
+    "$value": "rgba(0, 0, 0, 0.02)"
+  },
+  "bg-pressed": {
+    "$type": "color",
+    "$value": "rgba(0, 0, 0, 0.1)"
+  },
   "bg-selected": {
     "$type": "color",
     "$value": "rgba(221, 253, 240, 1)"
+  },
+  "bg-disabled": {
+    "$type": "color",
+    "$value": "rgba(0, 0, 0, 0.1)"
   },
   "bg-field": {
     "$type": "color",
@@ -147,6 +171,10 @@
     "$type": "color",
     "$value": "rgba(246, 167, 163, 1)"
   },
+  "border-subtle": {
+    "$type": "color",
+    "$value": "rgba(0, 0, 0, 0.08)"
+  },
   "border-strong": {
     "$type": "color",
     "$value": "rgba(115, 115, 115, 1)"
@@ -210,6 +238,54 @@
   "theme-fg-on-secondary": {
     "$type": "color",
     "$value": "rgba(0, 0, 0, 1)"
+  },
+  "theme-illustration-line": {
+    "$type": "color",
+    "$value": "rgba(0, 0, 0, 1)"
+  },
+  "theme-illustration-line-tinted": {
+    "$type": "color",
+    "$value": "rgba(2, 135, 82, 1)"
+  },
+  "theme-illustration-surface": {
+    "$type": "color",
+    "$value": "rgba(255, 255, 255, 1)"
+  },
+  "theme-illustration-backdrop": {
+    "$type": "color",
+    "$value": "rgba(240, 255, 248, 1)"
+  },
+  "theme-illustration-tint": {
+    "$type": "color",
+    "$value": "rgba(184, 248, 220, 1)"
+  },
+  "theme-illustration-tint-strong": {
+    "$type": "color",
+    "$value": "rgba(123, 239, 192, 1)"
+  },
+  "theme-illustration-accent": {
+    "$type": "color",
+    "$value": "rgba(0, 211, 127, 1)"
+  },
+  "theme-illustration-skin-1": {
+    "$type": "color",
+    "$value": "rgba(245, 213, 190, 1)"
+  },
+  "theme-illustration-skin-2": {
+    "$type": "color",
+    "$value": "rgba(238, 192, 159, 1)"
+  },
+  "theme-illustration-skin-3": {
+    "$type": "color",
+    "$value": "rgba(198, 138, 98, 1)"
+  },
+  "theme-illustration-skin-4": {
+    "$type": "color",
+    "$value": "rgba(141, 90, 60, 1)"
+  },
+  "theme-illustration-hair": {
+    "$type": "color",
+    "$value": "rgba(31, 26, 23, 1)"
   },
   "fg-info": {
     "$type": "color",
@@ -318,6 +394,10 @@
   "custom-dark-border-field": {
     "$type": "color",
     "$value": "rgba(255, 255, 255, 0)"
+  },
+  "custom-outline-focus": {
+    "$type": "color",
+    "$value": "rgba(0, 211, 127, 0.32)"
   },
   "custom-foreground10": {
     "$type": "color",
