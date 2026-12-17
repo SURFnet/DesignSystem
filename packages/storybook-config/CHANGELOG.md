@@ -1,5 +1,14 @@
 # @surfnet/curve-storybook-config
 
+## 6.1.0
+
+### Patch Changes
+
+- Updated dependencies [bc4e13c]
+- Updated dependencies [f8c3a5a]
+  - @surfnet/curve-tokens@6.1.0
+  - @surfnet/curve-microcopy@6.1.0
+
 ## 6.0.0
 
 ### Patch Changes

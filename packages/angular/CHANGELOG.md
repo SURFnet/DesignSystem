@@ -1,5 +1,24 @@
 # @surfnet/curve-angular
 
+## 6.1.0
+
+### Minor Changes
+
+- 5d139c7: Add `CurvePageFooter` (`footer[curvePageFooter]` with `curvePageFooterStart` and `curvePageFooterEnd`), the Angular counterpart of the React page footer, with the same six appearances.
+- 5a5414a: Add a `branded` Button variant: a large button with a logo tile before the label, in the colours of DigiD, eduID or the application (`brand="digid" | "eduid" | "app"`). Put the logo in the new `ButtonBrandLogo` (React) or `hlmBtnBrandLogo` (Angular).
+- 40503bf: Add `clickable` to Item. A clickable item is one link or button as a whole: it gets a chevron at the end and hover and pressed states. Render it as that element (`<Item clickable render={<a href="…" />}>` in React, `<a hlmItem clickable href="…">` in Angular). Hover and pressed now only apply to clickable items, not to every Item rendered as a link or button.
+- 4dda976: Item: an Item that is a link or a button now shows hover and pressed states, on top of its variant's background (also on `muted`). Keyboard focus keeps its blue border and ring.
+
+### Patch Changes
+
+- edee796: `hlm-command-input` now has an accessible name by default (microcopy `command.label`, override with `aria-label`) and sets `aria-expanded` and `aria-controls`, as the `combobox` role requires.
+- b611657: Command: the search field now uses the regular field background, border and focus ring, so the placeholder text meets WCAG AA contrast.
+- 83091cc: Fix the published types: they imported variant and size names from `@surfnet/curve-contracts`, a private package you can't install. The names (for example `'default' | 'outline'`) are now included in the package's own type files, so editors and TypeScript can check prop values again.
+- f8c3a5a: Input: an invalid input now shows its text in red instead of a red glow. While the input has focus, the text uses the normal colour, so correcting the value reads calmly.
+- f8c3a5a: The default email error (`field.error.email`) now gives an example: "Enter a valid email address, such as jan.smit@example.com." / "Vul een geldig e-mailadres in, zoals jan.smit@example.com.".
+- b1099d5: Fixed not-allowed cursor not showing on disabled input-otp
+- b1099d5: Added --bg-disabled to disabled input fields
+
 ## 6.0.0
 
 ### Major Changes

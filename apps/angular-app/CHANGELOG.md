@@ -1,5 +1,24 @@
 # @surfnet/curve-angular-app
 
+## 6.1.0
+
+### Patch Changes
+
+- Updated dependencies [5d139c7]
+- Updated dependencies [5a5414a]
+- Updated dependencies [edee796]
+- Updated dependencies [b611657]
+- Updated dependencies [83091cc]
+- Updated dependencies [bc4e13c]
+- Updated dependencies [f8c3a5a]
+- Updated dependencies [40503bf]
+- Updated dependencies [4dda976]
+- Updated dependencies [f8c3a5a]
+- Updated dependencies [b1099d5]
+- Updated dependencies [b1099d5]
+  - @surfnet/curve-angular@6.1.0
+  - @surfnet/curve-tokens@6.1.0
+
 ## 6.0.0
 
 ### Patch Changes

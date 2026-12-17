@@ -1,5 +1,11 @@
 # @surfnet/curve-tokens
 
+## 6.1.0
+
+### Minor Changes
+
+- bc4e13c: Added composed color variables from Curve Figma
+
 ## 6.0.0
 
 ### Major Changes
