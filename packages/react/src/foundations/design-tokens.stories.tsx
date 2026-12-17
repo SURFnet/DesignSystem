@@ -282,15 +282,25 @@ function ContrastMatrix({ mode }: { mode: 'light' | 'dark' }) {
       style={colors}
     >
       <p className="contrast-matrix__legend">
-        <span className="contrast-matrix__pass">Green</span> meets the threshold: foreground ≥{' '}
-        {threshold(CONTRAST_THRESHOLDS.foreground)}, border ≥{' '}
-        {threshold(CONTRAST_THRESHOLDS.border)}. <FailIcon />
-        <span className="sr-only">X</span> = below the threshold: a combination that shouldn't
-        occur. Hover over it to see the ratio. – = not applicable to this token pairing (an{' '}
-        <code>fg-on-*</code> token on another background, or <code>fg-disabled</code>, which WCAG
-        exempts). Ratios are rounded to two decimals; pass/fail uses the unrounded value.
-        Translucent backgrounds sit over <code>bg-panel</code>; translucent foregrounds and borders
-        sit over the row background.
+        In de tabel hieronder wordt de contrastverhouding van elke achtergrondkleur (rijen) tegen
+        elke voorgrondkleur en randkleur (kolommen) getoond.
+        <br />
+        Vereist voorgrondcontrast met de achtergrond is meer dan, of gelijk aan,{' '}
+        {threshold(CONTRAST_THRESHOLDS.foreground)}.
+        <br />
+        De rand of focusring is meer dan, of gelijk aan {threshold(
+          CONTRAST_THRESHOLDS.border,
+        )}. <br />
+        <strong className="contrast-matrix__pass">Getallen in het groen</strong> = voldoet aan de
+        WCAG AA-vereisten voor tekst van normale grootte.
+        <br />
+      </p>
+      <p className="contrast-matrix__legend">
+        <FailIcon />
+        <span className="sr-only">X</span> = onder de drempel: een combinatie die niet hoort voor te
+        komen. Hover hierover heen om te zien waarom de verhouding niet volstaat.
+        <br />– = niet van toepassing op deze combinatie (een <code>fg-on-*</code>-token op een
+        andere achtergrond, of <code>fg-disabled</code>, waarvoor WCAG een uitzondering maakt).
       </p>
       <div
         role="region"
@@ -311,7 +321,7 @@ function ContrastMatrix({ mode }: { mode: 'light' | 'dark' }) {
                 colSpan={columns.length - fgCount}
                 className="contrast-matrix__group contrast-matrix__group-start"
               >
-                Border (≥ {threshold(CONTRAST_THRESHOLDS.border)})
+                Border and focus (≥ {threshold(CONTRAST_THRESHOLDS.border)})
               </th>
             </tr>
             <tr>

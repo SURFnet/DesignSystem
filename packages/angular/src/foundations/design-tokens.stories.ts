@@ -192,17 +192,22 @@ export class DesignTokensComponent implements OnInit {
   template: `
     <div class="contrast-matrix" [class.contrast-matrix--dark]="mode === 'dark'" [style]="colors">
       <p class="contrast-matrix__legend">
-        <span class="contrast-matrix__pass">Green</span> meets the threshold: foreground ≥
-        {{ fgThreshold }}, border ≥ {{ borderThreshold }}.
+        In de tabel hieronder wordt de contrastverhouding van elke achtergrondkleur (rijen) tegen
+        elke voorgrondkleur en randkleur (kolommen) getoond.<br />
+        Vereist voorgrondcontrast met de achtergrond is meer dan, of gelijk aan,
+        {{ fgThreshold }}.<br />
+        De rand of focusring is meer dan, of gelijk aan {{ borderThreshold }}. <br />
+        <strong class="contrast-matrix__pass">Getallen in het groen</strong> = voldoet aan de WCAG
+        AA-vereisten voor tekst van normale grootte.<br />
+      </p>
+      <p class="contrast-matrix__legend">
         <svg class="contrast-matrix__x" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
           <path d="M4 4l8 8M12 4l-8 8" />
         </svg>
-        <span class="sr-only">X</span> = below the threshold: a combination that shouldn't occur.
-        Hover over it to see the ratio. – = not applicable to this token pairing (an
-        <code>fg-on-*</code> token on another background, or <code>fg-disabled</code>, which WCAG
-        exempts). Ratios are rounded to two decimals; pass/fail uses the unrounded value.
-        Translucent backgrounds sit over <code>bg-panel</code>; translucent foregrounds and borders
-        sit over the row background.
+        <span class="sr-only">X</span> = onder de drempel: een combinatie die niet hoort voor te
+        komen. Hover hierover heen om te zien waarom de verhouding niet volstaat.<br />
+        – = niet van toepassing op deze combinatie (een <code>fg-on-*</code>-token op een andere
+        achtergrond, of <code>fg-disabled</code>, waarvoor WCAG een uitzondering maakt).
       </p>
       <div
         role="region"
@@ -228,7 +233,7 @@ export class DesignTokensComponent implements OnInit {
                 [attr.colspan]="matrix.columns.length - fgCount"
                 class="contrast-matrix__group contrast-matrix__group-start"
               >
-                Border (≥ {{ borderThreshold }})
+                Border and focus (≥ {{ borderThreshold }})
               </th>
             </tr>
             <tr>

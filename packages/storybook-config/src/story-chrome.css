@@ -648,11 +648,13 @@
   color-scheme: dark;
 }
 .contrast-matrix__legend {
-  max-width: 65ch;
   margin: 0 0 1rem;
+  font-size: 1rem;
+  line-height: 1.5;
 }
 .contrast-matrix__pass {
   color: var(--contrast-pass);
+  font-weight: bold;
 }
 .contrast-matrix__fail {
   color: var(--contrast-fail);
