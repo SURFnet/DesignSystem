@@ -634,16 +634,17 @@
  */
 .contrast-matrix {
   --contrast-stripe: #efefef;
-  padding: 1rem;
-  border: 1px solid var(--contrast-line);
-  border-radius: var(--radius-lg, var(--radius, 0.625rem));
-  background-color: var(--contrast-panel);
   color: var(--contrast-fg);
   font-size: 0.875rem;
   line-height: 1.25rem;
 }
+/* The dark matrix brings its own dark surface; the light one sits on the page. */
 .contrast-matrix--dark {
   --contrast-stripe: #252525;
+  padding: 1rem;
+  border: 1px solid var(--contrast-line);
+  border-radius: var(--radius-lg, var(--radius, 0.625rem));
+  background-color: var(--contrast-panel);
   /* Dark scrollbars, even when the toolbar is in light mode. */
   color-scheme: dark;
 }
@@ -661,12 +662,17 @@
 }
 .contrast-matrix__na {
   color: var(--contrast-na);
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.05em;
 }
 .contrast-matrix__scroll {
   /* A height of its own, so the sticky column headers stick while the table scrolls
      down inside it (sticky only works within the nearest scrolling box). */
   max-height: 80vh;
   overflow: auto;
+  /* Keeps the cells' hidden screen-reader texts (absolutely positioned) inside this
+     box; without it they stretch the whole page and give it a horizontal scrollbar. */
+  position: relative;
 }
 /* Separate borders, not collapsed: Chrome paints shared (collapsed) borders apart
    from the cells, so rows would show through the sticky headers. To still get

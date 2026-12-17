@@ -24,7 +24,7 @@ export interface ContrastColumn extends ContrastAxisEntry {
 export interface ContrastCell {
   /** `null` when the pairing is not applicable. */
   ratio: number | null;
-  /** The ratio rounded to two decimals, e.g. `4.51`, or `–` when not applicable. */
+  /** The ratio rounded to two decimals, e.g. `4.51`, or `nvt` (niet van toepassing) when not applicable. */
   label: string;
   /** Uses the unrounded ratio. `null` when not applicable. */
   pass: boolean | null;
@@ -125,7 +125,7 @@ export function getContrastMatrix(theme: string, mode: string): ContrastMatrix {
     return columns.map((col): ContrastCell => {
       const colColor = parseColor(col.value);
       if (!bg || !colColor || !isApplicable(row.name, col.name)) {
-        return { ratio: null, label: '–', pass: null };
+        return { ratio: null, label: 'nvt', pass: null };
       }
       const ratio = contrastRatio(composite(colColor, bg), bg);
       return {

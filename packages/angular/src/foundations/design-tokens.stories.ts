@@ -206,8 +206,9 @@ export class DesignTokensComponent implements OnInit {
         </svg>
         <span class="sr-only">X</span> = onder de drempel: een combinatie die niet hoort voor te
         komen. Hover hierover heen om te zien waarom de verhouding niet volstaat.<br />
-        – = niet van toepassing op deze combinatie (een <code>fg-on-*</code>-token op een andere
-        achtergrond, of <code>fg-disabled</code>, waarvoor WCAG een uitzondering maakt).
+        <span class="contrast-matrix__na">nvt</span> = niet van toepassing op deze combinatie (een
+        <code>fg-on-*</code>-token op een andere achtergrond, of <code>fg-disabled</code>, waarvoor
+        WCAG een uitzondering maakt).
       </p>
       <div
         role="region"
@@ -410,19 +411,20 @@ const contrastStory = (mode: 'light' | 'dark'): Story => ({
  * Contrast of every background against every foreground and border token, in light
  * mode. Follows the **Theme** toolbar selector.
  */
-export const ContrastLight: Story = {
+export const ContrastLightMatrix: Story = {
   ...contrastStory('light'),
   name: 'Contrast (light)',
-  // Documentation, not a component: no visual-regression screenshot.
-  tags: ['skip-visual'],
+  // Shown on the contrast-light.mdx / contrast-dark.mdx docs pages, not in the sidebar
+  // (!dev) or on the Docs page (!autodocs). Documentation: no visual-regression screenshot.
+  tags: ['skip-visual', '!dev', '!autodocs'],
 };
 
 /**
  * Contrast of every background against every foreground and border token, in dark
  * mode. Follows the **Theme** toolbar selector.
  */
-export const ContrastDark: Story = {
+export const ContrastDarkMatrix: Story = {
   ...contrastStory('dark'),
   name: 'Contrast (dark)',
-  tags: ['skip-visual'],
+  tags: ['skip-visual', '!dev', '!autodocs'],
 };
