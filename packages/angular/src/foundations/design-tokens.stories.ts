@@ -2,6 +2,7 @@ import { Component, Input, type OnInit } from '@angular/core';
 import { type Meta, moduleMetadata, type StoryObj } from '@storybook/angular';
 import {
   CONTRAST_THRESHOLDS,
+  type ContrastColumnKind,
   type ContrastMatrix,
   getContrastMatrix,
   getTokenDescription,
@@ -191,13 +192,23 @@ export class DesignTokensComponent implements OnInit {
   template: `
     <div class="contrast-matrix" [class.contrast-matrix--dark]="mode === 'dark'" [style]="colors">
       <p class="contrast-matrix__legend">
-        <span class="contrast-matrix__pass">Green</span> meets the threshold: foreground ≥
-        {{ fgThreshold }}, border ≥ {{ borderThreshold }}.
-        <span class="contrast-matrix__fail">Red with an asterisk*</span> is below it. – = not
-        applicable to this token pairing (an <code>fg-on-*</code> token on another background, or
-        <code>fg-disabled</code>, which WCAG exempts). Ratios are rounded to two decimals; pass/fail
-        uses the unrounded value. Translucent backgrounds sit over <code>bg-panel</code>;
-        translucent foregrounds and borders sit over the row background.
+        In de tabel hieronder wordt de contrastverhouding van elke achtergrondkleur (rijen) tegen
+        elke voorgrondkleur en randkleur (kolommen) getoond.<br />
+        Vereist voorgrondcontrast met de achtergrond is meer dan, of gelijk aan,
+        {{ fgThreshold }}.<br />
+        De rand of focusring is meer dan, of gelijk aan {{ borderThreshold }}. <br />
+        <strong class="contrast-matrix__pass">Getallen in het groen</strong> = voldoet aan de WCAG
+        AA-vereisten voor tekst van normale grootte.<br />
+      </p>
+      <p class="contrast-matrix__legend">
+        <svg class="contrast-matrix__x" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+          <path d="M4 4l8 8M12 4l-8 8" />
+        </svg>
+        <span class="sr-only">X</span> = onder de drempel: een combinatie die niet hoort voor te
+        komen. Hover hierover heen om te zien waarom de verhouding niet volstaat.<br />
+        <span class="contrast-matrix__na">nvt</span> = niet van toepassing op deze combinatie (een
+        <code>fg-on-*</code>-token op een andere achtergrond, of <code>fg-disabled</code>, waarvoor
+        WCAG een uitzondering maakt).
       </p>
       <div
         role="region"
@@ -223,7 +234,7 @@ export class DesignTokensComponent implements OnInit {
                 [attr.colspan]="matrix.columns.length - fgCount"
                 class="contrast-matrix__group contrast-matrix__group-start"
               >
-                Border (≥ {{ borderThreshold }})
+                Border and focus (≥ {{ borderThreshold }})
               </th>
             </tr>
             <tr>
@@ -271,8 +282,25 @@ export class DesignTokensComponent implements OnInit {
                     [class.contrast-matrix__fail]="cell.pass === false"
                     [class.contrast-matrix__group-start]="c === fgCount"
                     [class.contrast-matrix__stripe]="isOdd(r) || isOdd(c)"
+                    [attr.title]="
+                      cell.pass === false
+                        ? cell.label + ':1, needs ' + thresholdFor(matrix.columns[c]!.kind)
+                        : null
+                    "
                   >
-                    {{ cell.label }}{{ cell.pass === false ? '*' : '' }}
+                    @if (cell.pass === false) {
+                      <svg
+                        class="contrast-matrix__x"
+                        viewBox="0 0 16 16"
+                        aria-hidden="true"
+                        focusable="false"
+                      >
+                        <path d="M4 4l8 8M12 4l-8 8" />
+                      </svg>
+                      <span class="sr-only">Fails: {{ cell.label }}:1</span>
+                    } @else {
+                      {{ cell.label }}
+                    }
                   </td>
                 }
               </tr>
@@ -307,6 +335,10 @@ export class ContrastMatrixComponent implements OnInit {
       '--contrast-fail': this.color('fg-danger'),
       '--contrast-na': this.color('fg-subtle'),
     };
+  }
+
+  protected thresholdFor(kind: ContrastColumnKind): string {
+    return kind === 'foreground' ? this.fgThreshold : this.borderThreshold;
   }
 
   /** Odd = 1st, 3rd, … (counting from 1), so even indexes. */
@@ -379,19 +411,20 @@ const contrastStory = (mode: 'light' | 'dark'): Story => ({
  * Contrast of every background against every foreground and border token, in light
  * mode. Follows the **Theme** toolbar selector.
  */
-export const ContrastLight: Story = {
+export const ContrastLightMatrix: Story = {
   ...contrastStory('light'),
   name: 'Contrast (light)',
-  // Documentation, not a component: no visual-regression screenshot.
-  tags: ['skip-visual'],
+  // Shown on the contrast-light.mdx / contrast-dark.mdx docs pages, not in the sidebar
+  // (!dev) or on the Docs page (!autodocs). Documentation: no visual-regression screenshot.
+  tags: ['skip-visual', '!dev', '!autodocs'],
 };
 
 /**
  * Contrast of every background against every foreground and border token, in dark
  * mode. Follows the **Theme** toolbar selector.
  */
-export const ContrastDark: Story = {
+export const ContrastDarkMatrix: Story = {
   ...contrastStory('dark'),
   name: 'Contrast (dark)',
-  tags: ['skip-visual'],
+  tags: ['skip-visual', '!dev', '!autodocs'],
 };

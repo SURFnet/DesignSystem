@@ -24,7 +24,7 @@ export interface ContrastColumn extends ContrastAxisEntry {
 export interface ContrastCell {
   /** `null` when the pairing is not applicable. */
   ratio: number | null;
-  /** The ratio rounded to two decimals, e.g. `4.51`, or `–` when not applicable. */
+  /** The ratio rounded to two decimals, e.g. `4.51`, or `nvt` (niet van toepassing) when not applicable. */
   label: string;
   /** Uses the unrounded ratio. `null` when not applicable. */
   pass: boolean | null;
@@ -77,8 +77,12 @@ function contrastRatio(a: Rgba, b: Rgba): number {
 
 const isBackground = (n: string) => n.startsWith('bg-') || n.startsWith('theme-bg-');
 const isForeground = (n: string) => n === 'fg' || n.startsWith('fg-') || n.startsWith('theme-fg-');
+/** Borders, plus the focus ring: both are non-text, so they need 3:1 (WCAG 1.4.11). */
 const isBorder = (n: string) =>
-  n === 'border' || n.startsWith('border-') || n.startsWith('theme-border-');
+  n === 'border' ||
+  n.startsWith('border-') ||
+  n.startsWith('theme-border-') ||
+  n === 'custom-outline-focus';
 
 /** `bg-info-subtle-hover` -> `info-subtle`, `theme-bg-primary` -> `primary`. */
 const backgroundFamily = (n: string) =>
@@ -121,7 +125,7 @@ export function getContrastMatrix(theme: string, mode: string): ContrastMatrix {
     return columns.map((col): ContrastCell => {
       const colColor = parseColor(col.value);
       if (!bg || !colColor || !isApplicable(row.name, col.name)) {
-        return { ratio: null, label: '–', pass: null };
+        return { ratio: null, label: 'nvt', pass: null };
       }
       const ratio = contrastRatio(composite(colColor, bg), bg);
       return {
