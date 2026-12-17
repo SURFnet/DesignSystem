@@ -20,6 +20,10 @@
   opacity: 0.5;
 }
 
+.container:has(:disabled) .slot {
+  background-color: var(--bg-disabled);
+}
+
 .input:disabled {
   cursor: not-allowed;
 }

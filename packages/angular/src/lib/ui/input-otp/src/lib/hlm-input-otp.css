@@ -42,7 +42,11 @@
   transition: all 150ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.curve-input-otp-slot:disabled {
+.curve-input-otp:has(:disabled) .curve-input-otp-slot {
+  background-color: var(--bg-disabled);
+}
+
+.curve-input-otp:has(:disabled) input {
   cursor: not-allowed;
 }
 

@@ -43,6 +43,7 @@
 .select:disabled {
   pointer-events: none;
   cursor: not-allowed;
+  background-color: var(--bg-disabled);
 }
 
 .select[aria-invalid='true'] {
