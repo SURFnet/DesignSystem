@@ -1,7 +1,7 @@
 declare const en: {
     readonly "field.label.optional": "(optional)";
     readonly "field.error.required": "This field is required.";
-    readonly "field.error.email": "Enter a valid email address.";
+    readonly "field.error.email": "Enter a valid email address, such as jan.smit@example.com.";
     readonly "field.error.minlength": "Enter at least {requiredLength} characters.";
     readonly "field.error.maxlength": "Enter at most {requiredLength} characters.";
     readonly "field.error.min": "The value must be at least {min}.";
