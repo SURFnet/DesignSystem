@@ -1,1 +1,0 @@
-import{i as e,s as t}from"./preload-helper-xPQekRTU.js";import{B as n}from"./iframe-BpXozBqW.js";import{_ as r,m as i}from"./useRenderElement-Ce6aGcuN.js";function a(e){o.useEffect(e,i)}var o,s=e((()=>{o=t(n(),1),r()}));export{a as n,s as t};
