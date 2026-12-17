@@ -9,6 +9,7 @@ export {
   languageInitialGlobals,
   languageSwitcher,
   storyLocale,
+  storyText,
   type StoryLocale,
 } from './language.js';
 export { THEME_NAMES, themeGlobalTypes, themeInitialGlobals, themeSwitcher } from './themes.js';

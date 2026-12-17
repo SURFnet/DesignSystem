@@ -1,8 +1,10 @@
 import type { ComponentProps } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { inputContract } from '@surfnet/curve-contracts';
+import { storyText } from '@surfnet/curve-storybook-config';
 
-import { Field, FieldLabel } from '@/components/ui/field';
+import { Field, FieldError, FieldLabel } from '@/components/ui/field';
+import { useMicrocopy } from '@/lib/microcopy';
 
 import { Input } from './input';
 
@@ -54,9 +56,11 @@ type Story = StoryObj<InputArgs>;
 
 /** The default input with its label — tweak it via the controls; toggle `optional` to see the label suffix. */
 export const Default: Story = {
-  render: ({ optional, ...args }) => (
+  render: ({ optional, ...args }, { globals }) => (
     <Field optional={optional} className="w-72">
-      <FieldLabel htmlFor="input-default">Naam</FieldLabel>
+      <FieldLabel htmlFor="input-default">
+        {storyText(globals, { en: 'Name', nl: 'Naam' })}
+      </FieldLabel>
       <Input id="input-default" {...args} />
     </Field>
   ),
@@ -80,10 +84,43 @@ export const Disabled: Story = {
   args: { disabled: true, placeholder: 'Disabled' },
 };
 
-/** Invalid state, driven by `aria-invalid`. */
+/** The two invalid fields; a component of its own so it can read the microcopy with a hook. */
+function InvalidFields({
+  optional,
+  globals,
+  ...args
+}: InputArgs & { globals: Record<string, unknown> }) {
+  const texts = useMicrocopy();
+
+  return (
+    <div className="flex w-72 flex-col gap-3">
+      <Field optional={optional} data-invalid>
+        <FieldLabel htmlFor="invalid-name">
+          {storyText(globals, { en: 'Name', nl: 'Naam' })}
+        </FieldLabel>
+        <Input id="invalid-name" {...args} aria-invalid aria-describedby="invalid-name-error" />
+        <FieldError id="invalid-name-error">{texts['field.error.required']}</FieldError>
+      </Field>
+      <Field optional={optional} data-invalid>
+        <FieldLabel htmlFor="invalid-email">
+          {storyText(globals, { en: 'Email', nl: 'E-mail' })}
+        </FieldLabel>
+        <Input
+          id="invalid-email"
+          type="email"
+          defaultValue="test.example.com"
+          aria-invalid
+          aria-describedby="invalid-email-error"
+        />
+        <FieldError id="invalid-email-error">{texts['field.error.email']}</FieldError>
+      </Field>
+    </div>
+  );
+}
+
+/** Invalid state: a required field left empty, and an email field filled in with a faulty value, each show their error message (from microcopy). */
 export const Invalid: Story = {
-  args: { placeholder: 'Invalid value' },
-  argTypes: { optional: { table: { disable: true } } },
-  // No wrapping Field here, so leave `optional` off the input.
-  render: ({ optional: _optional, ...args }) => <Input {...args} aria-invalid className="w-72" />,
+  args: { placeholder: '' },
+  argTypes: { disabled: { table: { disable: true } } },
+  render: (args, { globals }) => <InvalidFields {...args} globals={globals} />,
 };

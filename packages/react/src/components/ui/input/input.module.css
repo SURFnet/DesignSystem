@@ -37,7 +37,7 @@
 
 .input[aria-invalid='true'] {
   border-color: var(--border-danger);
-  box-shadow: 0 0 0 3px color-mix(in oklch, var(--border-danger) 20%, transparent);
+  color: var(--fg-danger);
 }
 
 :global(.dark) .input {
@@ -46,7 +46,12 @@
 
 :global(.dark) .input[aria-invalid='true'] {
   border-color: color-mix(in oklch, var(--border-danger) 50%, transparent);
-  box-shadow: 0 0 0 3px color-mix(in oklch, var(--border-danger) 40%, transparent);
+  color: var(--fg-danger);
+}
+
+/* Red text marks the faulty value; while the field has focus the person is correcting it, so show the normal text colour. */
+.input[aria-invalid='true']:focus {
+  color: var(--fg);
 }
 
 @media (min-width: 768px) {

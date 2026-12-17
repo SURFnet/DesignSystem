@@ -37,8 +37,8 @@
       "kind": "foutmelding",
       "description": "De invoer is geen geldig e-mailadres (validator `email`).",
       "text": {
-        "en": "Enter a valid email address.",
-        "nl": "Vul een geldig e-mailadres in."
+        "en": "Enter a valid email address, such as jan.smit@example.com.",
+        "nl": "Vul een geldig e-mailadres in, zoals jan.smit@example.com."
       },
       "angular": {
         "where": "hlm-field-error",

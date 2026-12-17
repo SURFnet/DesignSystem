@@ -15,6 +15,18 @@ export function storyLocale(globals: Record<string, unknown>): StoryLocale {
   return globals.locale === 'nl' ? 'nl' : 'en';
 }
 
+/**
+ * Picks a story's own text (a label, a sample value) in the toolbar language.
+ * For texts that only live in a story; a component's default texts belong in microcopy.
+ * Use it in `render`: `storyText(globals, { en: 'Name', nl: 'Naam' })`.
+ */
+export function storyText(
+  globals: Record<string, unknown>,
+  texts: Record<StoryLocale, string>,
+): string {
+  return texts[storyLocale(globals)];
+}
+
 // Decorator that sets <html lang>, so screen readers read the story in the right language.
 export function languageSwitcher() {
   return (StoryFn: () => unknown) => {
