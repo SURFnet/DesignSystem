@@ -239,23 +239,6 @@ function buildBody(): string {
   const findingCount = (d: VariationData) => d.structural.size + themedCount(d);
   const variationsCount = (vs: VariationMap) =>
     [...vs.values()].reduce((n, d) => n + findingCount(d), 0);
-  // True when every finding on a single story is color-contrast /
-  // color-contrast-enhanced — no structural or other themed rules. These are
-  // the stories safe to skip in a manual review pass.
-  const contrastOnlyStory = (data: VariationData): boolean => {
-    if (data.structural.size > 0) return false;
-    let found = false;
-    for (const leaves of data.themed.values()) {
-      for (const leaf of leaves) {
-        found = true;
-        if (!leaf.rule.startsWith('color-contrast')) return false;
-      }
-    }
-    return found;
-  };
-  // True when every story on the component is contrast-only.
-  const contrastOnly = (vs: VariationMap): boolean =>
-    [...vs.values()].every(contrastOnlyStory) && vs.size > 0;
   // Light before dark, then anything else alphabetically.
   const modeRank = (m: string) => (m === 'light' ? 0 : m === 'dark' ? 1 : 2);
   const byKey = ([a]: [string, unknown], [b]: [string, unknown]) => a.localeCompare(b);
@@ -263,7 +246,6 @@ function buildBody(): string {
   let structuralTotal = 0;
   let themedTotal = 0;
   const sections: string[] = [];
-  const skippableStories: string[] = [];
   for (const [framework, components] of [...tree].sort(byKey)) {
     const fwCount = [...components.values()].reduce((n, vs) => n + variationsCount(vs), 0);
     const pkg = framework.replace(/^@surfnet\/curve-/, '');
@@ -295,22 +277,15 @@ function buildBody(): string {
           }
         }
 
-        const storySkippable = contrastOnlyStory(data);
-        if (storySkippable) skippableStories.push(`${framework} → ${component} → ${variation}`);
-        const storyNote = storySkippable ? ' · <em>color-contrast only — skippable</em>' : '';
         storyBlocks.push(
           indent(
-            details(
-              `${variation} — ${findingCount(data)} finding(s)${storyNote}`,
-              lines.join('\n').trim(),
-            ),
+            details(`${variation} — ${findingCount(data)} finding(s)`, lines.join('\n').trim()),
           ),
         );
       }
-      const note = contrastOnly(variations) ? ' · <em>color-contrast only</em>' : '';
       blocks.push(
         details(
-          `<strong>${component}</strong> — ${variationsCount(variations)} finding(s)${note}`,
+          `<strong>${component}</strong> — ${variationsCount(variations)} finding(s)`,
           storyBlocks.join('\n\n'),
           pkg,
         ),
@@ -326,23 +301,11 @@ function buildBody(): string {
     `${themedTotal} contrast (per theme·mode), ${structuralTotal} theme-independent` +
     ` · across ${storiesAudited} stories / ${totalCombos} audited combinations`;
 
-  const skipSection =
-    skippableStories.length > 0
-      ? [
-          '',
-          details(
-            `⏭️ <strong>${skippableStories.length} story(ies) safe to skip in manual review</strong> — color-contrast only`,
-            skippableStories.map((s) => `- ${s}`).join('\n'),
-          ),
-        ]
-      : [];
-
   return [
     HEADER,
     '',
     `⚠️ **${structuralTotal + themedTotal} finding(s)** — ${breakdown}. ` +
       `Report-only — does not block merge.`,
-    ...skipSection,
     '',
     sections.join('\n\n<hr>\n\n'),
     '',
