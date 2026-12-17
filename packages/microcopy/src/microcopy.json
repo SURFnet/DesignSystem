@@ -579,7 +579,10 @@
         "en": "Type a command or search...",
         "nl": "Typ een opdracht of zoek..."
       },
-      "angular": null,
+      "angular": {
+        "where": "hlm-command-input",
+        "change": "input `aria-label`"
+      },
       "react": {
         "where": "Command",
         "change": "prop `label`"

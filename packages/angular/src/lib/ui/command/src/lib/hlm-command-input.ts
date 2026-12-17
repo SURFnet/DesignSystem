@@ -1,9 +1,11 @@
-import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
 import { NgIcon, provideIcons } from '@ng-icons/core';
 import { phosphorMagnifyingGlass } from '@ng-icons/phosphor-icons/regular';
 import { BrnCommandInput } from '@spartan-ng/brain/command';
 import { HlmInputGroupImports } from '../../../input-group/src';
 import { classes } from '../../../utils/src';
+import { injectMicrocopy } from '../../../../microcopy';
+import { HlmCommand } from './hlm-command';
 
 @Component({
   selector: 'hlm-command-input',
@@ -16,9 +18,11 @@ import { classes } from '../../../utils/src';
         brnCommandInput
         data-slot="command-input"
         class="curve-command-input-control"
+        aria-expanded="true"
         [id]="inputId()"
         [placeholder]="placeholder()"
-        [attr.aria-label]="ariaLabel()"
+        [attr.aria-controls]="listId()"
+        [attr.aria-label]="ariaLabelledby() ? null : ariaLabel()"
         [attr.aria-labelledby]="ariaLabelledby()"
       />
 
@@ -29,14 +33,21 @@ import { classes } from '../../../utils/src';
   `,
 })
 export class HlmCommandInput {
+  private readonly _command = inject(HlmCommand, { optional: true });
+
   public readonly inputId = input<string | undefined>();
   public readonly placeholder = input<string>('');
 
   /** Accessible name applied to the underlying combobox input. */
-  public readonly ariaLabel = input<string | null>(null, { alias: 'aria-label' });
+  public readonly ariaLabel = input<string>(injectMicrocopy()['command.label'], {
+    alias: 'aria-label',
+  });
 
   /** Accessible name applied to the underlying combobox input via a visible label. */
   public readonly ariaLabelledby = input<string | null>(null, { alias: 'aria-labelledby' });
+
+  /** Id of the list this input controls; the list is always shown, so `aria-expanded` is true. */
+  protected readonly listId = computed(() => this._command?.list()?.id() ?? null);
 
   constructor() {
     classes(() => 'curve-command-input');
