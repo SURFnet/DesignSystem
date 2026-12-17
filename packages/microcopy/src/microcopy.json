@@ -828,6 +828,40 @@
       "angular": null,
       "react": { "where": "CurveFilterSheetTrigger", "change": "`children`" }
     },
+    "curve-language-toggle.label": {
+      "component": "CurveLanguageToggle",
+      "kind": "screenreader",
+      "description": "Naam van de navigatie met de taalkeuze, zodat een screenreader zegt waar de links voor zijn.",
+      "text": {
+        "en": "Language",
+        "nl": "Taal"
+      },
+      "angular": {
+        "where": "curve-language-toggle",
+        "change": "input `aria-label`"
+      },
+      "react": {
+        "where": "CurveLanguageToggle",
+        "change": "prop `aria-label`"
+      }
+    },
+    "curve-language-toggle.select-label": {
+      "component": "CurveLanguageToggle",
+      "kind": "screenreader",
+      "description": "Naam van de select in de select-variant van de taalkeuze.",
+      "text": {
+        "en": "Choose a language",
+        "nl": "Kies een taal"
+      },
+      "angular": {
+        "where": "curve-language-toggle-select",
+        "change": "input `label`"
+      },
+      "react": {
+        "where": "CurveLanguageToggleSelect",
+        "change": "prop `aria-label`"
+      }
+    },
     "curve-page-header.more-actions": {
       "component": "CurvePageHeader",
       "kind": "screenreader",
