@@ -106,6 +106,13 @@ Baselines live in `tests/visual/__screenshots__/` and are committed. Refresh aft
 pnpm test:visual:update
 ```
 
+To refresh only one component's baselines (faster), scope the command with
+`-g <keyword>`:
+
+```bash
+pnpm test:visual:update -g table
+```
+
 CI runs on `ubuntu-latest` (Linux Chromium). If snapshots from your machine do not
 match CI, update baselines on Linux or from the failing CI run’s diff, then commit.
 
