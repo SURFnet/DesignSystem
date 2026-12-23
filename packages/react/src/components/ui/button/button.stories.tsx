@@ -120,6 +120,17 @@ export const Lg: Story = {
   args: { size: 'lg', children: 'Large', title: buttonContract.docs.sizes['lg'] },
 };
 
+/** Square icon-only button at the default size. */
+export const Icon: Story = {
+  tags: ['!autodocs'],
+  args: {
+    size: 'icon',
+    children: <PlusIcon />,
+    'aria-label': 'Add',
+    title: buttonContract.docs.sizes['icon'],
+  },
+};
+
 /** Square icon-only button at extra-small size. */
 export const IconXs: Story = {
   tags: ['!autodocs'],
@@ -251,6 +262,45 @@ const brandedButtons = [
     logo: brandLogo('app'),
   },
 ] as const;
+
+/** The `branded` variant in the theme's primary colour — opening an application. */
+export const App: Story = {
+  tags: ['!autodocs'],
+  args: { variant: 'branded', brand: 'app' },
+  argTypes: { brand: { table: { disable: true } } },
+  render: (args) => (
+    <Button {...args}>
+      <ButtonBrandLogo>{brandLogo('app')}</ButtonBrandLogo>
+      Open application
+    </Button>
+  ),
+};
+
+/** The `branded` variant in DigiD orange — signing in with DigiD. */
+export const Digid: Story = {
+  tags: ['!autodocs'],
+  args: { variant: 'branded', brand: 'digid' },
+  argTypes: { brand: { table: { disable: true } } },
+  render: (args) => (
+    <Button {...args}>
+      <ButtonBrandLogo>{brandLogo('digid')}</ButtonBrandLogo>
+      Sign in with DigiD
+    </Button>
+  ),
+};
+
+/** The `branded` variant in eduID blue — signing in with eduID. */
+export const Eduid: Story = {
+  tags: ['!autodocs'],
+  args: { variant: 'branded', brand: 'eduid' },
+  argTypes: { brand: { table: { disable: true } } },
+  render: (args) => (
+    <Button {...args}>
+      <ButtonBrandLogo>{brandLogo('eduid')}</ButtonBrandLogo>
+      Sign in with eduID
+    </Button>
+  ),
+};
 
 /**
  * Branded buttons: a logo tile before the label, in the colours of DigiD, eduID or the

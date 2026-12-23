@@ -1,7 +1,7 @@
 import { NgIcon, provideIcons } from '@ng-icons/core';
 import { phosphorArrowRight, phosphorPlus } from '@ng-icons/phosphor-icons/regular';
 import { argsToTemplate, moduleMetadata, type Meta, type StoryObj } from '@storybook/angular';
-import { buttonContract } from '@surfnet/curve-contracts';
+import { buttonContract, type ButtonBrandName } from '@surfnet/curve-contracts';
 
 import { HlmSpinner } from '../../../spinner/src';
 import { HlmButton, HlmButtonBrandLogo } from '..';
@@ -146,6 +146,16 @@ export const Lg: Story = {
   render: renderButton(`Large`, ` title="${buttonContract.docs.sizes['lg']}"`),
 };
 
+/** Square icon-only button at the default size. */
+export const Icon: Story = {
+  tags: ['!autodocs'],
+  args: { size: 'icon' },
+  render: renderButton(
+    `<ng-icon name="phosphorPlus" />`,
+    ` aria-label="Add" title="${buttonContract.docs.sizes['icon']}"`,
+  ),
+};
+
 /** Square icon-only button at extra-small size. */
 export const IconXs: Story = {
   tags: ['!autodocs'],
@@ -267,6 +277,28 @@ const brandedRow = (logo: (brand: string) => string, attrs = '', loading = false
   </button>`,
     )
     .join('');
+
+const brandedStory = (brand: ButtonBrandName, label: string): Story => ({
+  tags: ['!autodocs'],
+  args: { variant: 'branded', brand },
+  argTypes: { brand: { table: { disable: true } } },
+  render: (args) => ({
+    props: args,
+    template: `<button hlmBtn ${argsToTemplate(args)}>
+      <span hlmBtnBrandLogo>${brandLogo(brand)}</span>
+      ${label}
+    </button>`,
+  }),
+});
+
+/** The `branded` variant in the theme's primary colour — opening an application. */
+export const App: Story = brandedStory('app', 'Open application');
+
+/** The `branded` variant in DigiD orange — signing in with DigiD. */
+export const Digid: Story = brandedStory('digid', 'Sign in with DigiD');
+
+/** The `branded` variant in eduID blue — signing in with eduID. */
+export const Eduid: Story = brandedStory('eduid', 'Sign in with eduID');
 
 /**
  * Branded buttons: a logo tile before the label, in the colours of DigiD, eduID or the
