@@ -53,8 +53,10 @@ entry point is fine), add it to `ng-package.json` → `allowedNonPeerDependencie
 Expand the stub next to the helm source, mirroring
 `src/lib/ui/button/src/lib/hlm-button.stories.ts` (`Meta`, `StoryObj`, `moduleMetadata`,
 template-based `render`), covering every variant/size/state with **the same story names as
-React**. Source the description and axis lists from the contract object instead of
-literals. If an input comes from a host directive (like `disabled` on the button), widen the
+React** — each axis value in PascalCase (`icon-xs` → `IconXs`), prefixed by the first word
+of a multi-word axis name (`mediaVariants` → `MediaIcon`), the default value covered by
+the `Default` story. Source the description and axis lists from the contract object instead
+of literals. If an input comes from a host directive (like `disabled` on the button), widen the
 args type with an intersection so it shows as a control.
 
 **Every control you declare must be live**: bind args into at least one template

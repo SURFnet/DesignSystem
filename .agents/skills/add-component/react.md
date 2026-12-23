@@ -73,6 +73,10 @@ Expand the stub `<name>.stories.tsx`, mirroring
 stories for every variant/size/state. Source the description **and** axis lists from the
 contract (`cardContract.description`, `.variants`, `.variantDocs`, …) instead of literals.
 
+- **Name each axis-value story after its value**: PascalCase (`icon-xs` → `IconXs`),
+  prefixed by the first word of a multi-word axis name (`mediaVariants` → `MediaIcon`).
+  The axis's default value is covered by the `Default` story. `pnpm check:conventions`
+  enforces the coverage (`story-axis-values`).
 - Layout classes come from `story-chrome.css` (`flex gap-3`, `w-80`); add one there if
   needed. Keep component `className` overrides minimal so visuals reflect the module.
 - **Every control you declare must be live**: at least one args-driven story
