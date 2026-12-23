@@ -24,12 +24,11 @@
 
 .curve-alert > ng-icon {
   grid-row: span 2 / span 2;
-  translate: 0 calc(var(--spacing, 0.25rem) * 0.5);
   color: currentcolor;
 }
 
 .curve-alert > ng-icon:not([class*='text-']) {
-  font-size: calc(var(--spacing, 0.25rem) * 4);
+  font-size: calc(var(--spacing, 0.25rem) * 6);
 }
 
 .curve-alert--variant-default {
