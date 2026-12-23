@@ -115,7 +115,7 @@ const checkAxisCoverage = (framework: 'React' | 'Angular', name: string, storyFi
         fail(
           'story-axis-values',
           name,
-          `${framework}: no story for ${axis} "${value}" — add a story named "${
+          `${framework}: ${name} has no story for ${axis} "${value}" — add a story named "${
             prefix + pascalValue(value)
           }"${isDefault ? ' (or the Default story)' : ''}`,
         );
