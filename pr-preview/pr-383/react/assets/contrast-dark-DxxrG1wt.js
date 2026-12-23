@@ -1,0 +1,4 @@
+import{i as e}from"./preload-helper-xPQekRTU.js";import{o as t}from"./iframe-BYmFFMOc.js";import{bt as n}from"./esm-DfXT65p5.js";import{a as r,o as i,s as a}from"./blocks-2eXAObrJ.js";import{t as o}from"./mdx-react-shim-DOIOy69A.js";import{ContrastDarkMatrix as s,n as c,t as l}from"./design-tokens.stories-C0dJLfdo.js";function u(e){let t={h1:`h1`,...n(),...e.components};return(0,f.jsxs)(f.Fragment,{children:[`
+`,(0,f.jsx)(r,{of:l,name:`Contrast (dark)`}),`
+`,(0,f.jsx)(t.h1,{id:`contrast-dark`,children:`Contrast (dark)`}),`
+`,(0,f.jsx)(i,{of:s})]})}function d(e={}){let{wrapper:t}={...n(),...e.components};return t?(0,f.jsx)(t,{...e,children:(0,f.jsx)(u,{...e})}):u(e)}var f;e((()=>{f=t(),o(),a(),c()}))();export{d as default};
