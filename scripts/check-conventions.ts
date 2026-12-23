@@ -15,7 +15,11 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
+import { createJiti } from 'jiti';
+
 import { camel, listFiles, packageDir, repoRoot } from './lib/repo';
+
+const jiti = createJiti(import.meta.url);
 
 interface Violation {
   rule: string;
@@ -64,6 +68,62 @@ for (const name of new Set([...reactNames, ...angularNames])) {
   }
 }
 
+// ── Axis / story coverage ────────────────────────────────────────────────────
+// Every axis value in a component's contract must have a story named after it.
+// The name is the value in PascalCase (`icon-xs` → `IconXs`, `with-spacing` →
+// `WithSpacing`), prefixed by the first word of a multi-word axis name
+// (`mediaVariants` → `Media`, `labelPositions` → `Label`). An axis's default
+// value is covered by the component's `Default` story, which renders every
+// axis at its default.
+
+const pascalValue = (value: string) =>
+  value
+    .split('-')
+    .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
+    .join('');
+
+/** Multi-word axis names (mediaVariants, labelPositions, …) are prefixed by their first word. */
+const axisPrefix = (axis: string) => {
+  const camel = axis.match(/^[a-z]+(?=[A-Z])/);
+  return camel ? pascalValue(camel[0]!) : '';
+};
+
+const storyExportNames = (file: string) =>
+  new Set(Array.from(read(file).matchAll(/export const (\w+):/g), (m) => m[1]!));
+
+type ContractShape = {
+  props?: Record<string, readonly string[]>;
+  defaults?: Record<string, string>;
+};
+
+const checkAxisCoverage = (framework: 'React' | 'Angular', name: string, storyFile: string) => {
+  const contractFile = join(repoRoot, `${packageDir.contracts}/src/${name}.ts`);
+  if (!existsSync(contractFile)) return; // reported by contract-exists
+  const contract = (jiti(contractFile) as Record<string, ContractShape | undefined>)[
+    `${camel(name)}Contract`
+  ];
+  if (!contract?.props) return; // no axes — nothing to cover
+  const names = storyExportNames(storyFile);
+  for (const [axis, values] of Object.entries(contract.props)) {
+    const prefix = axisPrefix(axis);
+    for (const value of values) {
+      const isDefault = contract.defaults?.[axis] === value;
+      const covered =
+        names.has(prefix + pascalValue(value)) ||
+        (isDefault && (names.has('Default') || names.has(prefix + 'Default')));
+      if (!covered) {
+        fail(
+          'story-axis-values',
+          name,
+          `${framework}: no story for ${axis} "${value}" — add a story named "${
+            prefix + pascalValue(value)
+          }"${isDefault ? ' (or the Default story)' : ''}`,
+        );
+      }
+    }
+  }
+};
+
 // ── React ────────────────────────────────────────────────────────────────────
 
 const reactIndex = read(`${packageDir.react}/src/index.ts`);
@@ -79,8 +139,11 @@ for (const name of reactNames) {
   const dir = `${reactUi}/${name}`;
   const files = listFiles(join(repoRoot, dir));
   if (!files.includes('index.ts')) fail('react-barrel', name, `${dir}/index.ts is missing`);
-  if (!files.some((f) => f.endsWith('.stories.tsx'))) {
+  const reactStoryFile = files.find((f) => f.endsWith('.stories.tsx'));
+  if (!reactStoryFile) {
     fail('react-story', name, `${dir} has no *.stories.tsx`);
+  } else {
+    checkAxisCoverage('React', name, `${dir}/${reactStoryFile}`);
   }
   if (!reactIndex.includes(`export * from '@/components/ui/${name}';`)) {
     fail('react-exported', name, `${name} is not exported from packages/react/src/index.ts`);
@@ -130,8 +193,11 @@ for (const name of angularNames) {
       `${name} is not exported from packages/angular/src/public-api.ts`,
     );
   }
-  if (!files.some((f) => f.endsWith('.stories.ts'))) {
+  const angularStoryFile = files.find((f) => f.endsWith('.stories.ts'));
+  if (!angularStoryFile) {
     fail('angular-story', name, `${dir} has no *.stories.ts`);
+  } else {
+    checkAxisCoverage('Angular', name, `${dir}/${angularStoryFile}`);
   }
   // Helm directives should only set curve-* classes (plus Tailwind group/peer
   // markers, kept for consumers). Anything else is leftover Tailwind.
