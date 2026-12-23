@@ -7,7 +7,7 @@
   /* A see-through border lies over the background colour, like an inside stroke in Figma. */
   border: 1px solid color-mix(in oklab, var(--fg) 12%, transparent);
   border-radius: var(--radius-lg, var(--radius, 0.625rem));
-  padding: calc(var(--spacing, 0.25rem) * 3) calc(var(--spacing, 0.25rem) * 4);
+  padding: calc(var(--spacing, 0.25rem) * 4);
   text-align: start;
   font-size: var(--text-sm-font-size);
   line-height: var(--text-sm-line-height);
