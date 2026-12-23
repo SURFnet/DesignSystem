@@ -153,7 +153,9 @@ OpenCode): `npx shadcn@latest mcp init --client <name>` for shadcn, and add the
 - React and Angular each have a `*.spec.ts` that `toHaveScreenshot`s every story (light + dark).
   Baselines live in separate folders: `tests/visual/__screenshots__/react/` and
   `.../angular/` (same story ids, different PNGs — never share one flat directory).
-- Refresh baselines with `pnpm test:visual:update`. Optional parity: `pnpm test:visual:parity`.
+- Refresh baselines with `pnpm test:visual:update`. To refresh only one component's
+  baselines (faster), scope the command with `-g <keyword>`, e.g. `pnpm test:visual:update -g table`.
+  Optional parity: `pnpm test:visual:parity`.
 
 ### Shared packages (`@surfnet/curve-tokens` + `@surfnet/curve-contracts`)
 
