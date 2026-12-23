@@ -392,6 +392,10 @@ The prompt asks which packages changed, whether each bump is `major` / `minor` /
 changelog entry, so write it for the people consuming the package. The command writes a
 file under `.changeset/` — commit it with your code.
 
+Each package is versioned independently, so a change to one published package only bumps
+that one: `@surfnet/curve-react` and `@surfnet/curve-angular` follow semver on their own
+changesets and may (and usually will) carry different version numbers.
+
 - Skip the changeset only for changes that don't affect any published package (docs, CI,
   internal tooling). CI does not fail without one, so use judgement.
 - Need a changeset that doesn't bump anything? Run `pnpm changeset` and pick no packages

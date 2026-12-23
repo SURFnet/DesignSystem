@@ -229,6 +229,12 @@ Gotchas:
   `@surfnet/curve-typescript-config`) are `"private": true`, so Changesets versions them but
   never publishes them. Adding a changeset for a private package is fine (it bumps the
   version + changelog); it just won't reach npm.
+- **The two public packages are versioned independently.** `@surfnet/curve-react` and
+  `@surfnet/curve-angular` follow semver on their own changesets, so their version numbers
+  may differ — that's expected. Only list the packages a change actually touches in the
+  changeset; never add a no-op changeset for the other package to "keep versions in sync".
+  (The old shared version came from a `fixed` group in `.changeset/config.json`; it was
+  removed on purpose.)
 - **Non-publishing changes** (docs, CI, repo tooling) don't need a changeset. CI does not
   fail when one is missing, so use judgement rather than adding empty noise.
 - When a changeset bumps `@surfnet/curve-tokens`, packages that depend on it get a `patch` bump
