@@ -18,7 +18,7 @@
 
 .alert:has(> svg) {
   grid-template-columns: auto 1fr;
-  column-gap: 0.625rem;
+  column-gap: 0.5rem;
 }
 
 .alert > svg {

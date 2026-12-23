@@ -19,7 +19,7 @@
 
 .curve-alert:has(> ng-icon) {
   grid-template-columns: auto 1fr;
-  column-gap: calc(var(--spacing, 0.25rem) * 2.5);
+  column-gap: calc(var(--spacing, 0.25rem) * 2);
 }
 
 .curve-alert > ng-icon {
