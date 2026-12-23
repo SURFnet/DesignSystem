@@ -75,6 +75,10 @@ tokens, contracts, and config. These need to version and release together.
 **Consequences.** Turbo wires inter-package build order via `^build`; contributors build
 `@surfnet/curve-tokens` (and `@surfnet/curve-react` before the demo app). See [AGENTS.md](../AGENTS.md).
 
+_Update (2026-12-23):_ the packages still release through the same pipeline, but they are
+versioned **independently** — see the update to
+[ADR-014](#adr-014--versioning--publishing-via-changesets).
+
 ---
 
 ## ADR-002 — Base UI over Radix (React)
@@ -333,6 +337,11 @@ _Update (2026-07-07):_ that changed — `@surfnet/curve-react` and `@surfnet/cur
 the public packages. `@surfnet/curve-tokens`, `@surfnet/curve-contracts`,
 `@surfnet/curve-storybook-config` and `@surfnet/curve-typescript-config` are private:
 Changesets versions them but never publishes them.
+
+_Update (2026-12-23):_ `@surfnet/curve-react` and `@surfnet/curve-angular` are now
+**versioned independently** — each follows semver on its own changesets, and their version
+numbers may differ. The `"fixed": [["@surfnet/*"]]` group in `.changeset/config.json` that
+pinned all packages to one shared version was removed to allow this.
 
 **Rationale.** Changesets ties each change to a semver bump and a consumer-facing
 changelog entry; CI owns version/publish so contributors only commit the changeset file.
