@@ -89,7 +89,7 @@ export const Default: Story = {
 };
 
 /** Small size — compact forms and toolbars. */
-export const SizeSm: Story = {
+export const Sm: Story = {
   args: { size: 'sm' },
   render: ({ size, ...args }) => (
     <div className="flex items-center gap-3">

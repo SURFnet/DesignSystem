@@ -40,12 +40,12 @@ const meta = {
   argTypes: {
     variant: {
       control: 'inline-radio',
-      options: emptyContract.props.variants,
-      description: emptyContract.props.variants
-        .map((variant) => `\`${variant}\` — ${emptyContract.docs.variants[variant]}`)
+      options: emptyContract.props.mediaVariants,
+      description: emptyContract.props.mediaVariants
+        .map((variant) => `\`${variant}\` — ${emptyContract.docs.mediaVariants[variant]}`)
         .join('\n\n'),
       table: {
-        defaultValue: { summary: emptyContract.defaults.variants },
+        defaultValue: { summary: emptyContract.defaults.mediaVariants },
       },
     },
     appearance: {
@@ -60,7 +60,7 @@ const meta = {
     },
   },
   args: {
-    variant: emptyContract.defaults.variants,
+    variant: emptyContract.defaults.mediaVariants,
     appearance: emptyContract.defaults.appearances,
   },
 } satisfies Meta<EmptyArgs>;
@@ -75,7 +75,7 @@ export const Default: Story = {
   render: ({ variant, appearance }) => (
     <Empty appearance={appearance} className="w-full max-w-sm">
       <EmptyHeader>
-        <EmptyMedia variant={variant} title={emptyContract.docs.variants.icon}>
+        <EmptyMedia variant={variant} title={emptyContract.docs.mediaVariants.icon}>
           <FolderIcon />
         </EmptyMedia>
         <EmptyTitle>No documents yet</EmptyTitle>
@@ -97,7 +97,7 @@ export const MediaDefault: Story = {
   render: ({ variant }) => (
     <Empty className="w-64">
       <EmptyHeader>
-        <EmptyMedia variant={variant} title={emptyContract.docs.variants.default}>
+        <EmptyMedia variant={variant} title={emptyContract.docs.mediaVariants.default}>
           <FolderIcon className="size-10" />
         </EmptyMedia>
         <EmptyTitle>Default</EmptyTitle>
@@ -112,7 +112,7 @@ export const MediaIcon: Story = {
   render: ({ variant }) => (
     <Empty className="w-64">
       <EmptyHeader>
-        <EmptyMedia variant={variant} title={emptyContract.docs.variants.icon}>
+        <EmptyMedia variant={variant} title={emptyContract.docs.mediaVariants.icon}>
           <FolderIcon />
         </EmptyMedia>
         <EmptyTitle>Icon</EmptyTitle>

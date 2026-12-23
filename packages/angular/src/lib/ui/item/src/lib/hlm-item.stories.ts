@@ -186,7 +186,7 @@ export const SizeDefault: Story = {
 };
 
 /** Compact padding and gaps. */
-export const SizeSm: Story = {
+export const Sm: Story = {
   tags: ['!autodocs'],
   args: { variant: 'outline', size: 'sm' },
   render: (args) => ({
@@ -206,7 +206,7 @@ export const SizeSm: Story = {
 };
 
 /** Extra compact — dense lists such as menus. */
-export const SizeXs: Story = {
+export const Xs: Story = {
   tags: ['!autodocs'],
   args: { variant: 'outline', size: 'xs' },
   render: (args) => ({

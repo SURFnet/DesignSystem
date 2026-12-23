@@ -13,7 +13,7 @@ import { HlmInputGroup, HlmInputGroupImports } from '..';
 import { HlmDropdownMenuImports } from '../../../dropdown-menu/src';
 
 const meta: Meta<HlmInputGroup> = {
-  title: 'Components/Input Group',
+  title: 'Components/InputGroup',
   component: HlmInputGroup,
   decorators: [
     moduleMetadata({

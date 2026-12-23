@@ -46,15 +46,15 @@ const meta: Meta<EmptyArgs> = {
   argTypes: {
     variant: {
       control: 'inline-radio',
-      options: [...emptyContract.props.variants],
-      description: emptyContract.props.variants
-        .map((variant) => `\`${variant}\` — ${emptyContract.docs.variants[variant]}`)
+      options: [...emptyContract.props.mediaVariants],
+      description: emptyContract.props.mediaVariants
+        .map((variant) => `\`${variant}\` — ${emptyContract.docs.mediaVariants[variant]}`)
         .join('\n\n'),
       table: {
         type: {
-          summary: emptyContract.props.variants.join(' | '),
+          summary: emptyContract.props.mediaVariants.join(' | '),
         },
-        defaultValue: { summary: emptyContract.defaults.variants },
+        defaultValue: { summary: emptyContract.defaults.mediaVariants },
       },
     },
     appearance: {
@@ -72,7 +72,7 @@ const meta: Meta<EmptyArgs> = {
     },
   },
   args: {
-    variant: emptyContract.defaults.variants,
+    variant: emptyContract.defaults.mediaVariants,
     appearance: emptyContract.defaults.appearances,
   },
 };
@@ -89,7 +89,7 @@ export const Default: Story = {
     template: `
       <div hlmEmpty [appearance]="appearance" class="w-full max-w-sm">
         <div hlmEmptyHeader>
-          <div hlmEmptyMedia [variant]="variant" title="${emptyContract.docs.variants.icon}">
+          <div hlmEmptyMedia [variant]="variant" title="${emptyContract.docs.mediaVariants.icon}">
             <ng-icon name="phosphorFolder" />
           </div>
           <div hlmEmptyTitle>No documents yet</div>
@@ -114,7 +114,7 @@ export const MediaDefault: Story = {
     template: `
       <div hlmEmpty class="w-64">
         <div hlmEmptyHeader>
-          <div hlmEmptyMedia [variant]="variant" title="${emptyContract.docs.variants.default}">
+          <div hlmEmptyMedia [variant]="variant" title="${emptyContract.docs.mediaVariants.default}">
             <ng-icon name="phosphorFolder" class="size-10" />
           </div>
           <div hlmEmptyTitle>Default</div>
@@ -132,7 +132,7 @@ export const MediaIcon: Story = {
     template: `
       <div hlmEmpty class="w-64">
         <div hlmEmptyHeader>
-          <div hlmEmptyMedia [variant]="variant" title="${emptyContract.docs.variants.icon}">
+          <div hlmEmptyMedia [variant]="variant" title="${emptyContract.docs.mediaVariants.icon}">
             <ng-icon name="phosphorFolder" />
           </div>
           <div hlmEmptyTitle>Icon</div>
