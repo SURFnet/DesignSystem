@@ -78,9 +78,9 @@ const description = (
   </CurvePageHeaderDescription>
 );
 
-const iconMedia = (
-  <CurvePageHeaderMedia variant="icon">
-    <GlobeIcon aria-hidden="true" />
+const defaultMedia = (
+  <CurvePageHeaderMedia>
+    <GlobeIcon aria-hidden="true" size={36} />
   </CurvePageHeaderMedia>
 );
 
@@ -97,7 +97,7 @@ const tabNav = (active: string) => (
 const fullHeader = (
   <CurvePageHeader>
     {crumbs}
-    {iconMedia}
+    {defaultMedia}
     <CurvePageHeaderContent>
       {title}
       {badges}
@@ -166,23 +166,8 @@ export const WithBreadcrumbs: Story = {
   ),
 };
 
-/** Default media variant — keeps the media as-is. */
-export const MediaDefault: Story = {
-  tags: ['!autodocs'],
-  render: () => (
-    <CurvePageHeader>
-      <CurvePageHeaderMedia variant="default">
-        <GlobeIcon className="size-8" aria-hidden="true" />
-      </CurvePageHeaderMedia>
-      <CurvePageHeaderContent>
-        <CurvePageHeaderTitle>Default media</CurvePageHeaderTitle>
-      </CurvePageHeaderContent>
-    </CurvePageHeader>
-  ),
-};
-
 /** Icon media variant — adds a muted tile background. */
-export const MediaIcon: Story = {
+export const MediaVariantIcon: Story = {
   tags: ['!autodocs'],
   render: () => (
     <CurvePageHeader>
@@ -197,7 +182,7 @@ export const MediaIcon: Story = {
 };
 
 /** Image media variant — crops a square thumbnail. */
-export const MediaImage: Story = {
+export const MediaVariantImage: Story = {
   tags: ['!autodocs'],
   render: () => (
     <CurvePageHeader>

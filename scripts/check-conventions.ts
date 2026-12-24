@@ -69,24 +69,32 @@ for (const name of new Set([...reactNames, ...angularNames])) {
 }
 
 // ── Axis / story coverage ────────────────────────────────────────────────────
-// Every axis value in a component's contract must have a story named after it.
-// The name is the value in PascalCase (`icon-xs` → `IconXs`, `with-spacing` →
-// `WithSpacing`), prefixed by the first word of a multi-word axis name
-// (`mediaVariants` → `Media`, `labelPositions` → `Label`). An axis's default
-// value is covered by the component's `Default` story, which renders every
-// axis at its default.
+// Every non-default axis value in a component's contract must have a story named
+// after it. The `variants` axis is named by the value alone in PascalCase
+// (`outline` → `Outline`, `icon-xs` → `IconXs`); any other axis is prefixed by its
+// singular name (`sizes` → `SizeSm`, `mediaVariants` → `MediaVariantIcon`,
+// `necessities` → `NecessityOptional`). An axis's default value is covered by the
+// component's `Default` story — no dedicated story for it — and a `Default` story is
+// required whenever a contract declares defaults.
 
-const pascalValue = (value: string) =>
-  value
-    .split('-')
-    .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
-    .join('');
+const pascalWord = (word: string) => word.charAt(0).toUpperCase() + word.slice(1);
 
-/** Multi-word axis names (mediaVariants, labelPositions, …) are prefixed by their first word. */
-const axisPrefix = (axis: string) => {
-  const camel = axis.match(/^[a-z]+(?=[A-Z])/);
-  return camel ? pascalValue(camel[0]!) : '';
+const pascalValue = (value: string) => value.split('-').map(pascalWord).join('');
+
+/** `mediaVariants` → `MediaVariant`, `sizes` → `Size`, `necessities` → `Necessity`. */
+const singularAxis = (axis: string) => {
+  const head = axis.match(/^[a-z]+(?=[A-Z])/)?.[0] ?? '';
+  const tail = axis.slice(head.length);
+  const singularTail = tail.endsWith('ies')
+    ? tail.slice(0, -3) + 'y'
+    : tail.endsWith('s')
+      ? tail.slice(0, -1)
+      : tail;
+  return pascalWord(head) + pascalWord(singularTail);
 };
+
+const expectedStoryName = (axis: string, value: string) =>
+  (axis === 'variants' ? '' : singularAxis(axis)) + pascalValue(value);
 
 const storyExportNames = (file: string) =>
   new Set(Array.from(read(file).matchAll(/export const (\w+):/g), (m) => m[1]!));
@@ -104,20 +112,23 @@ const checkAxisCoverage = (framework: 'React' | 'Angular', name: string, storyFi
   ];
   if (!contract?.props) return; // no axes — nothing to cover
   const names = storyExportNames(storyFile);
+  const hasDefaults = Object.keys(contract.defaults ?? {}).length > 0;
+  if (hasDefaults && !names.has('Default')) {
+    fail(
+      'story-axis-values',
+      name,
+      `${framework}: ${name} contract has axis defaults but the story file has no Default story to cover them`,
+    );
+  }
   for (const [axis, values] of Object.entries(contract.props)) {
-    const prefix = axisPrefix(axis);
     for (const value of values) {
-      const isDefault = contract.defaults?.[axis] === value;
-      const covered =
-        names.has(prefix + pascalValue(value)) ||
-        (isDefault && (names.has('Default') || names.has(prefix + 'Default')));
-      if (!covered) {
+      if (contract.defaults?.[axis] === value) continue; // covered by the Default story
+      const expected = expectedStoryName(axis, value);
+      if (!names.has(expected)) {
         fail(
           'story-axis-values',
           name,
-          `${framework}: ${name} has no story for ${axis} "${value}" — add a story named "${
-            prefix + pascalValue(value)
-          }"${isDefault ? ' (or the Default story)' : ''}`,
+          `${framework}: ${name} has no story for ${axis} "${value}" — add a story named "${expected}"`,
         );
       }
     }

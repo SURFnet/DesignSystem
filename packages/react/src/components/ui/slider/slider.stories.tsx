@@ -56,18 +56,8 @@ export const Default: Story = {
   ),
 };
 
-/** A track running left to right — the default orientation. */
-export const Horizontal: Story = {
-  args: { orientation: 'horizontal' },
-  render: (args) => (
-    <div className="w-72">
-      <Slider {...args} aria-label="Volume" />
-    </div>
-  ),
-};
-
 /** A track running bottom to top. */
-export const Vertical: Story = {
+export const OrientationVertical: Story = {
   args: { orientation: 'vertical' },
   render: (args) => (
     <div className="flex h-40 items-center">

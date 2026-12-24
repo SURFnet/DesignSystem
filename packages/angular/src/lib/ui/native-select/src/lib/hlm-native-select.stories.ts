@@ -65,7 +65,7 @@ export const Default: Story = {
 };
 
 /** Small size — compact forms and toolbars. */
-export const Sm: Story = {
+export const SizeSm: Story = {
   args: { size: 'sm' },
   render: (args) => ({
     props: args,

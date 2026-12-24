@@ -90,13 +90,6 @@ export const Default: Story = {
   render: renderButton(`Button`),
 };
 
-/** Primary brand fill — use for the single most important action on a page. */
-export const DefaultVariant: Story = {
-  tags: ['!autodocs'],
-  args: { variant: 'default' },
-  render: renderButton(`Default`, ` title="${buttonContract.docs.variants['default']}"`),
-};
-
 /** Bordered, transparent fill — secondary actions beside a primary button. */
 export const Outline: Story = {
   tags: ['!autodocs'],
@@ -132,22 +125,48 @@ export const Link: Story = {
   render: renderButton(`Link`, ` title="${buttonContract.docs.variants['link']}"`),
 };
 
+/* Stand-in logos for the Branded story, from packages/storybook-config/assets/brand-logos.
+   In an app, use the official logo files. */
+const brandLogo = (brand: string) => `<img src="assets/brand-logos/${brand}.svg" alt="" />`;
+
+const brandedStory = (brand: ButtonBrandName, label: string): Story => ({
+  tags: ['!autodocs'],
+  args: { variant: 'branded', brand },
+  argTypes: { brand: { table: { disable: true } } },
+  render: (args) => ({
+    props: args,
+    template: `<button hlmBtn ${argsToTemplate(args)}>
+      <span hlmBtnBrandLogo>${brandLogo(brand)}</span>
+      ${label}
+    </button>`,
+  }),
+});
+
+/** Large button with a logo tile before the label, in the colours of a brand (see `brand`). Use it to sign in with DigiD or eduID, or to open an application. */
+export const Branded: Story = brandedStory('app', 'Open application');
+
+/** The `branded` variant in DigiD orange — signing in with DigiD. */
+export const BrandDigid: Story = brandedStory('digid', 'Sign in with DigiD');
+
+/** The `branded` variant in eduID blue — signing in with eduID. */
+export const BrandEduid: Story = brandedStory('eduid', 'Sign in with eduID');
+
 /** Small — secondary controls, filter bars. */
-export const Sm: Story = {
+export const SizeSm: Story = {
   tags: ['!autodocs'],
   args: { size: 'sm' },
   render: renderButton(`Small`, ` title="${buttonContract.docs.sizes['sm']}"`),
 };
 
 /** Large — prominent calls to action. */
-export const Lg: Story = {
+export const SizeLg: Story = {
   tags: ['!autodocs'],
   args: { size: 'lg' },
   render: renderButton(`Large`, ` title="${buttonContract.docs.sizes['lg']}"`),
 };
 
 /** Square icon-only button at the default size. */
-export const Icon: Story = {
+export const SizeIcon: Story = {
   tags: ['!autodocs'],
   args: { size: 'icon' },
   render: renderButton(
@@ -157,7 +176,7 @@ export const Icon: Story = {
 };
 
 /** Square icon-only button at extra-small size. */
-export const IconXs: Story = {
+export const SizeIconXs: Story = {
   tags: ['!autodocs'],
   args: { size: 'icon-xs' },
   render: renderButton(
@@ -167,7 +186,7 @@ export const IconXs: Story = {
 };
 
 /** Square icon-only button at small size. */
-export const IconSm: Story = {
+export const SizeIconSm: Story = {
   tags: ['!autodocs'],
   args: { size: 'icon-sm' },
   render: renderButton(
@@ -177,7 +196,7 @@ export const IconSm: Story = {
 };
 
 /** Square icon-only button at large size. */
-export const IconLg: Story = {
+export const SizeIconLg: Story = {
   tags: ['!autodocs'],
   args: { size: 'icon-lg' },
   render: renderButton(
@@ -254,75 +273,5 @@ export const AsLink: Story = {
   render: (args) => ({
     props: args,
     template: `<a hlmBtn ${argsToTemplate(args, { exclude: ['disabled'] })} href="https://www.surf.nl">Visit SURF</a>`,
-  }),
-};
-
-/* Stand-in logos for the Branded story, from packages/storybook-config/assets/brand-logos.
-   In an app, use the official logo files. */
-const brandLogo = (brand: string) => `<img src="assets/brand-logos/${brand}.svg" alt="" />`;
-
-const brandedButtons = [
-  { brand: 'digid', label: 'Sign in with DigiD', loadingLabel: 'Signing in to DigiD' },
-  { brand: 'eduid', label: 'Sign in with eduID', loadingLabel: 'Signing in to eduID' },
-  { brand: 'app', label: 'Open application', loadingLabel: 'Opening application' },
-] as const;
-
-const brandedRow = (logo: (brand: string) => string, attrs = '', loading = false) =>
-  brandedButtons
-    .map(
-      ({ brand, label, loadingLabel }) => `
-  <button hlmBtn variant="branded" brand="${brand}"${attrs}${loading ? ` aria-label="${loadingLabel}"` : ''}>
-    <span hlmBtnBrandLogo>${logo(brand)}</span>
-    ${label}
-  </button>`,
-    )
-    .join('');
-
-const brandedStory = (brand: ButtonBrandName, label: string): Story => ({
-  tags: ['!autodocs'],
-  args: { variant: 'branded', brand },
-  argTypes: { brand: { table: { disable: true } } },
-  render: (args) => ({
-    props: args,
-    template: `<button hlmBtn ${argsToTemplate(args)}>
-      <span hlmBtnBrandLogo>${brandLogo(brand)}</span>
-      ${label}
-    </button>`,
-  }),
-});
-
-/** The `branded` variant in the theme's primary colour — opening an application. */
-export const App: Story = brandedStory('app', 'Open application');
-
-/** The `branded` variant in DigiD orange — signing in with DigiD. */
-export const Digid: Story = brandedStory('digid', 'Sign in with DigiD');
-
-/** The `branded` variant in eduID blue — signing in with eduID. */
-export const Eduid: Story = brandedStory('eduid', 'Sign in with eduID');
-
-/**
- * Branded buttons: a logo tile before the label, in the colours of DigiD, eduID or the
- * application (the theme's primary colour). Rows: normal, loading, disabled. Hover, press
- * and tab to a button to see the other states.
- *
- * While loading, put an `hlm-spinner` in the logo tile, set `aria-busy`, disable the button and
- * give it an `aria-label` that says what is happening ("Signing in to DigiD").
- */
-export const Branded: Story = {
-  argTypes: {
-    variant: { table: { disable: true } },
-    size: { table: { disable: true } },
-    disabled: { table: { disable: true } },
-  },
-  render: () => ({
-    template: `
-<div>
-  <h3>Default state: </h3>
-  <div class="flex flex-col md:flex-row gap-4">${brandedRow(brandLogo)}</div>
-  <h3>Loading state: </h3>
-  <div class="flex flex-col md:flex-row gap-4">${brandedRow(() => '<hlm-spinner />', ' disabled aria-busy="true"', true)}</div>
-  <h3>Disabled state: </h3>
-  <div class="flex flex-col md:flex-row gap-4">${brandedRow(brandLogo, ' disabled')}</div>
-</div>`,
   }),
 };

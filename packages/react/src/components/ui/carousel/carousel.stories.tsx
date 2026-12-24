@@ -75,33 +75,8 @@ export const Default: Story = {
   ),
 };
 
-/** `orientation="horizontal"` — slides pan left/right (the default). */
-export const Horizontal: Story = {
-  args: { orientation: 'horizontal' },
-  render: (args) => (
-    <Carousel
-      {...args}
-      className={args.orientation === 'vertical' ? 'h-72 w-full max-w-xs' : 'w-full max-w-xs'}
-    >
-      <CarouselContent className={args.orientation === 'vertical' ? 'h-72' : undefined}>
-        {Array.from({ length: 5 }).map((_, index) => (
-          <CarouselItem key={index}>
-            <Card>
-              <CardContent className="flex aspect-square items-center justify-center">
-                <span className="text-4xl font-semibold">{index + 1}</span>
-              </CardContent>
-            </Card>
-          </CarouselItem>
-        ))}
-      </CarouselContent>
-      <CarouselPrevious />
-      <CarouselNext />
-    </Carousel>
-  ),
-};
-
 /** `orientation="vertical"` — slides pan up/down. */
-export const Vertical: Story = {
+export const OrientationVertical: Story = {
   args: { orientation: 'vertical' },
   render: (args) => (
     <Carousel

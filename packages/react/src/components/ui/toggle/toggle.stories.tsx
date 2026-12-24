@@ -63,7 +63,7 @@ export const Outline: Story = {
 };
 
 /** Small size — compact toggle for toolbars. */
-export const Sm: Story = {
+export const SizeSm: Story = {
   args: {
     size: 'sm',
     title: toggleContract.docs.sizes.sm,
@@ -73,7 +73,7 @@ export const Sm: Story = {
 };
 
 /** Large size — prominent controls. */
-export const Lg: Story = {
+export const SizeLg: Story = {
   args: {
     size: 'lg',
     title: toggleContract.docs.sizes.lg,

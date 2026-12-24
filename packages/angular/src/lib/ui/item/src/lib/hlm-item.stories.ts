@@ -90,8 +90,8 @@ export const Default: Story = {
     props: args,
     template: `
       <div hlmItem ${argsToTemplate(args)} class="w-full max-w-md">
-        <div hlmItemMedia variant="icon">
-          <ng-icon name="phosphorBell" />
+        <div hlmItemMedia variant="default">
+          <ng-icon name="phosphorBell" size="36" />
         </div>
         <div hlmItemContent>
           <div hlmItemTitle>Notifications</div>
@@ -99,26 +99,6 @@ export const Default: Story = {
         </div>
         <div hlmItemActions>
           <button hlmBtn variant="outline" size="sm">Enable</button>
-        </div>
-      </div>
-    `,
-  }),
-};
-
-/** No border, transparent background. */
-export const DefaultVariant: Story = {
-  tags: ['!autodocs'],
-  args: { variant: 'default' },
-  render: (args) => ({
-    props: args,
-    template: `
-      <div hlmItem ${argsToTemplate(args)} class="w-full max-w-md">
-        <div hlmItemMedia variant="icon">
-          <ng-icon name="phosphorGearSix" />
-        </div>
-        <div hlmItemContent>
-          <div hlmItemTitle>Default</div>
-          <div hlmItemDescription>${itemContract.docs.variants.default}</div>
         </div>
       </div>
     `,
@@ -165,28 +145,8 @@ export const Muted: Story = {
   }),
 };
 
-/** Standard padding and gaps. */
-export const SizeDefault: Story = {
-  tags: ['!autodocs'],
-  args: { variant: 'outline', size: 'default' },
-  render: (args) => ({
-    props: args,
-    template: `
-      <div hlmItem ${argsToTemplate(args)} class="w-full max-w-md">
-        <div hlmItemMedia variant="icon">
-          <ng-icon name="phosphorUser" />
-        </div>
-        <div hlmItemContent>
-          <div hlmItemTitle>Default</div>
-          <div hlmItemDescription>${itemContract.docs.sizes.default}</div>
-        </div>
-      </div>
-    `,
-  }),
-};
-
 /** Compact padding and gaps. */
-export const Sm: Story = {
+export const SizeSm: Story = {
   tags: ['!autodocs'],
   args: { variant: 'outline', size: 'sm' },
   render: (args) => ({
@@ -206,7 +166,7 @@ export const Sm: Story = {
 };
 
 /** Extra compact — dense lists such as menus. */
-export const Xs: Story = {
+export const SizeXs: Story = {
   tags: ['!autodocs'],
   args: { variant: 'outline', size: 'xs' },
   render: (args) => ({
@@ -225,28 +185,8 @@ export const Xs: Story = {
   }),
 };
 
-/** No styling — media renders as-is. */
-export const MediaDefault: Story = {
-  tags: ['!autodocs'],
-  args: { variant: 'outline' },
-  render: (args) => ({
-    props: args,
-    template: `
-      <div hlmItem ${argsToTemplate(args)} class="w-full max-w-md">
-        <div hlmItemMedia variant="default" title="${itemContract.docs.mediaVariants.default}">
-          <ng-icon name="phosphorUser" size="2rem" />
-        </div>
-        <div hlmItemContent>
-          <div hlmItemTitle>Default</div>
-          <div hlmItemDescription>${itemContract.docs.mediaVariants.default}</div>
-        </div>
-      </div>
-    `,
-  }),
-};
-
 /** Rounded icon badge background. */
-export const MediaIcon: Story = {
+export const MediaVariantIcon: Story = {
   tags: ['!autodocs'],
   args: { variant: 'outline' },
   render: (args) => ({
@@ -266,7 +206,7 @@ export const MediaIcon: Story = {
 };
 
 /** Fixed square image thumbnail. */
-export const MediaImage: Story = {
+export const MediaVariantImage: Story = {
   tags: ['!autodocs'],
   args: { variant: 'outline' },
   render: (args) => ({

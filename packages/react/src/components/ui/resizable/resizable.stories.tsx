@@ -60,7 +60,7 @@ export const Default: Story = {
 };
 
 /** Panels stacked top to bottom instead of side by side. */
-export const Vertical: Story = {
+export const DirectionVertical: Story = {
   args: { orientation: 'vertical' },
   render: (args) => (
     <div className="h-64 w-full max-w-md">

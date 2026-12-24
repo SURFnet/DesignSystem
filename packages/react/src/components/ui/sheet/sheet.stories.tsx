@@ -120,7 +120,7 @@ export const WithoutCloseButton: Story = {
 };
 
 /** The sheet slides in from the top of the screen. */
-export const Top: Story = {
+export const SideTop: Story = {
   args: { side: 'top' },
   render: ({ side, showCloseButton, ...args }) => (
     <Sheet {...args}>
@@ -138,27 +138,8 @@ export const Top: Story = {
   ),
 };
 
-/** The sheet slides in from the right of the screen. */
-export const Right: Story = {
-  args: { side: 'right' },
-  render: ({ side, showCloseButton, ...args }) => (
-    <Sheet {...args}>
-      <SheetTrigger render={<Button variant="outline">Right</Button>} />
-      <SheetContent side={side} showCloseButton={showCloseButton}>
-        <SheetHeader>
-          <SheetTitle>Right sheet</SheetTitle>
-          <SheetDescription>Slides in from the right of the screen.</SheetDescription>
-        </SheetHeader>
-        <SheetFooter>
-          <SheetClose render={<Button variant="outline">Close</Button>} />
-        </SheetFooter>
-      </SheetContent>
-    </Sheet>
-  ),
-};
-
 /** The sheet slides in from the bottom of the screen. */
-export const Bottom: Story = {
+export const SideBottom: Story = {
   args: { side: 'bottom' },
   render: ({ side, showCloseButton, ...args }) => (
     <Sheet {...args}>
@@ -177,7 +158,7 @@ export const Bottom: Story = {
 };
 
 /** The sheet slides in from the left of the screen. */
-export const Left: Story = {
+export const SideLeft: Story = {
   args: { side: 'left' },
   render: ({ side, showCloseButton, ...args }) => (
     <Sheet {...args}>

@@ -117,23 +117,6 @@ export const Default: Story = {
   ),
 };
 
-/** Default variant — tabs with a bordered background. */
-export const DefaultVariant: Story = {
-  args: { variant: 'default' },
-  render: (args) => (
-    <Tabs defaultValue="tab-1" className="w-96" orientation={args.orientation}>
-      <TabsList variant={args.variant} title={tabsContract.docs.variants.default}>
-        <TabsTrigger value="tab-1">First tab</TabsTrigger>
-        <TabsTrigger value="tab-2">Second tab</TabsTrigger>
-        <TabsTrigger value="tab-3">Third tab</TabsTrigger>
-      </TabsList>
-      <TabsContent value="tab-1" className="text-fg-subtle">
-        {tabsContract.docs.variants.default}
-      </TabsContent>
-    </Tabs>
-  ),
-};
-
 /** Underlined variant — tabs without a background, just an underline on the active tab. */
 export const Line: Story = {
   args: { variant: 'line' },

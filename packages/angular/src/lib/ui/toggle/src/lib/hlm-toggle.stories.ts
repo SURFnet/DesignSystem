@@ -95,13 +95,13 @@ export const Outline: Story = {
 };
 
 /** Small size — compact toggle for toolbars. */
-export const Sm: Story = {
+export const SizeSm: Story = {
   args: { size: 'sm' },
   render: renderToggle('Small', ` title="${toggleContract.docs.sizes.sm}" state="on"`),
 };
 
 /** Large size — prominent controls. */
-export const Lg: Story = {
+export const SizeLg: Story = {
   args: { size: 'lg' },
   render: renderToggle('Large', ` title="${toggleContract.docs.sizes.lg}" state="on"`),
 };

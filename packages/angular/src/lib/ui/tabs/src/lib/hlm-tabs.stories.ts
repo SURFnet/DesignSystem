@@ -115,26 +115,6 @@ export const Default: Story = {
   }),
 };
 
-/** Default variant — tabs with a bordered background. */
-export const DefaultVariant: Story = {
-  args: { variant: 'default' },
-  render: (args) => ({
-    props: args,
-    template: `
-      <hlm-tabs tab="tab-1" class="w-96" [orientation]="orientation">
-        <hlm-tabs-list [variant]="variant" title="${tabsContract.docs.variants.default}">
-          <button hlmTabsTrigger="tab-1">First tab</button>
-          <button hlmTabsTrigger="tab-2">Second tab</button>
-          <button hlmTabsTrigger="tab-3">Third tab</button>
-        </hlm-tabs-list>
-        <div hlmTabsContent="tab-1" class="text-fg-subtle">
-          ${tabsContract.docs.variants.default}
-        </div>
-      </hlm-tabs>
-    `,
-  }),
-};
-
 /** Underlined variant — tabs without a background, just an underline on the active tab. */
 export const Line: Story = {
   args: { variant: 'line' },

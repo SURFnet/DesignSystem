@@ -135,7 +135,7 @@ export const WithSpacing: Story = {
 };
 
 /** Items stacked in a column instead of a row. */
-export const Vertical: Story = {
+export const OrientationVertical: Story = {
   args: { orientation: 'vertical' },
   render: renderFormatGroup(),
 };

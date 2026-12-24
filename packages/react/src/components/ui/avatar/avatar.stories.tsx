@@ -49,7 +49,7 @@ export const Default: Story = {
 };
 
 /** Compact size for dense lists and inline mentions. */
-export const Sm: Story = {
+export const SizeSm: Story = {
   args: { size: 'sm' },
   render: (args) => (
     <Avatar title={avatarContract.docs.sizes['sm']} {...args}>
@@ -60,7 +60,7 @@ export const Sm: Story = {
 };
 
 /** Large size for profile headers and prominent placements. */
-export const Lg: Story = {
+export const SizeLg: Story = {
   args: { size: 'lg' },
   render: (args) => (
     <Avatar title={avatarContract.docs.sizes['lg']} {...args}>

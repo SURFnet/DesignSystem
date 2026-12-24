@@ -85,15 +85,18 @@ export const Default: Story = {
   },
 };
 
-export const Filled: Story = { tags: ['!autodocs'], args: { appearance: 'filled' } };
+export const AppearanceFilled: Story = { tags: ['!autodocs'], args: { appearance: 'filled' } };
 
-export const Muted: Story = { tags: ['!autodocs'], args: { appearance: 'muted' } };
+export const AppearanceMuted: Story = { tags: ['!autodocs'], args: { appearance: 'muted' } };
 
-export const Primary: Story = { tags: ['!autodocs'], args: { appearance: 'primary' } };
+export const AppearancePrimary: Story = { tags: ['!autodocs'], args: { appearance: 'primary' } };
 
-export const PrimaryStrong: Story = { tags: ['!autodocs'], args: { appearance: 'primary-strong' } };
+export const AppearancePrimaryStrong: Story = {
+  tags: ['!autodocs'],
+  args: { appearance: 'primary-strong' },
+};
 
-export const Inverse: Story = { tags: ['!autodocs'], args: { appearance: 'inverse' } };
+export const AppearanceInverse: Story = { tags: ['!autodocs'], args: { appearance: 'inverse' } };
 
 /** In a narrow container the links are below each other. */
 export const Narrow: Story = {

@@ -119,7 +119,7 @@ export const WithoutCloseButton: Story = {
 };
 
 /** The sheet slides in from the top of the screen. */
-export const Top: Story = {
+export const SideTop: Story = {
   args: { side: 'top' },
   render: (args) => ({
     props: args,
@@ -140,30 +140,8 @@ export const Top: Story = {
   }),
 };
 
-/** The sheet slides in from the right of the screen. */
-export const Right: Story = {
-  args: { side: 'right' },
-  render: (args) => ({
-    props: args,
-    template: `
-      <hlm-sheet [side]="side">
-        <button hlmSheetTrigger hlmBtn variant="outline">Right</button>
-        <hlm-sheet-content [showCloseButton]="showCloseButton" *hlmSheetPortal="let ctx">
-          <hlm-sheet-header>
-            <h3 hlmSheetTitle>Right sheet</h3>
-            <p hlmSheetDescription>Slides in from the right of the screen.</p>
-          </hlm-sheet-header>
-          <hlm-sheet-footer>
-            <button hlmSheetClose hlmBtn variant="outline">Close</button>
-          </hlm-sheet-footer>
-        </hlm-sheet-content>
-      </hlm-sheet>
-    `,
-  }),
-};
-
 /** The sheet slides in from the bottom of the screen. */
-export const Bottom: Story = {
+export const SideBottom: Story = {
   args: { side: 'bottom' },
   render: (args) => ({
     props: args,
@@ -185,7 +163,7 @@ export const Bottom: Story = {
 };
 
 /** The sheet slides in from the left of the screen. */
-export const Left: Story = {
+export const SideLeft: Story = {
   args: { side: 'left' },
   render: (args) => ({
     props: args,
