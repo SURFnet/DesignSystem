@@ -2,8 +2,6 @@ import { ArrowRightIcon, PlusIcon } from '@phosphor-icons/react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { buttonContract } from '@surfnet/curve-contracts';
 
-import { Spinner } from '@/components/ui/spinner';
-
 import { Button, ButtonBrandLogo } from './button';
 
 const meta = {
