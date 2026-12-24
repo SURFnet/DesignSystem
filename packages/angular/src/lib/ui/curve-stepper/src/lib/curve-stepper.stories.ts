@@ -135,44 +135,21 @@ export const Default: Story = {
   render: renderStepper,
 };
 
-export const Horizontal: Story = {
-  tags: ['!autodocs'],
-  args: { orientation: 'horizontal', selectedIndex: 1 },
-  parameters: {
-    docs: { description: { story: curveStepperContract.docs.orientations.horizontal } },
-  },
-  render: renderStepper,
-};
-
-export const Vertical: Story = {
+export const OrientationVertical: Story = {
   tags: ['!autodocs'],
   args: { orientation: 'vertical', selectedIndex: 1 },
   parameters: { docs: { description: { story: curveStepperContract.docs.orientations.vertical } } },
   render: renderStepper,
 };
 
-export const LabelEnd: Story = {
-  tags: ['!autodocs'],
-  args: { labelPosition: 'end', selectedIndex: 1 },
-  parameters: { docs: { description: { story: curveStepperContract.docs.labelPositions.end } } },
-  render: renderStepper,
-};
-
-export const LabelBottom: Story = {
+export const LabelPositionBottom: Story = {
   tags: ['!autodocs'],
   args: { labelPosition: 'bottom', selectedIndex: 1 },
   parameters: { docs: { description: { story: curveStepperContract.docs.labelPositions.bottom } } },
   render: renderStepper,
 };
 
-export const HeaderTop: Story = {
-  tags: ['!autodocs'],
-  args: { headerPosition: 'top', selectedIndex: 1 },
-  parameters: { docs: { description: { story: curveStepperContract.docs.headerPositions.top } } },
-  render: renderStepper,
-};
-
-export const HeaderBottom: Story = {
+export const HeaderPositionBottom: Story = {
   tags: ['!autodocs'],
   args: { headerPosition: 'bottom', selectedIndex: 1 },
   parameters: {
@@ -181,21 +158,14 @@ export const HeaderBottom: Story = {
   render: renderStepper,
 };
 
-export const IndicatorState: Story = {
-  tags: ['!autodocs'],
-  args: { indicatorMode: 'state', selectedIndex: 1 },
-  parameters: { docs: { description: { story: curveStepperContract.docs.indicatorModes.state } } },
-  render: renderStepper,
-};
-
-export const IndicatorNumber: Story = {
+export const IndicatorModeNumber: Story = {
   tags: ['!autodocs'],
   args: { indicatorMode: 'number', selectedIndex: 1 },
   parameters: { docs: { description: { story: curveStepperContract.docs.indicatorModes.number } } },
   render: renderStepper,
 };
 
-export const IndicatorIcon: Story = {
+export const IndicatorModeIcon: Story = {
   tags: ['!autodocs'],
   args: { indicatorMode: 'icon', selectedIndex: 1 },
   parameters: { docs: { description: { story: curveStepperContract.docs.indicatorModes.icon } } },

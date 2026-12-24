@@ -46,15 +46,15 @@ const meta: Meta<EmptyArgs> = {
   argTypes: {
     variant: {
       control: 'inline-radio',
-      options: [...emptyContract.props.variants],
-      description: emptyContract.props.variants
-        .map((variant) => `\`${variant}\` — ${emptyContract.docs.variants[variant]}`)
+      options: [...emptyContract.props.mediaVariants],
+      description: emptyContract.props.mediaVariants
+        .map((variant) => `\`${variant}\` — ${emptyContract.docs.mediaVariants[variant]}`)
         .join('\n\n'),
       table: {
         type: {
-          summary: emptyContract.props.variants.join(' | '),
+          summary: emptyContract.props.mediaVariants.join(' | '),
         },
-        defaultValue: { summary: emptyContract.defaults.variants },
+        defaultValue: { summary: emptyContract.defaults.mediaVariants },
       },
     },
     appearance: {
@@ -72,7 +72,7 @@ const meta: Meta<EmptyArgs> = {
     },
   },
   args: {
-    variant: emptyContract.defaults.variants,
+    variant: emptyContract.defaults.mediaVariants,
     appearance: emptyContract.defaults.appearances,
   },
 };
@@ -83,13 +83,12 @@ type Story = StoryObj<EmptyArgs>;
 
 /** A "no documents" state with an icon-badged media, title, description, and a call to action. */
 export const Default: Story = {
-  args: { variant: 'icon' },
   render: (args) => ({
     props: args,
     template: `
       <div hlmEmpty [appearance]="appearance" class="w-full max-w-sm">
         <div hlmEmptyHeader>
-          <div hlmEmptyMedia [variant]="variant" title="${emptyContract.docs.variants.icon}">
+          <div hlmEmptyMedia [variant]="variant" title="${emptyContract.docs.mediaVariants.icon}">
             <ng-icon name="phosphorFolder" />
           </div>
           <div hlmEmptyTitle>No documents yet</div>
@@ -106,33 +105,15 @@ export const Default: Story = {
   }),
 };
 
-/** Default media variant — renders the media as-is for a custom illustration. */
-export const MediaDefault: Story = {
-  args: { variant: 'default' },
-  render: (args) => ({
-    props: args,
-    template: `
-      <div hlmEmpty class="w-64">
-        <div hlmEmptyHeader>
-          <div hlmEmptyMedia [variant]="variant" title="${emptyContract.docs.variants.default}">
-            <ng-icon name="phosphorFolder" class="size-10" />
-          </div>
-          <div hlmEmptyTitle>Default</div>
-        </div>
-      </div>
-    `,
-  }),
-};
-
 /** Icon media variant — adds a rounded badge background. */
-export const MediaIcon: Story = {
+export const MediaVariantIcon: Story = {
   args: { variant: 'icon' },
   render: (args) => ({
     props: args,
     template: `
       <div hlmEmpty class="w-64">
         <div hlmEmptyHeader>
-          <div hlmEmptyMedia [variant]="variant" title="${emptyContract.docs.variants.icon}">
+          <div hlmEmptyMedia [variant]="variant" title="${emptyContract.docs.mediaVariants.icon}">
             <ng-icon name="phosphorFolder" />
           </div>
           <div hlmEmptyTitle>Icon</div>
@@ -205,19 +186,13 @@ const appearanceTemplate = `
 `;
 
 /** Transparent appearance — no border, no background. */
-export const Transparent: Story = {
+export const AppearanceTransparent: Story = {
   args: { variant: 'icon', appearance: 'transparent' },
   render: (args) => ({ props: args, template: appearanceTemplate }),
 };
 
-/** Boxed appearance (default) — dashed border, no background. */
-export const Boxed: Story = {
-  args: { variant: 'icon', appearance: 'boxed' },
-  render: (args) => ({ props: args, template: appearanceTemplate }),
-};
-
 /** Filled appearance — panel background. Shown on a section background so the panel stands out. */
-export const Filled: Story = {
+export const AppearanceFilled: Story = {
   args: { variant: 'icon', appearance: 'filled' },
   render: (args) => ({
     props: args,
@@ -226,7 +201,7 @@ export const Filled: Story = {
 };
 
 /** Muted appearance — subtle section background. */
-export const Muted: Story = {
+export const AppearanceMuted: Story = {
   args: { variant: 'icon', appearance: 'muted' },
   render: (args) => ({ props: args, template: appearanceTemplate }),
 };

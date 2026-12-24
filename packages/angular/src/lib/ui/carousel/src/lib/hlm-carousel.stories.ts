@@ -101,62 +101,8 @@ export const Default: Story = {
   }),
 };
 
-/** `orientation="horizontal"` — slides pan left/right (the default). */
-export const Horizontal: Story = {
-  args: { orientation: 'horizontal' },
-  render: (args) => ({
-    props: args,
-    template: `
-			<hlm-carousel
-				${argsToTemplate(args)}
-				class="{{orientation === 'vertical' ? 'h-72 w-full max-w-xs' : 'w-full max-w-xs'}}"
-			>
-				<hlm-carousel-content class="{{orientation === 'vertical' ? 'h-72' : ''}}">
-					<hlm-carousel-item>
-						<div hlmCard>
-							<div hlmCardContent class="flex aspect-square items-center justify-center">
-								<span class="text-4xl font-semibold">1</span>
-							</div>
-						</div>
-					</hlm-carousel-item>
-					<hlm-carousel-item>
-						<div hlmCard>
-							<div hlmCardContent class="flex aspect-square items-center justify-center">
-								<span class="text-4xl font-semibold">2</span>
-							</div>
-						</div>
-					</hlm-carousel-item>
-					<hlm-carousel-item>
-						<div hlmCard>
-							<div hlmCardContent class="flex aspect-square items-center justify-center">
-								<span class="text-4xl font-semibold">3</span>
-							</div>
-						</div>
-					</hlm-carousel-item>
-					<hlm-carousel-item>
-						<div hlmCard>
-							<div hlmCardContent class="flex aspect-square items-center justify-center">
-								<span class="text-4xl font-semibold">4</span>
-							</div>
-						</div>
-					</hlm-carousel-item>
-					<hlm-carousel-item>
-						<div hlmCard>
-							<div hlmCardContent class="flex aspect-square items-center justify-center">
-								<span class="text-4xl font-semibold">5</span>
-							</div>
-						</div>
-					</hlm-carousel-item>
-				</hlm-carousel-content>
-				<button hlm-carousel-previous></button>
-				<button hlm-carousel-next></button>
-			</hlm-carousel>
-		`,
-  }),
-};
-
 /** `orientation="vertical"` — slides pan up/down. */
-export const Vertical: Story = {
+export const OrientationVertical: Story = {
   args: { orientation: 'vertical' },
   render: (args) => ({
     props: args,

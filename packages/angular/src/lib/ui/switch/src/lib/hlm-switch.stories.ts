@@ -76,7 +76,7 @@ export const WithLabel: Story = {
 };
 
 /** Small size — compact forms and toolbars. */
-export const Sm: Story = {
+export const SizeSm: Story = {
   args: { size: 'sm' },
   render: renderLabelled('Small switch', ` checked title="${switchContract.docs.sizes.sm}"`),
 };

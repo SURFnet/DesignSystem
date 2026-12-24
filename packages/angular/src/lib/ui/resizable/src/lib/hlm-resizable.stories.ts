@@ -73,7 +73,7 @@ export const Default: Story = {
 };
 
 /** Panels stacked top to bottom instead of side by side. */
-export const Vertical: Story = {
+export const DirectionVertical: Story = {
   args: { direction: 'vertical' },
   render: (args) => ({
     props: args,

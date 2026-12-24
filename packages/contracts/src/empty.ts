@@ -2,16 +2,16 @@ import { defineContract } from './define-contract.js';
 
 export const emptyContract = defineContract({
   props: {
-    variants: ['default', 'icon'],
+    mediaVariants: ['default', 'icon'],
     appearances: ['transparent', 'boxed', 'filled', 'muted'],
   },
   defaults: {
-    variants: 'default',
+    mediaVariants: 'default',
     appearances: 'boxed',
   },
   docs: {
     description: 'A placeholder for empty states — no data, no results, or an error.',
-    variants: {
+    mediaVariants: {
       default: 'Plain media wrapper with no background — for a custom illustration.',
       icon: 'Rounded icon badge background for an icon or short glyph.',
     },
@@ -24,5 +24,5 @@ export const emptyContract = defineContract({
   },
 });
 
-export type EmptyMediaVariantName = (typeof emptyContract.props.variants)[number];
+export type EmptyMediaVariantName = (typeof emptyContract.props.mediaVariants)[number];
 export type EmptyAppearanceName = (typeof emptyContract.props.appearances)[number];

@@ -40,12 +40,12 @@ const meta = {
   argTypes: {
     variant: {
       control: 'inline-radio',
-      options: emptyContract.props.variants,
-      description: emptyContract.props.variants
-        .map((variant) => `\`${variant}\` — ${emptyContract.docs.variants[variant]}`)
+      options: emptyContract.props.mediaVariants,
+      description: emptyContract.props.mediaVariants
+        .map((variant) => `\`${variant}\` — ${emptyContract.docs.mediaVariants[variant]}`)
         .join('\n\n'),
       table: {
-        defaultValue: { summary: emptyContract.defaults.variants },
+        defaultValue: { summary: emptyContract.defaults.mediaVariants },
       },
     },
     appearance: {
@@ -60,7 +60,7 @@ const meta = {
     },
   },
   args: {
-    variant: emptyContract.defaults.variants,
+    variant: emptyContract.defaults.mediaVariants,
     appearance: emptyContract.defaults.appearances,
   },
 } satisfies Meta<EmptyArgs>;
@@ -71,11 +71,10 @@ type Story = StoryObj<EmptyArgs>;
 
 /** A "no documents" state with an icon-badged media, title, description, and a call to action. */
 export const Default: Story = {
-  args: { variant: 'icon' },
   render: ({ variant, appearance }) => (
     <Empty appearance={appearance} className="w-full max-w-sm">
       <EmptyHeader>
-        <EmptyMedia variant={variant} title={emptyContract.docs.variants.icon}>
+        <EmptyMedia variant={variant} title={emptyContract.docs.mediaVariants.icon}>
           <FolderIcon />
         </EmptyMedia>
         <EmptyTitle>No documents yet</EmptyTitle>
@@ -91,28 +90,13 @@ export const Default: Story = {
   ),
 };
 
-/** Default media variant — renders the media as-is for a custom illustration. */
-export const MediaDefault: Story = {
-  args: { variant: 'default' },
-  render: ({ variant }) => (
-    <Empty className="w-64">
-      <EmptyHeader>
-        <EmptyMedia variant={variant} title={emptyContract.docs.variants.default}>
-          <FolderIcon className="size-10" />
-        </EmptyMedia>
-        <EmptyTitle>Default</EmptyTitle>
-      </EmptyHeader>
-    </Empty>
-  ),
-};
-
 /** Icon media variant — adds a rounded badge background. */
-export const MediaIcon: Story = {
+export const MediaVariantIcon: Story = {
   args: { variant: 'icon' },
   render: ({ variant }) => (
     <Empty className="w-64">
       <EmptyHeader>
-        <EmptyMedia variant={variant} title={emptyContract.docs.variants.icon}>
+        <EmptyMedia variant={variant} title={emptyContract.docs.mediaVariants.icon}>
           <FolderIcon />
         </EmptyMedia>
         <EmptyTitle>Icon</EmptyTitle>
@@ -178,25 +162,19 @@ const renderAppearance = ({ variant, appearance }: EmptyArgs) => (
 );
 
 /** Transparent appearance — no border, no background. */
-export const Transparent: Story = {
+export const AppearanceTransparent: Story = {
   args: { variant: 'icon', appearance: 'transparent' },
   render: renderAppearance,
 };
 
-/** Boxed appearance (default) — dashed border, no background. */
-export const Boxed: Story = {
-  args: { variant: 'icon', appearance: 'boxed' },
-  render: renderAppearance,
-};
-
 /** Filled appearance — panel background. Shown on a section background so the panel stands out. */
-export const Filled: Story = {
+export const AppearanceFilled: Story = {
   args: { variant: 'icon', appearance: 'filled' },
   render: (args) => <div className="bg-bg-section p-6 rounded-xl">{renderAppearance(args)}</div>,
 };
 
 /** Muted appearance — subtle section background. */
-export const Muted: Story = {
+export const AppearanceMuted: Story = {
   args: { variant: 'icon', appearance: 'muted' },
   render: renderAppearance,
 };

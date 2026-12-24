@@ -51,8 +51,8 @@ const fullHeader = `
     </ol>
   </nav>
 
-  <div curvePageHeaderMedia variant="icon">
-    <ng-icon name="phosphorGlobe" aria-hidden="true" />
+  <div curvePageHeaderMedia variant="default">
+    <ng-icon name="phosphorGlobe" aria-hidden="true" size="36" />
   </div>
 
   <div curvePageHeaderContent>
@@ -149,22 +149,8 @@ export const WithBreadcrumbs: Story = story(`
   </div>
 </curve-page-header>`);
 
-/** Default media variant — keeps the media as-is. */
-export const MediaDefault: Story = {
-  ...story(`
-<curve-page-header>
-  <div curvePageHeaderMedia variant="default">
-    <ng-icon name="phosphorGlobe" size="2rem" aria-hidden="true" />
-  </div>
-  <div curvePageHeaderContent>
-    <h1 curvePageHeaderTitle>Default media</h1>
-  </div>
-</curve-page-header>`),
-  tags: ['!autodocs'],
-};
-
 /** Icon media variant — adds a muted tile background. */
-export const MediaIcon: Story = {
+export const MediaVariantIcon: Story = {
   ...story(`
 <curve-page-header>
   <div curvePageHeaderMedia variant="icon">
@@ -178,7 +164,7 @@ export const MediaIcon: Story = {
 };
 
 /** Image media variant — crops a square thumbnail. */
-export const MediaImage: Story = {
+export const MediaVariantImage: Story = {
   ...story(`
 <curve-page-header>
   <div curvePageHeaderMedia variant="image">

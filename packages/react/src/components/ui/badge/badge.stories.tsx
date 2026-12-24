@@ -41,16 +41,6 @@ type Story = StoryObj<typeof meta>;
 /** The default badge — rendered with the default args; tweak them via the controls. */
 export const Default: Story = {};
 
-/** Primary brand fill — the most prominent badge style. */
-export const DefaultVariant: Story = {
-  tags: ['!autodocs'],
-  args: {
-    variant: 'default',
-    children: 'Default',
-    title: badgeContract.docs.variants['default'],
-  },
-};
-
 /** Muted fill — general-purpose secondary label. */
 export const Secondary: Story = {
   tags: ['!autodocs'],

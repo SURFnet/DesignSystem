@@ -15,7 +15,11 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
+import { createJiti } from 'jiti';
+
 import { camel, listFiles, packageDir, repoRoot } from './lib/repo';
+
+const jiti = createJiti(import.meta.url);
 
 interface Violation {
   rule: string;
@@ -64,6 +68,73 @@ for (const name of new Set([...reactNames, ...angularNames])) {
   }
 }
 
+// ── Axis / story coverage ────────────────────────────────────────────────────
+// Every non-default axis value in a component's contract must have a story named
+// after it. The `variants` axis is named by the value alone in PascalCase
+// (`outline` → `Outline`, `icon-xs` → `IconXs`); any other axis is prefixed by its
+// singular name (`sizes` → `SizeSm`, `mediaVariants` → `MediaVariantIcon`,
+// `necessities` → `NecessityOptional`). An axis's default value is covered by the
+// component's `Default` story — no dedicated story for it — and a `Default` story is
+// required whenever a contract declares defaults.
+
+const pascalWord = (word: string) => word.charAt(0).toUpperCase() + word.slice(1);
+
+const pascalValue = (value: string) => value.split('-').map(pascalWord).join('');
+
+/** `mediaVariants` → `MediaVariant`, `sizes` → `Size`, `necessities` → `Necessity`. */
+const singularAxis = (axis: string) => {
+  const head = axis.match(/^[a-z]+(?=[A-Z])/)?.[0] ?? '';
+  const tail = axis.slice(head.length);
+  const singularTail = tail.endsWith('ies')
+    ? tail.slice(0, -3) + 'y'
+    : tail.endsWith('s')
+      ? tail.slice(0, -1)
+      : tail;
+  return pascalWord(head) + pascalWord(singularTail);
+};
+
+const expectedStoryName = (axis: string, value: string) =>
+  (axis === 'variants' ? '' : singularAxis(axis)) + pascalValue(value);
+
+const storyExportNames = (file: string) =>
+  new Set(Array.from(read(file).matchAll(/export const (\w+):/g), (m) => m[1]!));
+
+type ContractShape = {
+  props?: Record<string, readonly string[]>;
+  defaults?: Record<string, string>;
+};
+
+const checkAxisCoverage = (framework: 'React' | 'Angular', name: string, storyFile: string) => {
+  const contractFile = join(repoRoot, `${packageDir.contracts}/src/${name}.ts`);
+  if (!existsSync(contractFile)) return; // reported by contract-exists
+  const contract = (jiti(contractFile) as Record<string, ContractShape | undefined>)[
+    `${camel(name)}Contract`
+  ];
+  if (!contract?.props) return; // no axes — nothing to cover
+  const names = storyExportNames(storyFile);
+  const hasDefaults = Object.keys(contract.defaults ?? {}).length > 0;
+  if (hasDefaults && !names.has('Default')) {
+    fail(
+      'story-axis-values',
+      name,
+      `${framework}: ${name} contract has axis defaults but the story file has no Default story to cover them`,
+    );
+  }
+  for (const [axis, values] of Object.entries(contract.props)) {
+    for (const value of values) {
+      if (contract.defaults?.[axis] === value) continue; // covered by the Default story
+      const expected = expectedStoryName(axis, value);
+      if (!names.has(expected)) {
+        fail(
+          'story-axis-values',
+          name,
+          `${framework}: ${name} has no story for ${axis} "${value}" — add a story named "${expected}"`,
+        );
+      }
+    }
+  }
+};
+
 // ── React ────────────────────────────────────────────────────────────────────
 
 const reactIndex = read(`${packageDir.react}/src/index.ts`);
@@ -79,8 +150,11 @@ for (const name of reactNames) {
   const dir = `${reactUi}/${name}`;
   const files = listFiles(join(repoRoot, dir));
   if (!files.includes('index.ts')) fail('react-barrel', name, `${dir}/index.ts is missing`);
-  if (!files.some((f) => f.endsWith('.stories.tsx'))) {
+  const reactStoryFile = files.find((f) => f.endsWith('.stories.tsx'));
+  if (!reactStoryFile) {
     fail('react-story', name, `${dir} has no *.stories.tsx`);
+  } else {
+    checkAxisCoverage('React', name, `${dir}/${reactStoryFile}`);
   }
   if (!reactIndex.includes(`export * from '@/components/ui/${name}';`)) {
     fail('react-exported', name, `${name} is not exported from packages/react/src/index.ts`);
@@ -130,8 +204,11 @@ for (const name of angularNames) {
       `${name} is not exported from packages/angular/src/public-api.ts`,
     );
   }
-  if (!files.some((f) => f.endsWith('.stories.ts'))) {
+  const angularStoryFile = files.find((f) => f.endsWith('.stories.ts'));
+  if (!angularStoryFile) {
     fail('angular-story', name, `${dir} has no *.stories.ts`);
+  } else {
+    checkAxisCoverage('Angular', name, `${dir}/${angularStoryFile}`);
   }
   // Helm directives should only set curve-* classes (plus Tailwind group/peer
   // markers, kept for consumers). Anything else is leftover Tailwind.

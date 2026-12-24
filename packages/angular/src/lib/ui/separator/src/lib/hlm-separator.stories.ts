@@ -63,23 +63,8 @@ export const Default: Story = {
   }),
 };
 
-/** A horizontal divider between stacked blocks of text. */
-export const Horizontal: Story = {
-  args: { orientation: 'horizontal' },
-  render: (args) => ({
-    props: args,
-    template: `
-			<div class="w-72">
-				<p class="text-sm">Curve</p>
-				<hlm-separator ${argsToTemplate(args)} class="my-3" />
-				<p class="text-sm text-fg-subtle">Components for React and Angular.</p>
-			</div>
-		`,
-  }),
-};
-
 /** A vertical divider between inline items. */
-export const Vertical: Story = {
+export const OrientationVertical: Story = {
   args: { orientation: 'vertical' },
   render: (args) => ({
     props: args,

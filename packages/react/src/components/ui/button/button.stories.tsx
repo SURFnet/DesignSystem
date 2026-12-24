@@ -2,8 +2,6 @@ import { ArrowRightIcon, PlusIcon } from '@phosphor-icons/react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { buttonContract } from '@surfnet/curve-contracts';
 
-import { Spinner } from '@/components/ui/spinner';
-
 import { Button, ButtonBrandLogo } from './button';
 
 const meta = {
@@ -64,12 +62,6 @@ type Story = StoryObj<typeof meta>;
 /** The default button — rendered with the default args; tweak them via the controls. */
 export const Default: Story = {};
 
-/** Primary brand fill — use for the single most important action on a page. */
-export const DefaultVariant: Story = {
-  tags: ['!autodocs'],
-  args: { variant: 'default', children: 'Default', title: buttonContract.docs.variants['default'] },
-};
-
 /** Bordered, transparent fill — secondary actions beside a primary button. */
 export const Outline: Story = {
   tags: ['!autodocs'],
@@ -108,20 +100,74 @@ export const Link: Story = {
   args: { variant: 'link', children: 'Link', title: buttonContract.docs.variants['link'] },
 };
 
+/* Stand-in logos for the Branded story, from packages/storybook-config/assets/brand-logos.
+   In an app, use the official logo files. */
+const brandLogo = (brand: string) => <img src={`assets/brand-logos/${brand}.svg`} alt="" />;
+
+/** Large button with a logo tile before the label, in the colours of a brand (see `brand`). Use it to sign in with DigiD or eduID, or to open an application. */
+export const Branded: Story = {
+  tags: ['!autodocs'],
+  args: { variant: 'branded' },
+  argTypes: { brand: { table: { disable: true } } },
+  render: (args) => (
+    <Button {...args}>
+      <ButtonBrandLogo>{brandLogo('app')}</ButtonBrandLogo>
+      Open application
+    </Button>
+  ),
+};
+
+/** The `branded` variant in DigiD orange — signing in with DigiD. */
+export const BrandDigid: Story = {
+  tags: ['!autodocs'],
+  args: { variant: 'branded', brand: 'digid' },
+  argTypes: { brand: { table: { disable: true } } },
+  render: (args) => (
+    <Button {...args}>
+      <ButtonBrandLogo>{brandLogo('digid')}</ButtonBrandLogo>
+      Sign in with DigiD
+    </Button>
+  ),
+};
+
+/** The `branded` variant in eduID blue — signing in with eduID. */
+export const BrandEduid: Story = {
+  tags: ['!autodocs'],
+  args: { variant: 'branded', brand: 'eduid' },
+  argTypes: { brand: { table: { disable: true } } },
+  render: (args) => (
+    <Button {...args}>
+      <ButtonBrandLogo>{brandLogo('eduid')}</ButtonBrandLogo>
+      Sign in with eduID
+    </Button>
+  ),
+};
+
 /** Small — secondary controls, filter bars. */
-export const Sm: Story = {
+export const SizeSm: Story = {
   tags: ['!autodocs'],
   args: { size: 'sm', children: 'Small', title: buttonContract.docs.sizes['sm'] },
 };
 
 /** Large — prominent calls to action. */
-export const Lg: Story = {
+export const SizeLg: Story = {
   tags: ['!autodocs'],
   args: { size: 'lg', children: 'Large', title: buttonContract.docs.sizes['lg'] },
 };
 
+/** Square icon-only button at the default size. */
+export const SizeIcon: Story = {
+  tags: ['!autodocs'],
+  args: {
+    size: 'icon',
+    children: <PlusIcon />,
+    'aria-label': 'Add',
+    title: buttonContract.docs.sizes['icon'],
+  },
+};
+
 /** Square icon-only button at extra-small size. */
-export const IconXs: Story = {
+export const SizeIconXs: Story = {
   tags: ['!autodocs'],
   args: {
     size: 'icon-xs',
@@ -132,7 +178,7 @@ export const IconXs: Story = {
 };
 
 /** Square icon-only button at small size. */
-export const IconSm: Story = {
+export const SizeIconSm: Story = {
   tags: ['!autodocs'],
   args: {
     size: 'icon-sm',
@@ -143,7 +189,7 @@ export const IconSm: Story = {
 };
 
 /** Square icon-only button at large size. */
-export const IconLg: Story = {
+export const SizeIconLg: Story = {
   tags: ['!autodocs'],
   args: {
     size: 'icon-lg',
@@ -225,85 +271,4 @@ export const DisabledLink: Story = {
 export const AsLink: Story = {
   args: { variant: 'link', children: 'Visit SURF', render: <a href="https://www.surf.nl" /> },
   argTypes: { disabled: { table: { disable: true } }, render: { table: { disable: true } } },
-};
-
-/* Stand-in logos for the Branded story, from packages/storybook-config/assets/brand-logos.
-   In an app, use the official logo files. */
-const brandLogo = (brand: string) => <img src={`assets/brand-logos/${brand}.svg`} alt="" />;
-
-const brandedButtons = [
-  {
-    brand: 'digid',
-    label: 'Sign in with DigiD',
-    loadingLabel: 'Signing in to DigiD',
-    logo: brandLogo('digid'),
-  },
-  {
-    brand: 'eduid',
-    label: 'Sign in with eduID',
-    loadingLabel: 'Signing in to eduID',
-    logo: brandLogo('eduid'),
-  },
-  {
-    brand: 'app',
-    label: 'Open application',
-    loadingLabel: 'Opening application',
-    logo: brandLogo('app'),
-  },
-] as const;
-
-/**
- * Branded buttons: a logo tile before the label, in the colours of DigiD, eduID or the
- * application (the theme's primary colour). Rows: normal, loading, disabled. Hover, press
- * and tab to a button to see the other states.
- *
- * While loading, put a `Spinner` in the logo tile, set `aria-busy`, disable the button and give it
- * an `aria-label` that says what is happening ("Signing in to DigiD").
- */
-export const Branded: Story = {
-  argTypes: {
-    variant: { table: { disable: true } },
-    size: { table: { disable: true } },
-    disabled: { table: { disable: true } },
-  },
-  render: () => (
-    <div>
-      <h3>Default state: </h3>
-      <div className="flex flex-col md:flex-row gap-4">
-        {brandedButtons.map(({ brand, label, logo }) => (
-          <Button key={brand} variant="branded" brand={brand}>
-            <ButtonBrandLogo>{logo}</ButtonBrandLogo>
-            {label}
-          </Button>
-        ))}
-      </div>
-      <h3>Loading state: </h3>
-      <div className="flex flex-col md:flex-row gap-4">
-        {brandedButtons.map(({ brand, label, loadingLabel }) => (
-          <Button
-            key={brand}
-            variant="branded"
-            brand={brand}
-            disabled
-            aria-busy="true"
-            aria-label={loadingLabel}
-          >
-            <ButtonBrandLogo>
-              <Spinner />
-            </ButtonBrandLogo>
-            {label}
-          </Button>
-        ))}
-      </div>
-      <h3>Disabled state: </h3>
-      <div className="flex flex-col md:flex-row gap-4">
-        {brandedButtons.map(({ brand, label, logo }) => (
-          <Button key={brand} variant="branded" brand={brand} disabled>
-            <ButtonBrandLogo>{logo}</ButtonBrandLogo>
-            {label}
-          </Button>
-        ))}
-      </div>
-    </div>
-  ),
 };

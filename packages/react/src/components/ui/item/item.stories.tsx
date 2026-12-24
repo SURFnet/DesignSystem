@@ -73,8 +73,8 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {
   render: (args) => (
     <Item {...args} className="w-full max-w-md">
-      <ItemMedia variant="icon">
-        <BellIcon />
+      <ItemMedia>
+        <BellIcon size="36" />
       </ItemMedia>
       <ItemContent>
         <ItemTitle>Notifications</ItemTitle>
@@ -85,23 +85,6 @@ export const Default: Story = {
           Enable
         </Button>
       </ItemActions>
-    </Item>
-  ),
-};
-
-/** No border, transparent background. */
-export const DefaultVariant: Story = {
-  tags: ['!autodocs'],
-  args: { variant: 'default' },
-  render: (args) => (
-    <Item {...args} className="w-full max-w-md">
-      <ItemMedia variant="icon">
-        <GearSixIcon />
-      </ItemMedia>
-      <ItemContent>
-        <ItemTitle>Default</ItemTitle>
-        <ItemDescription>{itemContract.docs.variants.default}</ItemDescription>
-      </ItemContent>
     </Item>
   ),
 };
@@ -135,23 +118,6 @@ export const Muted: Story = {
       <ItemContent>
         <ItemTitle>Muted</ItemTitle>
         <ItemDescription>{itemContract.docs.variants.muted}</ItemDescription>
-      </ItemContent>
-    </Item>
-  ),
-};
-
-/** Standard padding and gaps. */
-export const SizeDefault: Story = {
-  tags: ['!autodocs'],
-  args: { variant: 'outline', size: 'default' },
-  render: (args) => (
-    <Item {...args} className="w-full max-w-md">
-      <ItemMedia variant="icon">
-        <UserIcon />
-      </ItemMedia>
-      <ItemContent>
-        <ItemTitle>Default</ItemTitle>
-        <ItemDescription>{itemContract.docs.sizes.default}</ItemDescription>
       </ItemContent>
     </Item>
   ),
@@ -191,25 +157,8 @@ export const SizeXs: Story = {
   ),
 };
 
-/** No styling — media renders as-is. */
-export const MediaDefault: Story = {
-  tags: ['!autodocs'],
-  args: { variant: 'outline' },
-  render: (args) => (
-    <Item {...args} className="w-full max-w-md">
-      <ItemMedia variant="default" title={itemContract.docs.mediaVariants.default}>
-        <UserIcon className="size-8" />
-      </ItemMedia>
-      <ItemContent>
-        <ItemTitle>Default</ItemTitle>
-        <ItemDescription>{itemContract.docs.mediaVariants.default}</ItemDescription>
-      </ItemContent>
-    </Item>
-  ),
-};
-
 /** Rounded icon badge background. */
-export const MediaIcon: Story = {
+export const MediaVariantIcon: Story = {
   tags: ['!autodocs'],
   args: { variant: 'outline' },
   render: (args) => (
@@ -226,7 +175,7 @@ export const MediaIcon: Story = {
 };
 
 /** Fixed square image thumbnail. */
-export const MediaImage: Story = {
+export const MediaVariantImage: Story = {
   tags: ['!autodocs'],
   args: { variant: 'outline' },
   render: (args) => (

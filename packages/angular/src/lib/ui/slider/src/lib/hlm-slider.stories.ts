@@ -69,21 +69,8 @@ export const Default: Story = {
   }),
 };
 
-/** A track running left to right — the default orientation. */
-export const Horizontal: Story = {
-  args: { orientation: 'horizontal' },
-  render: (args) => ({
-    props: args,
-    template: `
-			<div class="w-72">
-				<hlm-slider [value]="[50]" ${argsToTemplate(args)} />
-			</div>
-		`,
-  }),
-};
-
 /** A track running bottom to top. */
-export const Vertical: Story = {
+export const OrientationVertical: Story = {
   args: { orientation: 'vertical' },
   render: (args) => ({
     props: args,

@@ -107,7 +107,7 @@ export const WithMedia: Story = {
 };
 
 /** The compact (`sm`) content size — footer buttons switch to a two-column grid. */
-export const Small: Story = {
+export const SizeSm: Story = {
   args: { size: 'sm' },
   render: ({ size }) => ({
     props: { size },

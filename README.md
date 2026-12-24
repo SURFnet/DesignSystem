@@ -194,7 +194,7 @@ newer `@spartan-ng/brain` than the repo has. It finishes with the list of what's
   using Curve tokens;
 - wire each contract axis into the component (`satisfies Record<…>` / `*Name` prop types);
 - write stories covering every variant, size and state, with the same story names in both
-  frameworks;
+  frameworks. Name stories after the contract axis when appliccable: the first word of the axis followed by the value, in PascalCase;
 - fill in the contract docs, then `pnpm changeset`.
 
 `pnpm check:conventions` (also run in CI) fails until those are done: it flags leftover

@@ -1,12 +1,16 @@
 {
-  "story-title-parity": [
+  "story-axis-values": [
     {
-      "subject": "dropdown-menu",
-      "reason": "React uses 'Components/Dropdown Menu', Angular 'Components/DropdownMenu'. Aligning them changes the Angular story ids, so it needs new visual-test baselines; left for a separate change."
+      "subject": "context-menu",
+      "reason": "The variants in the contract don't apply to the ContextMenu component itself, but the ContextMenuItem subcomponent, while the check-conventions script assumes the first. We need to find a proper way for contracts to document axes that apply to subcomponents first."
     },
     {
-      "subject": "input-group",
-      "reason": "React uses 'Components/Input Group', Angular 'Components/InputGroup'. Aligning them changes the Angular story ids, so it needs new visual-test baselines; left for a separate change."
+      "subject": "dropdown-menu",
+      "reason": "The variants in the contract don't apply to the DropdownMenu component itself, but the DropdownMenuItem subcomponent, while the check-conventions script assumes the first. We need to find a proper way for contracts to document axes that apply to subcomponents first."
+    },
+    {
+      "subject": "field",
+      "reason": "Field orientations are currently broken and don't line up with Figma. Fix that first before adding stories on all possible orientations."
     }
   ]
 }
